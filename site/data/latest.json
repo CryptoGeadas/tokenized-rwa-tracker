@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-02T10:23:07.081Z",
+  "generatedAt": "2026-12-03T14:43:12.383Z",
   "source": "https://defillama.com",
   "config": {
     "flowsCard": true,
@@ -30,30 +30,30 @@
       "one_liner": "BlackRock's tokenized US Treasury fund. Daily redemptions, SEC-registered, Securitize as transfer agent.",
       "mislabel": false,
       "lane": "main",
-      "tvl": 2439151089,
+      "tvl": 2433797416,
       "tvlSource": "defillama",
-      "apyBase": 3.95371,
+      "apyBase": 3.93816,
       "apyReward": null,
       "apyBase7d": null,
-      "apyMean30d": 3.87509,
+      "apyMean30d": 3.87855,
       "poolCount": 9,
       "symbol": "BUIDL",
       "poolChain": "Aptos",
       "flows": {
         "status": "full",
         "since": null,
-        "asOf": "2026-11-30",
-        "in30": 505157.56,
-        "out30": 6037447.58,
-        "net7": 113453.06,
-        "net30": -5532290.02,
+        "asOf": "2026-12-02",
+        "in30": 488362.03,
+        "out30": 5968447.58,
+        "net7": 112941.63,
+        "net30": -5480085.55,
         "maxOut30": 3494417.56,
         "maxOutDay": "2026-11-23",
         "maxOutTx": "0x65ff7180ec6bffb114541ca0b264231afd232c4f7fd94b3eed62195d5fff9ae4",
-        "supplyUsd": 167073797.55,
-        "supplyDay": "2026-12-01",
+        "supplyUsd": 167089172.44,
+        "supplyDay": "2026-12-03",
         "flagsChecked": true,
-        "updatedAt": "2026-12-01T23:10:08.668Z",
+        "updatedAt": "2026-12-03T04:18:50.738Z",
         "tokenSymbols": [
           "BUIDL"
         ],
@@ -91,30 +91,30 @@
       "one_liner": "Ondo's US Treasury-backed yield tokens. USDY is permissionless on supported chains; OUSG is permissioned. Daily redemptions.",
       "mislabel": false,
       "lane": "main",
-      "tvl": 2411786321,
+      "tvl": 2415055274,
       "tvlSource": "defillama",
       "apyBase": 3.76,
       "apyReward": null,
-      "apyBase7d": 3.78,
-      "apyMean30d": 3.75014,
+      "apyBase7d": 3.79,
+      "apyMean30d": 3.75054,
       "poolCount": 11,
       "symbol": "USDY",
       "poolChain": "Ethereum",
       "flows": {
         "status": "full",
         "since": null,
-        "asOf": "2026-11-30",
-        "in30": 43399441.13,
-        "out30": 76695146.03,
-        "net7": 687917.77,
-        "net30": -33295704.9,
+        "asOf": "2026-12-02",
+        "in30": 42004030.77,
+        "out30": 71239048.87,
+        "net7": 570928.26,
+        "net30": -29235018.1,
         "maxOut30": 6669637.23,
         "maxOutDay": "2026-11-16",
         "maxOutTx": "0x060ee0e7f2e0cd3dd34334dcd9bce07d166b723bcfffed8b3c87a1e734382093",
-        "supplyUsd": 1395366848.73,
-        "supplyDay": "2026-12-01",
+        "supplyUsd": 1407039060.56,
+        "supplyDay": "2026-12-03",
         "flagsChecked": true,
-        "updatedAt": "2026-12-01T23:10:08.668Z",
+        "updatedAt": "2026-12-03T04:18:50.738Z",
         "tokenSymbols": [
           "USDY",
           "OUSG"
@@ -154,30 +154,30 @@
       "one_liner": "Short-duration US Treasury fund via Hashnote. Institutional-grade, regulated wrapper, now under Circle.",
       "mislabel": false,
       "lane": "main",
-      "tvl": 2231564522,
+      "tvl": 2231771772,
       "tvlSource": "defillama",
-      "apyBase": 3.73408,
+      "apyBase": 3.64107,
       "apyReward": null,
-      "apyBase7d": 3.4332,
-      "apyMean30d": 3.50642,
+      "apyBase7d": 3.90929,
+      "apyMean30d": 3.50995,
       "poolCount": 2,
       "symbol": "USYC",
       "poolChain": "BSC",
       "flows": {
         "status": "full",
         "since": null,
-        "asOf": "2026-11-30",
-        "in30": 749082.72,
+        "asOf": "2026-12-02",
+        "in30": 723223.57,
         "out30": 3544951.57,
-        "net7": -539397.72,
-        "net30": -2795868.85,
+        "net7": -535170.4,
+        "net30": -2821728,
         "maxOut30": 1596000,
         "maxOutDay": "2026-11-17",
         "maxOutTx": "0x73440372f531b08f1f773c63acc93f6733b3bc22bcf1fe705e48ec3cadd4634a",
-        "supplyUsd": 32711878.08,
-        "supplyDay": "2026-12-01",
+        "supplyUsd": 32736203.83,
+        "supplyDay": "2026-12-03",
         "flagsChecked": true,
-        "updatedAt": "2026-12-01T23:10:08.668Z",
+        "updatedAt": "2026-12-03T04:18:50.738Z",
         "tokenSymbols": [
           "USYC"
         ],
@@ -210,40 +210,40 @@
       "one_liner": "Institutional lending to real-world borrowers. Previously had defaults (2022); v2 restructured with better underwriting. Still private credit risk.",
       "mislabel": false,
       "lane": "main",
-      "tvl": 1129716912,
+      "tvl": 1122686368,
       "tvlSource": "defillama",
-      "apyBase": 5.27874,
+      "apyBase": 5.29098,
       "apyReward": 0,
       "apyBase7d": null,
-      "apyMean30d": 5.19084,
+      "apyMean30d": 5.19833,
       "poolCount": 3,
       "symbol": "USDC",
       "poolChain": "Ethereum",
       "flows": {
         "status": "full",
         "since": null,
-        "asOf": "2026-11-30",
-        "in30": 169596181,
-        "out30": 560159368.83,
-        "net7": -124733259.24,
-        "net30": -390563187.83,
+        "asOf": "2026-12-02",
+        "in30": 139868533.77,
+        "out30": 525932815.31,
+        "net7": -16004675.15,
+        "net30": -386064281.54,
         "maxOut30": 99688551.2,
         "maxOutDay": "2026-11-19",
         "maxOutTx": "0x2c484ded6f5d2dd479ba80a7d8c9c2c647dc0b41d5844a5a559f3234c19a1942",
-        "supplyUsd": 836737568.16,
-        "supplyDay": "2026-12-01",
+        "supplyUsd": 837584598.56,
+        "supplyDay": "2026-12-03",
         "flagsChecked": true,
         "flags": [
           {
             "kind": "outflow",
-            "share": 0.46676903570730494
+            "share": 0.4609257168820265
           },
           {
             "kind": "big-redemption",
-            "share": 0.11913956656595097
+            "share": 0.11901908341144954
           }
         ],
-        "updatedAt": "2026-12-01T23:10:08.668Z",
+        "updatedAt": "2026-12-03T04:18:50.738Z",
         "tokenSymbols": [
           "syrupUSDC",
           "syrupUSDT"
@@ -280,30 +280,30 @@
       "one_liner": "Delta-neutral basis trade — earns funding rates, NOT backed by real-world assets. Often appears in RWA listings but is a synthetic yield product.",
       "mislabel": true,
       "lane": "main",
-      "tvl": 1064152876,
+      "tvl": 1029092870,
       "tvlSource": "defillama",
-      "apyBase": 5.13054,
+      "apyBase": 5.3098,
       "apyReward": null,
       "apyBase7d": null,
-      "apyMean30d": 5.07936,
+      "apyMean30d": 5.07983,
       "poolCount": 1,
       "symbol": "SUSDE",
       "poolChain": "Ethereum",
       "flows": {
         "status": "full",
         "since": null,
-        "asOf": "2026-11-30",
-        "in30": 922519862.67,
-        "out30": 545964881.23,
-        "net7": -17692489.63,
-        "net30": 376554981.45,
+        "asOf": "2026-12-02",
+        "in30": 796431677.06,
+        "out30": 567195164.43,
+        "net7": -109694105.16,
+        "net30": 229236512.63,
         "maxOut30": 15562716.36,
         "maxOutDay": "2026-11-30",
         "maxOutTx": "0xaf2df4d5f80011704c836a341e809bad3f4b3dce4dde89c941bbe845f136d5a9",
-        "supplyUsd": 4854136257.79,
-        "supplyDay": "2026-12-01",
+        "supplyUsd": 4827548898.31,
+        "supplyDay": "2026-12-03",
         "flagsChecked": true,
-        "updatedAt": "2026-12-01T23:10:08.668Z",
+        "updatedAt": "2026-12-03T04:18:50.738Z",
         "tokenSymbols": [
           "USDe"
         ],
@@ -331,12 +331,12 @@
       "one_liner": "Real-world credit pools on-chain — invoices, trade finance, structured credit. Epoch-based redemptions; counterparty risk on each pool.",
       "mislabel": false,
       "lane": "main",
-      "tvl": 709407227,
+      "tvl": 709739403,
       "tvlSource": "defillama",
-      "apyBase": 5.52008,
+      "apyBase": 4.32714,
       "apyReward": null,
-      "apyBase7d": 5.52008,
-      "apyMean30d": 5.10937,
+      "apyBase7d": 4.32714,
+      "apyMean30d": 5.05485,
       "poolCount": 28,
       "symbol": "USAT",
       "poolChain": "Ethereum",
@@ -363,40 +363,40 @@
       "one_liner": "Yield from Figure's home-equity loans (HELOCs), passed on through Hastra's PRIME token. Real US consumer credit from a listed lender; redemption terms are not clearly published.",
       "mislabel": false,
       "lane": "main",
-      "tvl": 532205002,
+      "tvl": 534636217,
       "tvlSource": "defillama",
-      "apyBase": 7.49937,
+      "apyBase": 7.18996,
       "apyReward": null,
       "apyBase7d": null,
-      "apyMean30d": 6.78121,
+      "apyMean30d": 6.82292,
       "poolCount": 5,
       "symbol": "PRIME",
       "poolChain": "Ethereum",
       "flows": {
         "status": "full",
         "since": null,
-        "asOf": "2026-11-30",
-        "in30": 105589098.47,
-        "out30": 235769578.66,
-        "net7": -21557378.25,
-        "net30": -130180480.19,
+        "asOf": "2026-12-02",
+        "in30": 109102734.42,
+        "out30": 229427997.29,
+        "net7": 6197825.04,
+        "net30": -120325262.87,
         "maxOut30": 16932977.04,
         "maxOutDay": "2026-11-18",
         "maxOutTx": "0xa4b49552581438290c74d0627fe2c678e47c638b156d613455467e61b9f53404",
-        "supplyUsd": 306718952.58,
-        "supplyDay": "2026-12-01",
+        "supplyUsd": 310251554.03,
+        "supplyDay": "2026-12-03",
         "flagsChecked": true,
         "flags": [
           {
             "kind": "outflow",
-            "share": 0.42442920169776654
+            "share": 0.38783129788815923
           },
           {
             "kind": "big-redemption",
-            "share": 0.05520681685122465
+            "share": 0.05457821828844678
           }
         ],
-        "updatedAt": "2026-12-01T23:10:08.668Z",
+        "updatedAt": "2026-12-03T04:18:50.738Z",
         "tokenSymbols": [
           "PRIME",
           "AUTO"
@@ -432,30 +432,30 @@
       "one_liner": "Treasury-backed stablecoin with yield redistribution via USUAL governance token. T-bill backing is real, but protocol structure is newer.",
       "mislabel": false,
       "lane": "main",
-      "tvl": 495387838,
+      "tvl": 492465599,
       "tvlSource": "defillama",
-      "apyBase": 10.79063,
-      "apyReward": 16.03313,
+      "apyBase": 10.75268,
+      "apyReward": 17.86186,
       "apyBase7d": null,
-      "apyMean30d": 27.39313,
+      "apyMean30d": 27.31358,
       "poolCount": 5,
       "symbol": "USUALX",
       "poolChain": "Ethereum",
       "flows": {
         "status": "full",
         "since": null,
-        "asOf": "2026-11-30",
-        "in30": 4079269.44,
-        "out30": 8312448.48,
-        "net7": -418175.4,
-        "net30": -4233179.04,
+        "asOf": "2026-12-02",
+        "in30": 4196147.3,
+        "out30": 8173135.79,
+        "net7": -128689.37,
+        "net30": -3976988.48,
         "maxOut30": 26472.35,
         "maxOutDay": "2026-11-10",
         "maxOutTx": "0x1a25e4a708d91901057b0cb3851a18dd608ca4b18daeb67d746a9be8fbc58d86",
-        "supplyUsd": 536994071.97,
-        "supplyDay": "2026-12-01",
+        "supplyUsd": 537117756.88,
+        "supplyDay": "2026-12-03",
         "flagsChecked": true,
-        "updatedAt": "2026-12-01T23:10:08.668Z",
+        "updatedAt": "2026-12-03T04:18:50.738Z",
         "tokenSymbols": [
           "USD0"
         ],
@@ -483,30 +483,30 @@
       "one_liner": "Invesco's tokenized short-term Treasury bond ETF. Institutional pedigree, Securitize-distributed.",
       "mislabel": false,
       "lane": "main",
-      "tvl": 457110547,
+      "tvl": 454932212,
       "tvlSource": "defillama",
-      "apyBase": 3.90471,
+      "apyBase": 3.91352,
       "apyReward": null,
-      "apyBase7d": 3.66977,
-      "apyMean30d": 3.60492,
+      "apyBase7d": 3.66893,
+      "apyMean30d": 3.62984,
       "poolCount": 3,
       "symbol": "USTB",
       "poolChain": "Ethereum",
       "flows": {
         "status": "full",
         "since": null,
-        "asOf": "2026-11-30",
-        "in30": 190198312.95,
-        "out30": 171453202.64,
-        "net7": -23424377.28,
-        "net30": 18745110.31,
+        "asOf": "2026-12-02",
+        "in30": 192241014.08,
+        "out30": 159529695.71,
+        "net7": -708396.98,
+        "net30": 32711318.37,
         "maxOut30": 21577910.89,
         "maxOutDay": "2026-11-25",
         "maxOutTx": "0xfe64c2d07bf02f0f63b261977ada008149ae97dcc45cd27cbcee1de50cf5f70c",
-        "supplyUsd": 450725391.58,
-        "supplyDay": "2026-12-01",
+        "supplyUsd": 453098361.97,
+        "supplyDay": "2026-12-03",
         "flagsChecked": true,
-        "updatedAt": "2026-12-01T23:10:08.668Z",
+        "updatedAt": "2026-12-03T04:18:50.738Z",
         "tokenSymbols": [
           "USTB"
         ],
@@ -534,13 +534,13 @@
       "one_liner": "Euro and USD Treasury-backed tokens. EU-regulated issuer, multiple backing strategies including T-bills and basis yield.",
       "mislabel": false,
       "lane": "main",
-      "tvl": 443115728,
+      "tvl": 444944745,
       "tvlSource": "defillama",
       "apyBase": 6.54,
       "apyReward": null,
       "apyBase7d": null,
-      "apyMean30d": 7.26188,
-      "poolCount": 29,
+      "apyMean30d": 7.22423,
+      "poolCount": 30,
       "symbol": "USDC",
       "poolChain": "Base",
       "flows": {
@@ -564,7 +564,7 @@
       "one_liner": "Payment financing and receivables on Solana. Newer protocol, growing TVL but limited track record. Private credit risk.",
       "mislabel": false,
       "lane": "main",
-      "tvl": 403914125.83701366,
+      "tvl": 403915657.47573996,
       "tvlSource": "defillama",
       "apyBase": null,
       "apyReward": null,
@@ -594,12 +594,12 @@
       "one_liner": "Loans to AI companies, backed by their GPUs (70-80% loan-to-value, Delaware SPV), with the unlent cash in T-bills. Withdrawals go through a queue, not on demand.",
       "mislabel": false,
       "lane": "main",
-      "tvl": 399134437,
+      "tvl": 399046300,
       "tvlSource": "defillama",
-      "apyBase": 6.81,
+      "apyBase": 6.86,
       "apyReward": null,
-      "apyBase7d": 6.81,
-      "apyMean30d": 6.77757,
+      "apyBase7d": 6.86,
+      "apyMean30d": 6.77519,
       "poolCount": 1,
       "symbol": "SUSDAI",
       "poolChain": "Arbitrum",
@@ -624,36 +624,36 @@
       "one_liner": "Reinsurance-backed yield protocol. Novel backing type (reinsurance premiums). Limited track record, higher risk.",
       "mislabel": false,
       "lane": "main",
-      "tvl": 343024569,
+      "tvl": 338200882,
       "tvlSource": "defillama",
-      "apyBase": 6.80116,
+      "apyBase": 6.80242,
       "apyReward": null,
       "apyBase7d": null,
-      "apyMean30d": 6.90839,
+      "apyMean30d": 6.90486,
       "poolCount": 2,
       "symbol": "REUSD",
       "poolChain": "Ethereum",
       "flows": {
         "status": "full",
         "since": null,
-        "asOf": "2026-11-30",
-        "in30": 26115045.56,
-        "out30": 64380134.6,
-        "net7": -2669090.08,
-        "net30": -38265089.03,
+        "asOf": "2026-12-02",
+        "in30": 25892645.74,
+        "out30": 64348375.44,
+        "net7": -3367013.63,
+        "net30": -38455729.69,
         "maxOut30": 1110000,
         "maxOutDay": "2026-11-21",
         "maxOutTx": "0x97881f86249070e9d44e9c417e9b5cc1faf851cc280b02014a5821478d2089b2",
-        "supplyUsd": 343377998.26,
-        "supplyDay": "2026-12-01",
+        "supplyUsd": 342406894.36,
+        "supplyDay": "2026-12-03",
         "flagsChecked": true,
         "flags": [
           {
             "kind": "outflow",
-            "share": 0.11143721852813317
+            "share": 0.11231003324961356
           }
         ],
-        "updatedAt": "2026-12-01T23:10:08.668Z",
+        "updatedAt": "2026-12-03T04:18:50.738Z",
         "tokenSymbols": [
           "reUSD",
           "reUSDe"
@@ -695,7 +695,7 @@
           "name": "Stablecoins and other tokenized Treasury funds (the rest of the reserves)"
         }
       ],
-      "tvl": 317523833.3106127,
+      "tvl": 317629277.7754207,
       "tvlSource": "defillama",
       "apyBase": null,
       "apyReward": null,
@@ -707,28 +707,28 @@
       "flows": {
         "status": "full",
         "since": null,
-        "asOf": "2026-11-30",
-        "in30": 18964531.44,
-        "out30": 193611970.09,
-        "net7": -3585170.75,
-        "net30": -174647438.65,
+        "asOf": "2026-12-02",
+        "in30": 26715550.31,
+        "out30": 193824925.98,
+        "net7": 4636600.26,
+        "net30": -167109375.67,
         "maxOut30": 99906700,
         "maxOutDay": "2026-11-12",
         "maxOutTx": "0x2b7d8db6a8d761b16fb212cd85e48f2b8809c658dec9d226d98fd6fa67c077b6",
-        "supplyUsd": 317286748.66,
-        "supplyDay": "2026-12-01",
+        "supplyUsd": 317276530.6,
+        "supplyDay": "2026-12-03",
         "flagsChecked": true,
         "flags": [
           {
             "kind": "outflow",
-            "share": 0.5504403804657817
+            "share": 0.5266994547368908
           },
           {
             "kind": "big-redemption",
-            "share": 0.31487826208140446
+            "share": 0.3148884029013148
           }
         ],
-        "updatedAt": "2026-12-01T23:10:08.668Z",
+        "updatedAt": "2026-12-03T04:18:50.738Z",
         "tokenSymbols": [
           "USDtb"
         ],
@@ -756,7 +756,7 @@
       "one_liner": "Reinsurance: the token's value rises as premiums are earned and falls when claims are paid (storms, disasters). The collateral is held in yield-bearing dollars (sUSDe, sUSDS, T-bills, syrupUSDC), so it also carries their risk.",
       "mislabel": false,
       "lane": "main",
-      "tvl": 266780037,
+      "tvl": 263593466,
       "tvlSource": "defillama",
       "apyBase": 11.02,
       "apyReward": null,
@@ -788,12 +788,12 @@
       "one_liner": "Stablecoin vaults backed by short US T-bills and money market funds, held through bankruptcy-remote SPVs. Mostly sold white-label inside fintech apps, not bought directly.",
       "mislabel": false,
       "lane": "main",
-      "tvl": 215832988,
+      "tvl": 216033949,
       "tvlSource": "defillama",
-      "apyBase": 10.70089,
+      "apyBase": 9.99931,
       "apyReward": null,
-      "apyBase7d": 9.99607,
-      "apyMean30d": 10.70089,
+      "apyBase7d": 9.99614,
+      "apyMean30d": 10.5917,
       "poolCount": 25,
       "symbol": "USDC",
       "poolChain": "Avalanche",
@@ -833,25 +833,25 @@
           "name": "Smaller Nest vaults (T-bills, credit, basis carry)"
         }
       ],
-      "tvl": 210874003,
+      "tvl": 215541439,
       "tvlSource": "defillama",
-      "apyBase": 10.19981,
+      "apyBase": 9.77728,
       "apyReward": null,
       "apyBase7d": null,
-      "apyMean30d": 11.02516,
+      "apyMean30d": 10.99908,
       "poolCount": 28,
       "symbol": "NOPAL",
       "poolChain": "BSC",
       "flows": {
         "status": "full",
         "since": null,
-        "asOf": "2026-11-30",
+        "asOf": "2026-12-02",
         "noPrice": true,
         "symbols": [
           "nETHERFI",
           "nCLO"
         ],
-        "updatedAt": "2026-12-01T23:10:08.668Z",
+        "updatedAt": "2026-12-03T04:18:50.738Z",
         "tokenSymbols": [
           "nOPAL",
           "nETHERFI",
@@ -941,19 +941,19 @@
       "one_liner": "Tokenized credit funds — Apollo CLO, Hamilton Lane senior credit. Institutional managers, Securitize as platform. Accredited investors only.",
       "mislabel": false,
       "lane": "main",
-      "tvl": 170239802,
+      "tvl": 170263669,
       "tvlSource": "defillama",
-      "apyBase": 5.24192,
+      "apyBase": 4.86787,
       "apyReward": null,
       "apyBase7d": null,
-      "apyMean30d": 4.80601,
+      "apyMean30d": 4.8064,
       "poolCount": 7,
       "symbol": "STAC",
       "poolChain": "Ethereum",
       "flows": {
         "status": "full",
         "since": null,
-        "asOf": "2026-11-30",
+        "asOf": "2026-12-02",
         "in30": 20176823.22,
         "out30": 25971635.08,
         "net7": 0,
@@ -961,16 +961,16 @@
         "maxOut30": 25895691.72,
         "maxOutDay": "2026-11-10",
         "maxOutTx": "0x2a03c98f899b53f4f1a81497446eb241c8a31651fe1aa5ae26bc760980600468",
-        "supplyUsd": 128300086.96,
-        "supplyDay": "2026-12-01",
+        "supplyUsd": 128311918.17,
+        "supplyDay": "2026-12-03",
         "flagsChecked": true,
         "flags": [
           {
             "kind": "big-redemption",
-            "share": 0.20183689921038123
+            "share": 0.20181828849949512
           }
         ],
-        "updatedAt": "2026-12-01T23:10:08.668Z",
+        "updatedAt": "2026-12-03T04:18:50.738Z",
         "tokenSymbols": [
           "STAC",
           "ACRED"
@@ -1006,7 +1006,7 @@
       "one_liner": "A dollar token earning a hedged gold carry trade (long physical gold, short CME gold futures, plus gold lending) and T-bills through Theo's thBILL. Minting and redeeming is for whitelisted firms only.",
       "mislabel": false,
       "lane": "main",
-      "tvl": 137790904.0317508,
+      "tvl": 136975884.96919498,
       "tvlSource": "defillama",
       "apyBase": null,
       "apyReward": null,
@@ -1036,19 +1036,19 @@
       "one_liner": "A 'dollar' backed mostly (~82%) by Strategy's STRC preferred shares; the yield is their dividend. It lost up to 30% of its value when STRC fell, so it does not behave like a dollar.",
       "mislabel": false,
       "lane": "main",
-      "tvl": 126602603,
+      "tvl": 120189769,
       "tvlSource": "defillama",
-      "apyBase": 13.89681,
+      "apyBase": 13.98644,
       "apyReward": null,
       "apyBase7d": null,
-      "apyMean30d": 13.49247,
+      "apyMean30d": 13.52001,
       "poolCount": 1,
       "symbol": "APXUSD",
       "poolChain": "Ethereum",
       "flows": {
         "status": "full",
         "since": null,
-        "asOf": "2026-11-30",
+        "asOf": "2026-12-02",
         "in30": 0,
         "out30": 26331421.53,
         "net7": 0,
@@ -1056,20 +1056,20 @@
         "maxOut30": 14413050,
         "maxOutDay": "2026-11-18",
         "maxOutTx": "0x08aa756681bb93c7600e591ea2090fb8097b7146e3e5e9cc742a637665f2ac30",
-        "supplyUsd": 254513638.95,
-        "supplyDay": "2026-12-01",
+        "supplyUsd": 253334550.97,
+        "supplyDay": "2026-12-03",
         "flagsChecked": true,
         "flags": [
           {
             "kind": "outflow",
-            "share": 0.10345780147164117
+            "share": 0.10393932224971168
           },
           {
             "kind": "big-redemption",
-            "share": 0.056629774575669777
+            "share": 0.056893344965990786
           }
         ],
-        "updatedAt": "2026-12-01T23:10:08.668Z",
+        "updatedAt": "2026-12-03T04:18:50.738Z",
         "tokenSymbols": [
           "apxUSD"
         ],
@@ -1097,7 +1097,7 @@
       "one_liner": "Loans to large crypto trading firms, run by a Finnish asset manager. Deposits in AUSD on Monad; loan data checked live through Accountable. Real credit risk, but the borrowers are crypto firms, not the real economy.",
       "mislabel": false,
       "lane": "main",
-      "tvl": 106662254.61394759,
+      "tvl": 106606545.40858471,
       "tvlSource": "defillama",
       "apyBase": null,
       "apyReward": null,
@@ -1109,69 +1109,6 @@
       "flows": {
         "status": "untracked",
         "reason": "chain"
-      }
-    },
-    {
-      "slug": "frax-usd",
-      "name": "Frax USD (frxUSD)",
-      "issuer": "Frax Finance",
-      "backing_type": "government-debt",
-      "trust_tier": 2,
-      "tier_overrides": null,
-      "wrapper": "token-wrapper",
-      "jurisdiction": "US",
-      "redemption": "daily",
-      "chains": [
-        "ethereum"
-      ],
-      "one_liner": "A stablecoin backed 1:1 by tokenized T-bill funds held at approved custodians (WisdomTree, Superstate, BlackRock BUIDL). Yield goes to sfrxUSD holders. Reserve reports are self-published, not audited.",
-      "mislabel": false,
-      "lane": "main",
-      "holds": [
-        {
-          "slug": "blackrock-buidl",
-          "name": "BlackRock BUIDL"
-        },
-        {
-          "name": "WisdomTree WTGXX"
-        },
-        {
-          "name": "Superstate USTB"
-        }
-      ],
-      "tvl": 91165317.8564194,
-      "tvlSource": "defillama",
-      "apyBase": null,
-      "apyReward": null,
-      "apyBase7d": null,
-      "apyMean30d": null,
-      "poolCount": 0,
-      "symbol": null,
-      "poolChain": null,
-      "flows": {
-        "status": "full",
-        "since": null,
-        "asOf": "2026-11-30",
-        "in30": 59411449.38,
-        "out30": 64281000.05,
-        "net7": 1112501.29,
-        "net30": -4869550.67,
-        "maxOut30": 2524959.07,
-        "maxOutDay": "2026-11-16",
-        "maxOutTx": "0xb5f9c2c5931f3563878f26bd1b6b951417b6c2ec95a33d58b5af1ed936226a38",
-        "supplyUsd": 83396167.41,
-        "supplyDay": "2026-12-01",
-        "flagsChecked": true,
-        "updatedAt": "2026-12-01T23:10:08.668Z",
-        "tokenSymbols": [
-          "frxUSD"
-        ],
-        "tokenLinks": [
-          {
-            "symbol": "frxUSD",
-            "address": "0xcacd6fd266af91b8aed52accc382b4e165586e29"
-          }
-        ]
       }
     },
     {
@@ -1221,18 +1158,81 @@
           "name": "Smaller crypto vaults (SUI, BLUE, BTC, basis, concentrated liquidity)"
         }
       ],
-      "tvl": 89817378,
+      "tvl": 92101496,
       "tvlSource": "defillama",
-      "apyBase": 11.87135,
+      "apyBase": 12.69428,
       "apyReward": null,
       "apyBase7d": null,
-      "apyMean30d": 14.56975,
+      "apyMean30d": 14.22641,
       "poolCount": 26,
       "symbol": "USDC",
       "poolChain": "Ethereum",
       "flows": {
         "status": "untracked",
         "reason": "no-token"
+      }
+    },
+    {
+      "slug": "frax-usd",
+      "name": "Frax USD (frxUSD)",
+      "issuer": "Frax Finance",
+      "backing_type": "government-debt",
+      "trust_tier": 2,
+      "tier_overrides": null,
+      "wrapper": "token-wrapper",
+      "jurisdiction": "US",
+      "redemption": "daily",
+      "chains": [
+        "ethereum"
+      ],
+      "one_liner": "A stablecoin backed 1:1 by tokenized T-bill funds held at approved custodians (WisdomTree, Superstate, BlackRock BUIDL). Yield goes to sfrxUSD holders. Reserve reports are self-published, not audited.",
+      "mislabel": false,
+      "lane": "main",
+      "holds": [
+        {
+          "slug": "blackrock-buidl",
+          "name": "BlackRock BUIDL"
+        },
+        {
+          "name": "WisdomTree WTGXX"
+        },
+        {
+          "name": "Superstate USTB"
+        }
+      ],
+      "tvl": 89341632.01938559,
+      "tvlSource": "defillama",
+      "apyBase": null,
+      "apyReward": null,
+      "apyBase7d": null,
+      "apyMean30d": null,
+      "poolCount": 0,
+      "symbol": null,
+      "poolChain": null,
+      "flows": {
+        "status": "full",
+        "since": null,
+        "asOf": "2026-12-02",
+        "in30": 59618921.98,
+        "out30": 63246623.16,
+        "net7": -334741.28,
+        "net30": -3627701.17,
+        "maxOut30": 2524959.07,
+        "maxOutDay": "2026-11-16",
+        "maxOutTx": "0xb5f9c2c5931f3563878f26bd1b6b951417b6c2ec95a33d58b5af1ed936226a38",
+        "supplyUsd": 82795950.93,
+        "supplyDay": "2026-12-03",
+        "flagsChecked": true,
+        "updatedAt": "2026-12-03T04:18:50.738Z",
+        "tokenSymbols": [
+          "frxUSD"
+        ],
+        "tokenLinks": [
+          {
+            "symbol": "frxUSD",
+            "address": "0xcacd6fd266af91b8aed52accc382b4e165586e29"
+          }
+        ]
       }
     },
     {
@@ -1251,7 +1251,7 @@
       "one_liner": "Not something you can buy: the old MakerDAO real-world loan vaults that back USDS (e.g. New Silver real-estate loans, Fortunafi). Shown so you know USDS holds them.",
       "mislabel": false,
       "lane": "main",
-      "tvl": 62853612.306872204,
+      "tvl": 62856250.442569345,
       "tvlSource": "defillama",
       "apyBase": null,
       "apyReward": null,
@@ -1285,36 +1285,30 @@
       "one_liner": "VanEck's tokenized US T-bill fund, issued through Securitize. Daily redemptions, institutional investors only.",
       "mislabel": false,
       "lane": "main",
-      "tvl": 58385121,
+      "tvl": 58390901,
       "tvlSource": "defillama",
-      "apyBase": 3.6794,
+      "apyBase": 4.05848,
       "apyReward": null,
       "apyBase7d": null,
-      "apyMean30d": 3.86444,
+      "apyMean30d": 3.85937,
       "poolCount": 4,
       "symbol": "VBILL",
       "poolChain": "Ethereum",
       "flows": {
         "status": "full",
         "since": null,
-        "asOf": "2026-11-30",
-        "in30": 7095080.28,
+        "asOf": "2026-12-02",
+        "in30": 5093635.21,
         "out30": 157281.74,
-        "net7": -128658.7,
-        "net30": 6937798.54,
+        "net7": 22851.69,
+        "net30": 4936353.47,
         "maxOut30": 151584.6,
         "maxOutDay": "2026-11-25",
         "maxOutTx": "0x726d9b8cd7d3aed5a21f2d1d130c69ab52b96f9ddb420051bf82eaecbef96089",
-        "supplyUsd": 31662355.09,
-        "supplyDay": "2026-12-01",
+        "supplyUsd": 31665489.66,
+        "supplyDay": "2026-12-03",
         "flagsChecked": true,
-        "flags": [
-          {
-            "kind": "inflow",
-            "share": 0.21911820900103474
-          }
-        ],
-        "updatedAt": "2026-12-01T23:10:08.668Z",
+        "updatedAt": "2026-12-03T04:18:50.738Z",
         "tokenSymbols": [
           "VBILL"
         ],
@@ -1348,40 +1342,40 @@
       "one_liner": "Tokenized US T-bill vault. Known issuer, regulated but BVI-domiciled — one notch below US-regulated wrappers.",
       "mislabel": false,
       "lane": "main",
-      "tvl": 31172050,
+      "tvl": 31175164,
       "tvlSource": "defillama",
-      "apyBase": 3.58997,
+      "apyBase": 3.61209,
       "apyReward": null,
-      "apyBase7d": 2.97269,
-      "apyMean30d": 3.65926,
+      "apyBase7d": 3.4941,
+      "apyMean30d": 3.65938,
       "poolCount": 2,
       "symbol": "TBILL",
       "poolChain": "Ethereum",
       "flows": {
         "status": "full",
         "since": null,
-        "asOf": "2026-11-30",
-        "in30": 472215.96,
-        "out30": 2565168.6,
-        "net7": 0,
-        "net30": -2092952.64,
+        "asOf": "2026-12-02",
+        "in30": 473220.1,
+        "out30": 2565670.67,
+        "net7": 502.06,
+        "net30": -2092450.58,
         "maxOut30": 1777120,
         "maxOutDay": "2026-11-03",
         "maxOutTx": "0x60e0ab8ce72c9983e55cad9ad54033a210900dd605e5ed263e75de05e3429b95",
-        "supplyUsd": 19818873.65,
-        "supplyDay": "2026-12-01",
+        "supplyUsd": 19818371.58,
+        "supplyDay": "2026-12-03",
         "flagsChecked": true,
         "flags": [
           {
             "kind": "outflow",
-            "share": 0.10560401548111154
+            "share": 0.1055813577492263
           },
           {
             "kind": "big-redemption",
-            "share": 0.08966806243250346
+            "share": 0.08967033404598022
           }
         ],
-        "updatedAt": "2026-12-01T23:10:08.668Z",
+        "updatedAt": "2026-12-03T04:18:50.738Z",
         "tokenSymbols": [
           "TBILL"
         ],
@@ -1414,7 +1408,7 @@
       "one_liner": "Mostly the Janus Henderson Anemoy Treasury Fund (JTRSY): 0-3 month US T-bills in a BVI-regulated fund, daily USDC redemption, non-US professional investors only. The same issuer also runs smaller credit funds (Apollo credit, AAA CLO).",
       "mislabel": false,
       "lane": "main",
-      "tvl": 27746675.72803897,
+      "tvl": 27750067.953275576,
       "tvlSource": "defillama",
       "apyBase": null,
       "apyReward": null,
@@ -1426,28 +1420,28 @@
       "flows": {
         "status": "full",
         "since": null,
-        "asOf": "2026-11-30",
-        "in30": 4733176.34,
-        "out30": 77908847.03,
-        "net7": -993982.08,
-        "net30": -73175670.7,
+        "asOf": "2026-12-02",
+        "in30": 4832829.64,
+        "out30": 78407247.03,
+        "net7": -897146.7,
+        "net30": -73574417.39,
         "maxOut30": 50041916.11,
         "maxOutDay": "2026-11-06",
         "maxOutTx": "0xaf3617c3d2581c675e5ba273449266c38f846685e1bbe9d09575c57f288abd35",
         "supplyUsd": 23467631.38,
-        "supplyDay": "2026-12-01",
+        "supplyDay": "2026-12-03",
         "flagsChecked": true,
         "flags": [
           {
             "kind": "outflow",
-            "share": 3.1181532353465795
+            "share": 3.1351445832852223
           },
           {
             "kind": "big-redemption",
             "share": 2.1323803544084035
           }
         ],
-        "updatedAt": "2026-12-01T23:10:08.668Z",
+        "updatedAt": "2026-12-03T04:18:50.738Z",
         "tokenSymbols": [
           "JTRSY"
         ],
@@ -1480,12 +1474,12 @@
       "one_liner": "Two kinds of product: rcUSD, a dollar token backed by tokenized money market funds and stablecoins, and fixed-term pools of emerging-market consumer credit (VRPC). R25 keeps an undisclosed spread.",
       "mislabel": false,
       "lane": "main",
-      "tvl": 8316056,
+      "tvl": 8314939,
       "tvlSource": "defillama",
-      "apyBase": 8.32936,
+      "apyBase": 8.32926,
       "apyReward": null,
       "apyBase7d": null,
-      "apyMean30d": 8.31847,
+      "apyMean30d": 8.31853,
       "poolCount": 1,
       "symbol": "RCUSDP",
       "poolChain": "Sui",
@@ -1511,19 +1505,19 @@
       "one_liner": "Claims US Treasury backing but opaque issuer structure. Proceed with caution — transparency far below institutional standards.",
       "mislabel": false,
       "lane": "main",
-      "tvl": 7570298,
+      "tvl": 7519404,
       "tvlSource": "defillama",
       "apyBase": null,
       "apyReward": null,
       "apyBase7d": null,
-      "apyMean30d": 4.54664,
+      "apyMean30d": 4.58134,
       "poolCount": 2,
       "symbol": "STUSDT",
       "poolChain": "Tron",
       "flows": {
         "status": "full",
         "since": null,
-        "asOf": "2026-11-30",
+        "asOf": "2026-12-02",
         "in30": 0,
         "out30": 1816700.5,
         "net7": 0,
@@ -1532,7 +1526,7 @@
         "maxOutDay": "2026-11-13",
         "maxOutTx": "0xd4d43682c6e68200fdf2825e443c0dcb7fede82ea765fcec1b5bfd5905238979",
         "supplyUsd": 18674.03,
-        "supplyDay": "2026-12-01",
+        "supplyDay": "2026-12-03",
         "flagsChecked": true,
         "flags": [
           {
@@ -1544,7 +1538,7 @@
             "share": 97.12570482921602
           }
         ],
-        "updatedAt": "2026-12-01T23:10:08.668Z",
+        "updatedAt": "2026-12-03T04:18:50.738Z",
         "tokenSymbols": [
           "stUSDT"
         ],
@@ -1579,7 +1573,7 @@
         "one_liner": "Tokenized US rental properties. Each token is a share in an LLC holding a single property. Rental yield distributed weekly.",
         "mislabel": false,
         "lane": "real-estate",
-        "tvl": 155047700.5572807,
+        "tvl": 154961199.4094904,
         "tvlSource": "defillama",
         "apyBase": null,
         "apyReward": null,
@@ -1610,7 +1604,7 @@
         "one_liner": "Fractional US rental real estate. Similar model to RealT but on Algorand. Rental income distributed to token holders.",
         "mislabel": false,
         "lane": "real-estate",
-        "tvl": 101449802.034328,
+        "tvl": 101377686.13580541,
         "tvlSource": "defillama",
         "apyBase": null,
         "apyReward": null,
@@ -1643,7 +1637,7 @@
         "one_liner": "Tokenized US equities — TSLA, NVDA, etc. on-chain. Not a yield product; equity exposure only.",
         "mislabel": false,
         "lane": "equity",
-        "tvl": 982704621.8273432,
+        "tvl": 983596090.0820041,
         "tvlSource": "coingecko",
         "apyBase": null,
         "apyReward": null,
@@ -1664,11 +1658,11 @@
     {
       "slug": "spiko",
       "name": "Spiko",
-      "tvl": 782066739,
+      "tvl": 783588972,
       "chains": [
         "Arbitrum"
       ],
-      "apyBase": 2.8245,
+      "apyBase": 2.81996,
       "category": "RWA",
       "url": "https://defillama.com/protocol/spiko",
       "flows": {
@@ -1679,11 +1673,11 @@
     {
       "slug": "theo-network-thbill",
       "name": "Theo Network thBill",
-      "tvl": 60169064,
+      "tvl": 60163998,
       "chains": [
         "Ethereum"
       ],
-      "apyBase": 3.30507,
+      "apyBase": 2.67955,
       "category": "RWA",
       "url": "https://defillama.com/protocol/theo-network-thbill",
       "flows": {
@@ -1696,7 +1690,7 @@
     {
       "slug": "brickken",
       "name": "Brickken",
-      "tvl": 42639493.376134925,
+      "tvl": 42613558.48784556,
       "chains": [],
       "apyBase": null,
       "category": "RWA",
@@ -1709,7 +1703,7 @@
     {
       "slug": "kaio",
       "name": "KAIO",
-      "tvl": 34657130.239501424,
+      "tvl": 34649719.40597457,
       "chains": [],
       "apyBase": null,
       "category": "RWA",
@@ -1722,7 +1716,7 @@
     {
       "slug": "goldfinger",
       "name": "GoldFinger",
-      "tvl": 23532049.016602643,
+      "tvl": 23516376.6562013,
       "chains": [],
       "apyBase": null,
       "category": "RWA",
@@ -1735,11 +1729,11 @@
     {
       "slug": "matrixdock-stbt",
       "name": "MatrixDock STBT",
-      "tvl": 23500023,
+      "tvl": 23504427,
       "chains": [
         "Ethereum"
       ],
-      "apyBase": 3.76,
+      "apyBase": 3.75,
       "category": "RWA",
       "url": "https://defillama.com/protocol/matrixdock-stbt",
       "flows": {
@@ -1750,7 +1744,7 @@
     {
       "slug": "paimon",
       "name": "Paimon",
-      "tvl": 14135883.680593066,
+      "tvl": 14123508.214696268,
       "chains": [],
       "apyBase": null,
       "category": "RWA",
@@ -1763,7 +1757,7 @@
     {
       "slug": "clearpool-tpool",
       "name": "Clearpool TPOOL",
-      "tvl": 14101814.318936387,
+      "tvl": 14088682.704203527,
       "chains": [],
       "apyBase": null,
       "category": "RWA",
@@ -1776,11 +1770,11 @@
     {
       "slug": "gaib",
       "name": "GAIB",
-      "tvl": 13795188,
+      "tvl": 13800758,
       "chains": [
         "Ethereum"
       ],
-      "apyBase": 10.893,
+      "apyBase": 10.9739,
       "category": "RWA",
       "url": "https://defillama.com/protocol/gaib",
       "flows": {
@@ -1806,11 +1800,11 @@
     {
       "slug": "openeden-usdo",
       "name": "OpenEden USDO",
-      "tvl": 12756951,
+      "tvl": 12758157,
       "chains": [
         "Ethereum"
       ],
-      "apyBase": 3.44368,
+      "apyBase": 3.45271,
       "category": "RWA",
       "url": "https://defillama.com/protocol/openeden-usdo",
       "flows": {
@@ -1819,9 +1813,22 @@
       }
     },
     {
+      "slug": "defa-by-invoicemate",
+      "name": "Defa By InvoiceMate",
+      "tvl": 12336765.606834322,
+      "chains": [],
+      "apyBase": null,
+      "category": "RWA",
+      "url": "https://defillama.com/protocol/defa-by-invoicemate",
+      "flows": {
+        "status": "untracked",
+        "reason": "not-reviewed"
+      }
+    },
+    {
       "slug": "binaryx-platform",
       "name": "Binaryx Platform",
-      "tvl": 9005864.879580656,
+      "tvl": 8998279.694682583,
       "chains": [],
       "apyBase": null,
       "category": "RWA",
@@ -1834,11 +1841,11 @@
     {
       "slug": "vault-street",
       "name": "Vault Street",
-      "tvl": 7305232,
+      "tvl": 7387276,
       "chains": [
         "Ethereum"
       ],
-      "apyBase": 6.69164,
+      "apyBase": 6.72076,
       "category": "RWA",
       "url": "https://defillama.com/protocol/vault-street",
       "flows": {
@@ -1847,22 +1854,9 @@
       }
     },
     {
-      "slug": "defa-by-invoicemate",
-      "name": "Defa By InvoiceMate",
-      "tvl": 7188687.715654356,
-      "chains": [],
-      "apyBase": null,
-      "category": "RWA",
-      "url": "https://defillama.com/protocol/defa-by-invoicemate",
-      "flows": {
-        "status": "untracked",
-        "reason": "not-reviewed"
-      }
-    },
-    {
       "slug": "solv-rwa",
       "name": "Solv RWA",
-      "tvl": 7107749.300127893,
+      "tvl": 6251024.591610679,
       "chains": [],
       "apyBase": null,
       "category": "RWA",
@@ -1875,7 +1869,7 @@
     {
       "slug": "mansory",
       "name": "Mansory",
-      "tvl": 5409131.0153869055,
+      "tvl": 5023854.865301271,
       "chains": [],
       "apyBase": null,
       "category": "RWA",
@@ -1894,7 +1888,7 @@
     "coverage": {
       "overLine": 30,
       "classifiedOverLine": 28,
-      "classifiedTvlShare": 0.9381016962968257
+      "classifiedTvlShare": 0.9376134796479628
     }
   }
 }
