@@ -550,5 +550,26 @@
     "one_liner": "VanEck's tokenized US T-bill fund, issued through Securitize. Daily redemptions, institutional investors only.",
     "mislabel": false,
     "lane": "main"
+  },
+
+  "spiko": {
+    "name": "Spiko",
+    "issuer": "Spiko (Twenty First Capital; SAFO managed by Amundi)",
+    "backing_type": "mixed/other",
+    "trust_tier": 2,
+    "tier_overrides": "Two kinds of fund under one DefiLlama name. The T-Bills funds alone would be government-debt. The SAFO funds (about 54% of the money) earn an overnight rate paid by a big bank through a total return swap, backed by a basket of US shares, not by T-bills. Tier 2, not 1: a regulated EU fund with CACEIS as custodian, but the issuer started in May 2024, and SAFO adds bank and swap risk.",
+    "wrapper": "regulated-fund",
+    "jurisdiction": "EU",
+    "redemption": "daily",
+    "chains": ["ethereum", "arbitrum", "polygon", "base"],
+    "tokens": [
+      { "chain": "ethereum", "address": "0xe4880249745eac5f1ed9d8f7df844792d560e750", "decimals": 5, "symbol": "USTBL" },
+      { "chain": "ethereum", "address": "0xa0769f7a8fc65e47de93797b4e21c073c117fc80", "decimals": 5, "symbol": "EUTBL" },
+      { "chain": "ethereum", "address": "0xcbade7d9bdee88411cb6cbcbb29952b742036992", "decimals": 5, "symbol": "SAFO" },
+      { "chain": "ethereum", "address": "0x0990b149e915cb08e2143a5c6f669c907eddc8b0", "decimals": 5, "symbol": "eurSAFO" }
+    ],
+    "one_liner": "French UCITS funds, approved by the AMF, open to non-professional investors. Two kinds: T-bill money market funds (USTBL, EUTBL) and Amundi's SAFO funds, which earn an overnight rate from a bank swap backed by US shares. Daily redemptions in fiat, USDC or EURC.",
+    "mislabel": false,
+    "lane": "main"
   }
 }
