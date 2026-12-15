@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-15T14:47:20.926Z",
+  "generatedAt": "2026-12-15T14:48:33.720Z",
   "source": "https://defillama.com",
   "config": {
     "flowsCard": true,
@@ -1869,7 +1869,7 @@
         "one_liner": "Tokenized US stocks such as TSLA and NVDA. Each token is a note from a BVI company that follows the stock's price; you do not own the share. Not a yield product.",
         "mislabel": false,
         "lane": "equity",
-        "tvl": 1006722378.2234601,
+        "tvl": 1008905701.956841,
         "tvlSource": "coingecko",
         "apyBase": null,
         "apyReward": null,
@@ -2104,7 +2104,7 @@
     "coverage": {
       "overLine": 30,
       "classifiedOverLine": 30,
-      "classifiedTvlShare": 0.9868234568709086
+      "classifiedTvlShare": 0.9868248920198016
     }
   }
 }
