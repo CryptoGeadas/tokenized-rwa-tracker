@@ -17,7 +17,7 @@ const full = { status: "full", flagsChecked: true, since: null, asOf: "2026-11-0
 test("a Big redemption sentence links to its transaction on Etherscan, in a new tab", () => {
   const html = flagSentence({ kind: "big-redemption", share: 0.12 }, full);
   assert.ok(html.includes(`<a href="https://etherscan.io/tx/${TX}" target="_blank" rel="noopener">$21.5M on 21 Oct ↗</a>`), html);
-  const strip = stripHtml({ config: { flowsCard: true, flagRules: { outflow: 0.1, bigRedemption: 0.05, inflow: 0.2 } }, mainStage: [{ slug: "b", name: "B", flows: full }] }, NOW);
+  const strip = stripHtml({ config: { flowsCard: true, flagRules: { outflow: 0.15, bigRedemption: 0.1, inflow: 0.2 } }, mainStage: [{ slug: "b", name: "B", flows: full }] }, NOW);
   assert.ok(strip.includes(`https://etherscan.io/tx/${TX}`));
   assert.ok(flowsCardHtml({ flows: full }, NOW).includes(`https://etherscan.io/tx/${TX}`));
   // a missing or malformed hash: the same words, no link
@@ -43,7 +43,7 @@ test("the card footer: one contract link per token, How money flows work, and th
 });
 
 test("the strip shows the SQD credit when it shows SQD data", () => {
-  const data = (flows) => ({ config: { flowsCard: true, flagRules: { outflow: 0.1, bigRedemption: 0.05, inflow: 0.2 } }, mainStage: [{ slug: "b", name: "B", flows }] });
+  const data = (flows) => ({ config: { flowsCard: true, flagRules: { outflow: 0.15, bigRedemption: 0.1, inflow: 0.2 } }, mainStage: [{ slug: "b", name: "B", flows }] });
   assert.match(stripHtml(data(full), NOW), /class="fl-credit" href="https:\/\/sqd\.dev"/);
   assert.match(stripHtml(data({ ...full, flags: undefined }), NOW), /fl-credit/, "the quiet line is SQD data too");
   assert.doesNotMatch(stripHtml(data({ status: "unavailable" }), NOW), /fl-credit/);
@@ -64,7 +64,7 @@ test("every methodology link from the page lands on a section that exists, and #
   assert.ok(ids.includes("flows"));
   for (const id of ids) assert.ok(methodology.includes(`id="${id}"`), `#${id}`);
   const flows = methodology.slice(methodology.indexOf('id="flows"'), methodology.indexOf("</section>", methodology.indexOf('id="flows"')));
-  for (const words of ["SQD", "mints", "burns", "Ethereum only", "finalized", "share of", "10%", "5%", "20%", "Collecting since", "As of", "Not tracked", "never change"])
+  for (const words of ["SQD", "mints", "burns", "Ethereum only", "finalized", "share of", "at the start", "15%", "10%", "20%", "Collecting since", "As of", "Not tracked", "never change"])
     assert.ok(flows.includes(words), words);
   assert.doesNotMatch(flows, /\bexit\b|unusual/i);
 });

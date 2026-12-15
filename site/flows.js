@@ -41,8 +41,9 @@ export const flagTagsHtml = (f) => {
 // One plain sentence per flag, used by the card and the strip, so both read the same.
 export function flagSentence(g, s) {
   const during = s.status === "partial" ? `since ${esc(fmtDay(s.since))}` : "in 30 days";
-  // today's supply can be smaller than what left: never "500% of its tokens"
-  const share = g.share == null || g.share >= 1 ? "more than its whole supply on Ethereum today." : `${Math.round(g.share * 100)}% of its tokens on Ethereum.`;
+  // the share is of the supply at the start of those days (#55). A mint and then a big redemption
+  // inside them can pass 100%: words, never "500% of its tokens"
+  const share = g.share == null || g.share > 1 ? "more than all its tokens on Ethereum at the start." : `${Math.round(g.share * 100)}% of its tokens on Ethereum at the start.`;
   if (g.kind === "outflow") return `${fmtUsd(s.net30)} more redeemed than minted ${during}, ${share}`;
   if (g.kind === "inflow") return `${fmtUsd(s.net30)} more minted than redeemed ${during}, ${share}`;
   // the reader can check it: the transaction on Etherscan (#30); a missing or malformed hash, no link

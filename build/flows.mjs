@@ -166,8 +166,11 @@ export function fundFlows(tokens, ledger, now = null) {
   finish(usd, cents);
   const supply = fundSupply(tokens, ledger);
   // a supply read that has been failing for over a week is too old to judge by: shown, no flags
-  const checked = !!supply && supply.day >= shiftDay(asOf, -SUPPLY_MAX_AGE_DAYS);
-  const flags = checked ? flagsOf(usd, supply.usd) : [];
+  // the supply at the start of the window (#55); 0 or less (a fund that started inside the
+  // window, or prices that moved a lot) is nothing to take a share of: not checked
+  const startUsd = supply ? supply.usd - usd.net30 : 0;
+  const checked = !!supply && supply.day >= shiftDay(asOf, -SUPPLY_MAX_AGE_DAYS) && startUsd >= 0.01;
+  const flags = checked ? flagsOf(usd, startUsd) : [];
   // flagsChecked: the rules were applied (numbers, a price, a fresh supply), so "no flags" means
   // nothing crossed a line, not "could not tell" — the strip (#29) counts only these as checked
   return { ...head, ...usd, ...(supply ? { supplyUsd: cents(supply.usd), supplyDay: supply.day } : {}), ...(checked ? { flagsChecked: true } : {}), ...(flags.length ? { flags } : {}), ...tail };
@@ -188,11 +191,10 @@ function fundSupply(tokens, ledger) {
 }
 
 // Flags (#28): facts from a published rule (flag-rules.mjs), never an opinion. Same window as the
-// numbers. Each carries its share of the fund's supply on Ethereum; the page words them.
-function flagsOf(s, supplyUsd) {
-  // nothing left on Ethereum: any redemption was more than the supply, so share null (JSON has no Infinity)
-  if (supplyUsd === 0) return [...(s.net30 < 0 ? [{ kind: "outflow", share: null }] : []), ...(s.maxOut30 > 0 ? [{ kind: "big-redemption", share: null }] : [])];
-  const net = s.net30 / supplyUsd, big = s.maxOut30 / supplyUsd, flags = [];
+// numbers. Each carries its share of the fund's supply on Ethereum at the window's start; the
+// page words them. An outflow is at most 100%: the supply today is never under zero.
+function flagsOf(s, startUsd) {
+  const net = s.net30 / startUsd, big = s.maxOut30 / startUsd, flags = [];
   if (net <= -FLAG_RULES.outflow) flags.push({ kind: "outflow", share: -net });
   if (big >= FLAG_RULES.bigRedemption) flags.push({ kind: "big-redemption", share: big });
   if (net >= FLAG_RULES.inflow) flags.push({ kind: "inflow", share: net });

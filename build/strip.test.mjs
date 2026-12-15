@@ -4,7 +4,7 @@ import assert from "node:assert/strict";
 import { stripHtml } from "../site/strip.js";
 
 const NOW = Date.parse("2026-11-05T06:00:00Z");
-const rules = { outflow: 0.1, bigRedemption: 0.05, inflow: 0.2 };
+const rules = { outflow: 0.15, bigRedemption: 0.1, inflow: 0.2 };
 const base = { status: "full", flagsChecked: true, since: null, asOf: "2026-11-04", updatedAt: "2026-11-05T04:40:00Z", in30: 0, out30: 0, net7: 0, net30: 0, maxOut30: 0 };
 const fund = (slug, name, flows) => ({ slug, name, flows: { ...base, ...flows } });
 const buidl = fund("buidl", "BlackRock BUIDL", { net30: -30.8e6, maxOut30: 21.5e6, maxOutDay: "2026-10-21", flags: [{ kind: "outflow", share: 0.18 }, { kind: "big-redemption", share: 0.12 }] });
@@ -24,9 +24,9 @@ test("one line per flagged fund with all its flags, largest net outflow first, i
   assert.deepEqual(order, ["BlackRock BUIDL", "Hashnote USYC", "Ondo"]);
   const buidlLine = html.slice(html.indexOf("BlackRock BUIDL"), html.indexOf("Hashnote USYC"));
   assert.match(buidlLine, /fl-flag-outflow">Outflow<.*fl-flag-big-redemption">Big redemption</s);
-  assert.ok(buidlLine.includes("$30.8M more redeemed than minted in 30 days, 18% of its tokens on Ethereum."));
-  assert.ok(buidlLine.includes("One redemption of $21.5M on 21 Oct, 12% of its tokens on Ethereum."));
-  assert.ok(html.includes("$83.9M more minted than redeemed since 20 Oct, 25% of its tokens on Ethereum."));
+  assert.ok(buidlLine.includes("$30.8M more redeemed than minted in 30 days, 18% of its tokens on Ethereum at the start."));
+  assert.ok(buidlLine.includes("One redemption of $21.5M on 21 Oct, 12% of its tokens on Ethereum at the start."));
+  assert.ok(html.includes("$83.9M more minted than redeemed since 20 Oct, 25% of its tokens on Ethereum at the start."));
   assert.equal((html.match(/<b>BlackRock BUIDL<\/b>/g) || []).length, 1, "a fund with two flags appears once");
 });
 
@@ -34,7 +34,7 @@ test("the header names the period and end date; the rule text and counts sit und
   const html = stripHtml(data([buidl, quiet], { equity: [untracked] }), NOW);
   assert.match(html, /<h3>Large money flows<\/h3>/);
   assert.match(html, /last 30 days to 4 Nov/);
-  assert.match(html, /net redemptions reach 10% of its tokens on Ethereum, one redemption reaches 5%, or net mints reach 20%/);
+  assert.match(html, /net redemptions reach 15% of its tokens on Ethereum at the start of the 30 days, one redemption reaches 10%, or net mints reach 20%/);
   assert.match(html, /2 funds checked, 1 not tracked./);
   assert.match(html, /<a href="methodology\.html#flows">How money flows work<\/a>/);
   assert.doesNotMatch(html, /unusual|exit/i);

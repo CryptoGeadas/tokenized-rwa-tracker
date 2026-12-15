@@ -323,46 +323,47 @@ const supplied = (events, units, price = 1) => addFlows(emptyLedger(), { chain: 
 const kinds = (s) => (s.flags ?? []).map((g) => g.kind);
 
 test("the rules are the three published lines", () => {
-  assert.deepEqual(FLAG_RULES, { outflow: 0.10, bigRedemption: 0.05, inflow: 0.20 });
+  assert.deepEqual(FLAG_RULES, { outflow: 0.15, bigRedemption: 0.10, inflow: 0.20 });
 });
 
-test("Outflow: net 30 days at −10% of the supply on Ethereum or worse", () => {
+// the supply given is today's; the share is of the supply at the start (today − net flow), 1000 here
+test("Outflow: net 30 days at −15% of the start supply on Ethereum or worse", () => {
   const out = (n) => Array.from({ length: n }, (_, i) => ev(shiftDay(T, -i), "out", 10)); // 1% each, never a big redemption
-  assert.deepEqual(kinds(fundFlows(fundA, supplied(out(9), 1000))), []);
-  assert.deepEqual(kinds(fundFlows(fundA, supplied(out(10), 1000))), ["outflow"]);
-  assert.deepEqual(kinds(fundFlows(fundA, supplied(out(11), 1000))), ["outflow"]);
-  assert.deepEqual(fundFlows(fundA, supplied(out(10), 1000)).flags, [{ kind: "outflow", share: 0.1 }]);
+  assert.deepEqual(kinds(fundFlows(fundA, supplied(out(14), 860))), []);
+  assert.deepEqual(kinds(fundFlows(fundA, supplied(out(15), 850))), ["outflow"]);
+  assert.deepEqual(kinds(fundFlows(fundA, supplied(out(16), 840))), ["outflow"]);
+  assert.deepEqual(fundFlows(fundA, supplied(out(15), 850)).flags, [{ kind: "outflow", share: 0.15 }]);
 });
 
-test("Big redemption: one redemption of 5% or more, with its share", () => {
-  assert.deepEqual(kinds(fundFlows(fundA, supplied([ev(T, "out", 49)], 1000))), []);
-  assert.deepEqual(fundFlows(fundA, supplied([ev(T, "out", 50, "0xa")], 1000)).flags, [{ kind: "big-redemption", share: 0.05 }]);
-  assert.deepEqual(kinds(fundFlows(fundA, supplied([ev(T, "out", 51)], 1000))), ["big-redemption"]);
+test("Big redemption: one redemption of 10% or more, with its share", () => {
+  assert.deepEqual(kinds(fundFlows(fundA, supplied([ev(T, "out", 99)], 901))), []);
+  assert.deepEqual(fundFlows(fundA, supplied([ev(T, "out", 100, "0xa")], 900)).flags, [{ kind: "big-redemption", share: 0.1 }]);
+  assert.deepEqual(kinds(fundFlows(fundA, supplied([ev(T, "out", 101)], 899))), ["big-redemption"]);
 });
 
 test("Inflow: net 30 days at +20% or more", () => {
-  assert.deepEqual(kinds(fundFlows(fundA, supplied([ev(T, "in", 199)], 1000))), []);
-  assert.deepEqual(fundFlows(fundA, supplied([ev(T, "in", 200)], 1000)).flags, [{ kind: "inflow", share: 0.2 }]);
-  assert.deepEqual(kinds(fundFlows(fundA, supplied([ev(T, "in", 201)], 1000))), ["inflow"]);
+  assert.deepEqual(kinds(fundFlows(fundA, supplied([ev(T, "in", 199)], 1199))), []);
+  assert.deepEqual(fundFlows(fundA, supplied([ev(T, "in", 200)], 1200)).flags, [{ kind: "inflow", share: 0.2 }]);
+  assert.deepEqual(kinds(fundFlows(fundA, supplied([ev(T, "in", 201)], 1201))), ["inflow"]);
 });
 
 test("several flags on one fund; shares are in dollars at each token's price", () => {
-  const s = fundFlows(fundA, supplied([ev(T, "out", 20, "0xa")], 100, 2));
+  const s = fundFlows(fundA, supplied([ev(T, "out", 20, "0xa")], 80, 2));
   assert.deepEqual(kinds(s), ["outflow", "big-redemption"]);
-  assert.equal(s.supplyUsd, 200);
+  assert.equal(s.supplyUsd, 160);
   assert.equal(s.supplyDay, "2026-10-30");
   assert.equal(s.flags[0].share, 0.2);
 });
 
 test("a fund's supply is the sum of its tokens; one token without a supply means no share and no flags", () => {
-  const both = addFlows(emptyLedger(), { chain: "ethereum", events: [ev(T, "out", 30)], lastBlock: 500, today: T, tracked: [tokA, tokB], prices: { [A]: 1, [B]: 2 }, backfill: true, supplies: { [A]: 100, [B]: 50 } });
+  const both = addFlows(emptyLedger(), { chain: "ethereum", events: [ev(T, "out", 50)], lastBlock: 500, today: T, tracked: [tokA, tokB], prices: { [A]: 1, [B]: 2 }, backfill: true, supplies: { [A]: 100, [B]: 50 } });
   assert.equal(fundFlows(fundAB, both).supplyUsd, 200);
   assert.deepEqual(kinds(fundFlows(fundAB, both)), ["outflow", "big-redemption"]);
-  const missing = addFlows(emptyLedger(), { chain: "ethereum", events: [ev(T, "out", 30)], lastBlock: 500, today: T, tracked: [tokA, tokB], prices: { [A]: 1, [B]: 2 }, backfill: true, supplies: { [A]: 100, [B]: null } });
+  const missing = addFlows(emptyLedger(), { chain: "ethereum", events: [ev(T, "out", 50)], lastBlock: 500, today: T, tracked: [tokA, tokB], prices: { [A]: 1, [B]: 2 }, backfill: true, supplies: { [A]: 100, [B]: null } });
   const s = fundFlows(fundAB, missing);
   assert.equal(s.supplyUsd, undefined);
   assert.equal(s.flags, undefined);
-  assert.equal(s.out30, 30, "the dollar numbers still show");
+  assert.equal(s.out30, 50, "the dollar numbers still show");
 });
 
 test("a partial window uses the since-numbers; no flags while collecting, with no price, or a supply without a price", () => {
@@ -392,10 +393,24 @@ test("a good supply read on a day without a price keeps the last known price, so
   assert.equal(fundFlows(fundA, l).supplyUsd, 90);
 });
 
+test("a fund that started inside the window has no start supply: no share, no flags, not checked (#55)", () => {
+  for (const supply of [500, 400]) {
+    const s = fundFlows(fundA, supplied([ev(shiftDay(T, -5), "in", 500)], supply));
+    assert.equal(s.flags, undefined);
+    assert.equal(s.flagsChecked, undefined);
+    assert.equal(s.net30, 500, "the dollar numbers still show");
+  }
+});
+
+test("an outflow share is never over 100%, however little is left", () => {
+  const s = fundFlows(fundA, supplied([ev(T, "out", 9999)], 1));
+  assert.equal(s.flags[0].share, 0.9999);
+});
+
 test("a real $0 supply is shown and flagged; a supply over 7 days older than the data gives no flags", () => {
   const empty = fundFlows(fundA, supplied([ev(T, "out", 20)], 0));
   assert.equal(empty.supplyUsd, 0);
-  assert.deepEqual(empty.flags, [{ kind: "outflow", share: null }, { kind: "big-redemption", share: null }]);
+  assert.deepEqual(empty.flags, [{ kind: "outflow", share: 1 }, { kind: "big-redemption", share: 1 }]);
   const at = (day) => addFlows(emptyLedger(), { chain: "ethereum", events: [ev(T, "out", 20)], lastBlock: 500, today: T, tracked: [tokA], prices: { [A]: 1 }, backfill: true, supplies: { [A]: 100 }, supplyDay: day });
   assert.equal(fundFlows(fundA, at(shiftDay(T, -7))).flags.length, 2);
   assert.equal(fundFlows(fundA, at(shiftDay(T, -8))).flags, undefined);

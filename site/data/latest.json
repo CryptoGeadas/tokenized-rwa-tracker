@@ -1,11 +1,11 @@
 {
-  "generatedAt": "2026-12-15T14:32:55.094Z",
+  "generatedAt": "2026-12-15T14:43:58.031Z",
   "source": "https://defillama.com",
   "config": {
     "flowsCard": true,
     "flagRules": {
-      "outflow": 0.1,
-      "bigRedemption": 0.05,
+      "outflow": 0.15,
+      "bigRedemption": 0.1,
       "inflow": 0.2
     }
   },
@@ -31,15 +31,15 @@
       "one_liner": "French UCITS funds, approved by the AMF, open to non-professional investors. Two kinds: T-bill money market funds (USTBL, EUTBL) and Amundi's SAFO funds, which earn an overnight rate from a bank swap, backed by shares and bonds. Daily redemptions in fiat, USDC or EURC.",
       "mislabel": false,
       "lane": "main",
-      "tvl": 3494118421.466079,
+      "tvl": 3497033972.3637366,
       "tvlSource": "onchain",
       "tvlByChain": {
-        "stellar": 2454268115.429783,
-        "arbitrum": 591755687.4607542,
-        "ethereum": 252771125.19019824,
-        "polygon": 144719052.41564614,
-        "base": 40436357.6383739,
-        "solana": 10168083.331324195
+        "stellar": 2456577328.6523,
+        "arbitrum": 592176850.410121,
+        "ethereum": 252844510.7938263,
+        "polygon": 144808493.4232435,
+        "base": 40458705.698644,
+        "solana": 10168083.385602165
       },
       "apyBase": 2.70987,
       "apyReward": null,
@@ -123,11 +123,11 @@
         "flags": [
           {
             "kind": "outflow",
-            "share": 1.0031529743247736
+            "share": 0.5007870028812543
           },
           {
             "kind": "big-redemption",
-            "share": 0.7830494262360669
+            "share": 0.3909084509634211
           }
         ],
         "updatedAt": "2026-12-14T21:38:01.135Z",
@@ -317,11 +317,7 @@
         "flags": [
           {
             "kind": "outflow",
-            "share": 0.4024173485745656
-          },
-          {
-            "kind": "big-redemption",
-            "share": 0.12238412169487774
+            "share": 0.2869455009121127
           }
         ],
         "updatedAt": "2026-12-14T21:38:01.135Z",
@@ -468,8 +464,8 @@
         "flagsChecked": true,
         "flags": [
           {
-            "kind": "big-redemption",
-            "share": 0.05801029482641867
+            "kind": "inflow",
+            "share": 0.24571417406392676
           }
         ],
         "updatedAt": "2026-12-14T21:38:01.135Z",
@@ -638,11 +634,7 @@
         "flags": [
           {
             "kind": "outflow",
-            "share": 1.3785585975186863
-          },
-          {
-            "kind": "big-redemption",
-            "share": 0.15407852617987478
+            "share": 0.579577311636047
           }
         ],
         "updatedAt": "2026-12-14T21:38:01.135Z",
@@ -981,7 +973,7 @@
         "flags": [
           {
             "kind": "outflow",
-            "share": 1.122203047736859
+            "share": 0.5287915541039246
           }
         ],
         "updatedAt": "2026-12-14T21:38:01.135Z",
@@ -1132,12 +1124,6 @@
         "supplyUsd": 241060658.82,
         "supplyDay": "2026-12-14",
         "flagsChecked": true,
-        "flags": [
-          {
-            "kind": "big-redemption",
-            "share": 0.0597901377634594
-          }
-        ],
         "updatedAt": "2026-12-14T21:38:01.135Z",
         "tokenSymbols": [
           "apxUSD"
@@ -1377,6 +1363,12 @@
         "supplyUsd": 34706582.14,
         "supplyDay": "2026-12-14",
         "flagsChecked": true,
+        "flags": [
+          {
+            "kind": "inflow",
+            "share": 0.20620220326938707
+          }
+        ],
         "updatedAt": "2026-12-14T21:38:01.135Z",
         "tokenSymbols": [
           "VBILL"
@@ -1494,11 +1486,11 @@
         "flags": [
           {
             "kind": "outflow",
-            "share": 0.3873246079250876
+            "share": 0.27918816239003974
           },
           {
             "kind": "big-redemption",
-            "share": 0.3699719607272745
+            "share": 0.2666801688759868
           }
         ],
         "updatedAt": "2026-12-14T21:38:01.135Z",
@@ -1688,7 +1680,7 @@
         "one_liner": "Tokenized US stocks such as TSLA and NVDA. Each token is a note from a BVI company that follows the stock's price; you do not own the share. Not a yield product.",
         "mislabel": false,
         "lane": "equity",
-        "tvl": 996834634.8402059,
+        "tvl": 1006722378.2234601,
         "tvlSource": "coingecko",
         "apyBase": null,
         "apyReward": null,
@@ -1923,7 +1915,7 @@
     "coverage": {
       "overLine": 29,
       "classifiedOverLine": 29,
-      "classifiedTvlShare": 0.9864524931360604
+      "classifiedTvlShare": 0.9864613847072236
     }
   }
 }

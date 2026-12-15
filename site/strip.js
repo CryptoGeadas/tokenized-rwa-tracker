@@ -24,7 +24,7 @@ export function stripHtml(data, now = Date.now()) {
   const quiet = (text, extra = "", cls = "") => `<div class="fl-strip${cls}">${head(extra)}<p class="fl-strip-quiet">${text}</p>${foot}</div>`;
 
   const r = data.config.flagRules;
-  const rule = r ? `A fund is flagged when net redemptions reach ${pct(r.outflow)} of its tokens on Ethereum, one redemption reaches ${pct(r.bigRedemption)}, or net mints reach ${pct(r.inflow)}. ` : "";
+  const rule = r ? `A fund is flagged when net redemptions reach ${pct(r.outflow)} of its tokens on Ethereum at the start of the 30 days, one redemption reaches ${pct(r.bigRedemption)}, or net mints reach ${pct(r.inflow)}. ` : "";
   const notChecked = tracked.length - checked.length, notTracked = funds.length - tracked.length;
   const counts = `${plural(checked.length, "fund")} checked${notChecked ? `, ${notChecked} tracked but not checkable yet (collecting, or waiting for a price or supply)` : ""}, ${notTracked} not tracked.`;
   // the SQD credit only where the strip shows SQD data (#30): a checked fund
