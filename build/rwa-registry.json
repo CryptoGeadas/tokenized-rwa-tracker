@@ -113,8 +113,8 @@
     "name": "Maple Finance",
     "issuer": "Maple",
     "backing_type": "private-credit",
-    "trust_tier": 2,
-    "tier_overrides": "Tier 2, not 1: you own a share of an on-chain loan pool, not of a fund, and we could not confirm who holds the collateral or a financial auditor. Maple is a known lender with a record of several years, but its pools had defaults in 2022.",
+    "trust_tier": 4,
+    "tier_overrides": "Tier 4, not RWA: the loans are real, but the borrowers are mostly crypto firms and the collateral is crypto, so the return does not come from a real-world asset. This is about what backs the token, not about how well Maple runs its loans. You own a share of an on-chain loan pool.",
     "wrapper": "on-chain-pool",
     "jurisdiction": "BVI",
     "redemption": "variable",
@@ -124,7 +124,7 @@
       { "chain": "ethereum", "address": "0x356b8d89c1e1239cbbb9de4815c39a1474d5ba7d", "decimals": 6, "symbol": "syrupUSDT" }
     ],
     "one_liner": "Loans to crypto trading firms and other institutions, which post crypto such as BTC as collateral. The old pools, without enough collateral, had defaults in 2022. The borrowers are mostly crypto firms, not the real economy.",
-    "mislabel": false,
+    "mislabel": true,
     "lane": "main"
   },
 
@@ -475,14 +475,14 @@
     "name": "Valos vUSD",
     "issuer": "Valos",
     "backing_type": "private-credit",
-    "trust_tier": 3,
-    "tier_overrides": "Tier 3: started in February 2026, so the record is short. All the money is lent to one manager, which lends it to crypto trading firms. We could not confirm a custodian or a financial auditor.",
+    "trust_tier": 4,
+    "tier_overrides": "Tier 4, not RWA: the loans are real, but they go to crypto trading firms, so the return does not come from a real-world asset. It also started only in February 2026, and we could not confirm a custodian or a financial auditor.",
     "wrapper": "on-chain-pool",
     "jurisdiction": "EU",
     "redemption": "varies",
     "chains": ["monad"],
     "one_liner": "Loans to large crypto trading firms, run by a Finnish asset manager. Deposits in AUSD on Monad; loan data checked live through Accountable. Real credit risk, but the borrowers are crypto firms, not the real economy.",
-    "mislabel": false,
+    "mislabel": true,
     "lane": "main"
   },
 

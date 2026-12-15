@@ -149,7 +149,7 @@
           </div>
           <p>Known issuer and real backing, but at least one of the four tests is not passed or not confirmed. For example, the token is a note, the auditor is not public, or the return depends on a swap.</p>
           <ul>
-            <li>Hashnote USYC, Ondo USDY/OUSG, Spiko, OpenEden TBILL, Maple Finance, Securitize Funds, Usual USD0, Frax USD, Midas RWA</li>
+            <li>Hashnote USYC, Ondo USDY/OUSG, Spiko, OpenEden TBILL, Securitize Funds, Usual USD0, Frax USD, Midas RWA</li>
           </ul>
         </div>
 
@@ -169,9 +169,9 @@
             <span class="tier-badge tier-badge-4">4</span>
             <span class="tier-label">Mislabeled</span>
           </div>
-          <p>Product appears in RWA listings but is <strong>not actually a real-world asset</strong>. Typically a synthetic yield strategy (basis trades, funding rate arbitrage) marketed under the RWA umbrella.</p>
+          <p>Product appears in RWA listings but is <strong>not actually a real-world asset</strong>. Typically a synthetic yield strategy (basis trades, funding rate arbitrage) marketed under the RWA umbrella, or loans to crypto firms.</p>
           <ul>
-            <li>Ethena USDe/sUSDe</li>
+            <li>Ethena USDe/sUSDe, Maple Finance, Valos vUSD</li>
           </ul>
         </div>
       </div>
@@ -199,7 +199,7 @@
           <span class="backing-dot dot-credit"></span>
           <div>
             <div class="backing-label">Private Credit</div>
-            <p>The token is backed by loans to companies or people &mdash; corporate debt, trade finance, invoices, structured credit, or loans backed by equipment such as GPUs (the one-liner names the collateral). For Maple and Valos, the borrowers are mostly crypto firms. Higher yield than government debt, but with meaningful counterparty and default risk. The key questions: who are the borrowers, what are the underwriting standards, and what happens in a downturn? Maple&rsquo;s 2022 defaults are a concrete example of this risk materializing.</p>
+            <p>The token is backed by loans to companies or people &mdash; corporate debt, trade finance, invoices, structured credit, or loans backed by equipment such as GPUs (the one-liner names the collateral). For Maple and Valos, the borrowers are mostly crypto firms, so both carry the &ldquo;Not RWA&rdquo; mark. Higher yield than government debt, but with meaningful counterparty and default risk. The key questions: who are the borrowers, what are the underwriting standards, and what happens in a downturn? Maple&rsquo;s 2022 defaults are a concrete example of this risk materializing.</p>
           </div>
         </div>
 
@@ -254,6 +254,9 @@
       <p>Ethena USDe earns yield from funding rate arbitrage &mdash; a crypto-native basis trade. The delta-neutral position (long spot ETH, short perp) is not backed by any real-world asset. Some of USDe&rsquo;s collateral sits in real-world assets, but that does not change where its yield comes from.</p>
       <p>USDe/sUSDe carries a Tier 4 rating and the &ldquo;Not RWA&rdquo; badge in the tracker.</p>
       <p><strong>Ethena USDtb is not flagged.</strong> It is a separate stablecoin issued by Anchorage Digital Bank, with almost all of its reserves in BlackRock&rsquo;s BUIDL (US Treasuries), and it runs no basis trade. It is listed as Government debt, as a wrapper around BUIDL.</p>
+
+      <h3>Why Maple and Valos are flagged</h3>
+      <p>Both make real loans with real default risk, so their type stays Private credit. But most of the borrowers are crypto firms, and Maple&rsquo;s borrowers post crypto such as BTC as collateral. The return comes from the crypto market, not from a real-world asset. We made this change on 15 December 2026. Before that, Maple was Tier 2 and Valos was Tier 3. The flag says nothing about how well the loans are managed.</p>
 
       <h3>When would a flag be removed?</h3>
       <p>If a product&rsquo;s yield source changes to actual real-world assets (e.g., if Ethena launched a separate product backed purely by T-bills with no basis-trade component), that product would be reclassified. The flag follows the yield mechanism, not the brand.</p>

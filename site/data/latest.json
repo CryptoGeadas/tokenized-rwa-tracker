@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-15T14:53:04.660Z",
+  "generatedAt": "2026-12-15T15:15:39.289Z",
   "source": "https://defillama.com",
   "config": {
     "flowsCard": true,
@@ -33,15 +33,15 @@
       "one_liner": "French UCITS funds, approved by the AMF, open to non-professional investors. Two kinds: T-bill money market funds (USTBL, EUTBL) and Amundi's SAFO funds, which earn an overnight rate from a bank swap, backed by shares and bonds. Daily redemptions in fiat, USDC or EURC.",
       "mislabel": false,
       "lane": "main",
-      "tvl": 3497909408.004369,
+      "tvl": 3497791631.0515156,
       "tvlSource": "onchain",
       "tvlByChain": {
-        "stellar": 2457269053.013612,
-        "arbitrum": 592305541.3902888,
-        "ethereum": 252867068.01523742,
-        "polygon": 144834157.36500928,
-        "base": 40465504.846766636,
-        "solana": 10168083.373455102
+        "stellar": 2456980195.021082,
+        "arbitrum": 592410510.7171183,
+        "ethereum": 252882359.40469503,
+        "polygon": 144868057.05562732,
+        "base": 40482425.48532335,
+        "solana": 10168083.367669564
       },
       "apyBase": 2.70987,
       "apyReward": null,
@@ -113,10 +113,10 @@
       "one_liner": "Two US Treasury products. USDY, most of the money, is a note from a BVI company for non-US investors, secured by Treasuries and bank deposits. OUSG is a US private fund for qualified purchasers.",
       "mislabel": false,
       "lane": "main",
-      "tvl": 2678476588.670873,
+      "tvl": 2678446030.714316,
       "tvlSource": "defillama",
       "tvlAdded": {
-        "binance": 281719039.67087317
+        "binance": 281688481.714316
       },
       "apyBase": 3.8,
       "apyReward": null,
@@ -314,8 +314,8 @@
       "name": "Maple Finance",
       "issuer": "Maple",
       "backing_type": "private-credit",
-      "trust_tier": 2,
-      "tier_overrides": "Tier 2, not 1: you own a share of an on-chain loan pool, not of a fund, and we could not confirm who holds the collateral or a financial auditor. Maple is a known lender with a record of several years, but its pools had defaults in 2022.",
+      "trust_tier": 4,
+      "tier_overrides": "Tier 4, not RWA: the loans are real, but the borrowers are mostly crypto firms and the collateral is crypto, so the return does not come from a real-world asset. This is about what backs the token, not about how well Maple runs its loans. You own a share of an on-chain loan pool.",
       "wrapper": "on-chain-pool",
       "jurisdiction": "BVI",
       "redemption": "variable",
@@ -332,7 +332,7 @@
         "robinhood"
       ],
       "one_liner": "Loans to crypto trading firms and other institutions, which post crypto such as BTC as collateral. The old pools, without enough collateral, had defaults in 2022. The borrowers are mostly crypto firms, not the real economy.",
-      "mislabel": false,
+      "mislabel": true,
       "lane": "main",
       "tvl": 1091956705,
       "tvlSource": "defillama",
@@ -811,7 +811,7 @@
           "name": "Cash (the rest of the reserves)"
         }
       ],
-      "tvl": 350442002.1959497,
+      "tvl": 350453864.99488574,
       "tvlSource": "defillama",
       "apyBase": null,
       "apyReward": null,
@@ -1262,7 +1262,7 @@
       "one_liner": "A dollar token earning a hedged gold carry trade (long physical gold, short CME gold futures, plus gold lending) and T-bills through Theo's thBILL. Minting and redeeming is for whitelisted firms only.",
       "mislabel": false,
       "lane": "main",
-      "tvl": 128247063.56666695,
+      "tvl": 128245229.52782018,
       "tvlSource": "defillama",
       "apyBase": null,
       "apyReward": null,
@@ -1343,8 +1343,8 @@
       "name": "Valos vUSD",
       "issuer": "Valos",
       "backing_type": "private-credit",
-      "trust_tier": 3,
-      "tier_overrides": "Tier 3: started in February 2026, so the record is short. All the money is lent to one manager, which lends it to crypto trading firms. We could not confirm a custodian or a financial auditor.",
+      "trust_tier": 4,
+      "tier_overrides": "Tier 4, not RWA: the loans are real, but they go to crypto trading firms, so the return does not come from a real-world asset. It also started only in February 2026, and we could not confirm a custodian or a financial auditor.",
       "wrapper": "on-chain-pool",
       "jurisdiction": "EU",
       "redemption": "varies",
@@ -1352,9 +1352,9 @@
         "monad"
       ],
       "one_liner": "Loans to large crypto trading firms, run by a Finnish asset manager. Deposits in AUSD on Monad; loan data checked live through Accountable. Real credit risk, but the borrowers are crypto firms, not the real economy.",
-      "mislabel": false,
+      "mislabel": true,
       "lane": "main",
-      "tvl": 106891072.78750148,
+      "tvl": 106900344.14394824,
       "tvlSource": "defillama",
       "apyBase": null,
       "apyReward": null,
@@ -1469,7 +1469,7 @@
           "name": "Superstate USTB"
         }
       ],
-      "tvl": 85603679.94474559,
+      "tvl": 85581401.19250552,
       "tvlSource": "defillama",
       "apyBase": null,
       "apyReward": null,
@@ -1534,7 +1534,7 @@
       "one_liner": "Not something you can buy: the old MakerDAO real-world loan vaults that back USDS (e.g. New Silver real-estate loans, Fortunafi). Shown so you know USDS holds them.",
       "mislabel": false,
       "lane": "main",
-      "tvl": 76170628.146728,
+      "tvl": 76171632.7285096,
       "tvlSource": "defillama",
       "apyBase": null,
       "apyReward": null,
@@ -1639,7 +1639,7 @@
       "one_liner": "Mostly the Janus Henderson Anemoy Treasury Fund (JTRSY): 0-3 month US T-bills in a BVI-regulated fund, daily USDC redemption, non-US professional investors only. The same issuer also runs smaller credit funds (Apollo credit, AAA CLO).",
       "mislabel": false,
       "lane": "main",
-      "tvl": 20333817.823718246,
+      "tvl": 20334208.636524104,
       "tvlSource": "defillama",
       "apyBase": null,
       "apyReward": null,
@@ -1802,7 +1802,7 @@
         "one_liner": "Tokenized US rental properties. Each token is a share in an LLC holding a single property. Rental yield distributed weekly.",
         "mislabel": false,
         "lane": "real-estate",
-        "tvl": 155057645.5238204,
+        "tvl": 155062571.24889326,
         "tvlSource": "defillama",
         "apyBase": null,
         "apyReward": null,
@@ -1833,7 +1833,7 @@
         "one_liner": "Fractional US rental real estate. Similar model to RealT but on Algorand. Rental income distributed to token holders.",
         "mislabel": false,
         "lane": "real-estate",
-        "tvl": 101477859.1222236,
+        "tvl": 101476843.388843,
         "tvlSource": "defillama",
         "apyBase": null,
         "apyReward": null,
@@ -1869,7 +1869,7 @@
         "one_liner": "Tokenized US stocks such as TSLA and NVDA. Each token is a note from a BVI company that follows the stock's price; you do not own the share. Not a yield product.",
         "mislabel": false,
         "lane": "equity",
-        "tvl": 1008905701.956841,
+        "tvl": 1004838071.4759122,
         "tvlSource": "coingecko",
         "apyBase": null,
         "apyReward": null,
@@ -1906,7 +1906,7 @@
     {
       "slug": "brickken",
       "name": "Brickken",
-      "tvl": 42655746.73669547,
+      "tvl": 42657649.07254229,
       "chains": [],
       "apyBase": null,
       "category": "RWA",
@@ -1919,7 +1919,7 @@
     {
       "slug": "kaio",
       "name": "KAIO",
-      "tvl": 32688453.387277283,
+      "tvl": 32687960.340017136,
       "chains": [],
       "apyBase": null,
       "category": "RWA",
@@ -1932,7 +1932,7 @@
     {
       "slug": "goldfinger",
       "name": "GoldFinger",
-      "tvl": 23536554.600203026,
+      "tvl": 23535864.27585696,
       "chains": [],
       "apyBase": null,
       "category": "RWA",
@@ -1960,7 +1960,7 @@
     {
       "slug": "paimon",
       "name": "Paimon",
-      "tvl": 14166952.579588208,
+      "tvl": 14167081.930765627,
       "chains": [],
       "apyBase": null,
       "category": "RWA",
@@ -2018,7 +2018,7 @@
     {
       "slug": "defa-by-invoicemate",
       "name": "Defa By InvoiceMate",
-      "tvl": 12337480.928993246,
+      "tvl": 12337718.053451667,
       "chains": [],
       "apyBase": null,
       "category": "RWA",
@@ -2031,7 +2031,7 @@
     {
       "slug": "binaryx-platform",
       "name": "Binaryx Platform",
-      "tvl": 9011976.032475743,
+      "tvl": 9010951.055049937,
       "chains": [],
       "apyBase": null,
       "category": "RWA",
@@ -2072,7 +2072,7 @@
     {
       "slug": "solv-rwa",
       "name": "Solv RWA",
-      "tvl": 5638688.606298933,
+      "tvl": 5641981.640442323,
       "chains": [],
       "apyBase": null,
       "category": "RWA",
@@ -2085,7 +2085,7 @@
     {
       "slug": "mansory",
       "name": "Mansory",
-      "tvl": 5074284.883397083,
+      "tvl": 5051737.504201151,
       "chains": [],
       "apyBase": null,
       "category": "RWA",
@@ -2104,7 +2104,7 @@
     "coverage": {
       "overLine": 30,
       "classifiedOverLine": 30,
-      "classifiedTvlShare": 0.9868254673759754
+      "classifiedTvlShare": 0.9868236426598096
     }
   }
 }
