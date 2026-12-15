@@ -191,6 +191,10 @@
     "redemption": "instant",
     "chains": ["ethereum", "solana", "avalanche", "base", "robinhood", "monad", "tempo"],
     "tokens": [{ "chain": "ethereum", "address": "0x4c9edd5852cd905f086c759e8383e09bff1e68b3", "decimals": 18, "symbol": "USDe" }],
+    "supply_tokens": [
+      { "symbol": "USDe", "decimals": 18, "price": "ethereum:0x4c9edd5852cd905f086c759e8383e09bff1e68b3", "on": { "ethereum": "0x4c9edd5852cd905f086c759e8383e09bff1e68b3" } }
+    ],
+    "tvl_partial": "DefiLlama's pool counts only the staked part (sUSDe). All USDe together is about $4.7B (15 Dec 2026).",
     "one_liner": "A synthetic dollar, built on a crypto basis trade (long spot, short futures). On 15 Dec 2026 most of its backing was in lending (about 62%) and stablecoins (about 25%). About 7% was in real-world assets and 5% in basis trades.",
     "mislabel": true,
     "lane": "main"

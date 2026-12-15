@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-15T20:09:25.765Z",
+  "generatedAt": "2026-12-15T20:12:23.055Z",
   "source": "https://defillama.com",
   "config": {
     "flowsCard": true,
@@ -10,6 +10,74 @@
     }
   },
   "mainStage": [
+    {
+      "slug": "ethena",
+      "name": "Ethena USDe / sUSDe",
+      "issuer": "Ethena Labs",
+      "backing_type": "basis-trade/synthetic",
+      "trust_tier": 4,
+      "tier_overrides": "Tier 4, not RWA: Ethena's own dashboard puts about 7% of the backing in real-world assets (15 Dec 2026). Most of the return comes from lending, stablecoins and basis trades. This is about what backs the token, not about how well Ethena runs it.",
+      "wrapper": "none",
+      "jurisdiction": "BVI",
+      "redemption": "instant",
+      "chains": [
+        "ethereum",
+        "solana",
+        "avalanche",
+        "base",
+        "robinhood",
+        "monad",
+        "tempo"
+      ],
+      "one_liner": "A synthetic dollar, built on a crypto basis trade (long spot, short futures). On 15 Dec 2026 most of its backing was in lending (about 62%) and stablecoins (about 25%). About 7% was in real-world assets and 5% in basis trades.",
+      "mislabel": true,
+      "lane": "main",
+      "tvl": 4742146949.682878,
+      "tvlSource": "onchain",
+      "tvlByChain": {
+        "ethereum": 4742146949.682878
+      },
+      "apyBase": 5.55774,
+      "apyReward": null,
+      "apyBase7d": null,
+      "apyMean30d": 5.17689,
+      "poolCount": 1,
+      "symbol": "SUSDE",
+      "poolChain": "Ethereum",
+      "flows": {
+        "status": "full",
+        "since": null,
+        "asOf": "2026-12-13",
+        "in30": 751767197.58,
+        "out30": 876053232.67,
+        "net7": 156279727.33,
+        "net30": -124286035.09,
+        "maxOut30": 15562716.36,
+        "maxOutDay": "2026-11-30",
+        "maxOutTx": "0xaf2df4d5f80011704c836a341e809bad3f4b3dce4dde89c941bbe845f136d5a9",
+        "supplyUsd": 4735341436.64,
+        "supplyDay": "2026-12-14",
+        "flagsChecked": true,
+        "updatedAt": "2026-12-14T21:38:01.135Z",
+        "tokenSymbols": [
+          "USDe"
+        ],
+        "tokenLinks": [
+          {
+            "symbol": "USDe",
+            "address": "0x4c9edd5852cd905f086c759e8383e09bff1e68b3"
+          }
+        ],
+        "otherChains": [
+          "solana",
+          "avalanche",
+          "base",
+          "robinhood",
+          "monad",
+          "tempo"
+        ]
+      }
+    },
     {
       "slug": "spiko",
       "name": "Spiko",
@@ -113,10 +181,10 @@
       "one_liner": "Two US Treasury products. USDY, most of the money, is a note from a BVI company for non-US investors, secured by Treasuries and bank deposits. OUSG is a US private fund for qualified purchasers.",
       "mislabel": false,
       "lane": "main",
-      "tvl": 2673370093.626782,
+      "tvl": 2673399178.8939457,
       "tvlSource": "defillama",
       "tvlAdded": {
-        "binance": 281630896.62678206
+        "binance": 281659981.89394593
       },
       "apyBase": 3.8,
       "apyReward": null,
@@ -388,71 +456,6 @@
           "ink",
           "tempo",
           "robinhood"
-        ]
-      }
-    },
-    {
-      "slug": "ethena",
-      "name": "Ethena USDe / sUSDe",
-      "issuer": "Ethena Labs",
-      "backing_type": "basis-trade/synthetic",
-      "trust_tier": 4,
-      "tier_overrides": "Tier 4, not RWA: Ethena's own dashboard puts about 7% of the backing in real-world assets (15 Dec 2026). Most of the return comes from lending, stablecoins and basis trades. This is about what backs the token, not about how well Ethena runs it.",
-      "wrapper": "none",
-      "jurisdiction": "BVI",
-      "redemption": "instant",
-      "chains": [
-        "ethereum",
-        "solana",
-        "avalanche",
-        "base",
-        "robinhood",
-        "monad",
-        "tempo"
-      ],
-      "one_liner": "A synthetic dollar, built on a crypto basis trade (long spot, short futures). On 15 Dec 2026 most of its backing was in lending (about 62%) and stablecoins (about 25%). About 7% was in real-world assets and 5% in basis trades.",
-      "mislabel": true,
-      "lane": "main",
-      "tvl": 851348983,
-      "tvlSource": "defillama",
-      "apyBase": 5.55774,
-      "apyReward": null,
-      "apyBase7d": null,
-      "apyMean30d": 5.17689,
-      "poolCount": 1,
-      "symbol": "SUSDE",
-      "poolChain": "Ethereum",
-      "flows": {
-        "status": "full",
-        "since": null,
-        "asOf": "2026-12-13",
-        "in30": 751767197.58,
-        "out30": 876053232.67,
-        "net7": 156279727.33,
-        "net30": -124286035.09,
-        "maxOut30": 15562716.36,
-        "maxOutDay": "2026-11-30",
-        "maxOutTx": "0xaf2df4d5f80011704c836a341e809bad3f4b3dce4dde89c941bbe845f136d5a9",
-        "supplyUsd": 4735341436.64,
-        "supplyDay": "2026-12-14",
-        "flagsChecked": true,
-        "updatedAt": "2026-12-14T21:38:01.135Z",
-        "tokenSymbols": [
-          "USDe"
-        ],
-        "tokenLinks": [
-          {
-            "symbol": "USDe",
-            "address": "0x4c9edd5852cd905f086c759e8383e09bff1e68b3"
-          }
-        ],
-        "otherChains": [
-          "solana",
-          "avalanche",
-          "base",
-          "robinhood",
-          "monad",
-          "tempo"
         ]
       }
     },
@@ -1870,7 +1873,7 @@
         "one_liner": "Tokenized US stocks such as TSLA and NVDA. Each token is a note from a BVI company that follows the stock's price; you do not own the share. Not a yield product.",
         "mislabel": false,
         "lane": "equity",
-        "tvl": 1005066034.0592033,
+        "tvl": 1005181211.1227149,
         "tvlSource": "coingecko",
         "apyBase": null,
         "apyReward": null,
@@ -2105,7 +2108,7 @@
     "coverage": {
       "overLine": 30,
       "classifiedOverLine": 30,
-      "classifiedTvlShare": 0.9869733029966224
+      "classifiedTvlShare": 0.9890761883783465
     }
   }
 }
