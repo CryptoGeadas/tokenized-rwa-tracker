@@ -44,3 +44,11 @@ test("the open row says which chain was added to DefiLlama's TVL (#61)", () => {
   renderTable(el, [{ ...fund("a", "A"), tvlAdded: { binance: 254e6 } }], "name", "asc", "a");
   assert.match(el.innerHTML, /Added to DefiLlama's TVL.*BNB Chain \$254\.0M/s);
 });
+
+test("chains read as names people know, in the open row and the flows card (#62)", async () => {
+  const { chainName } = await import("../site/fmt.js");
+  assert.deepEqual(["binance", "xrpl", "ethereum", "constructor"].map(chainName), ["BNB Chain", "XRP Ledger", "Ethereum", "Constructor"]);
+  const el = { innerHTML: "" };
+  renderTable(el, [{ ...fund("a", "A"), chains: ["binance", "ethereum"] }], "name", "asc", "a");
+  assert.match(el.innerHTML, /BNB Chain, Ethereum/);
+});

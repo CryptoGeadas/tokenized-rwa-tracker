@@ -11,6 +11,7 @@
 //   • no price: one token shows its numbers in token units; several tokens show no numbers.
 // a missing number reads unknown, never $NaN (#32): the shared formatters do this (#48)
 import { esc, fmtUsd, fmtNet, fmtDay } from "./format.js";
+import { chainName } from "./fmt.js";
 
 const sign = (n) => (n > 0 ? "+" : n < 0 ? "−" : "");
 const netCls = (n) => (n > 0 ? "up" : n < 0 ? "down" : "");
@@ -26,9 +27,8 @@ const NOT_TRACKED = {
   "no-token": "no Ethereum token approved for this fund yet.",
   "not-reviewed": "this fund is not reviewed yet.",
 };
-const CHAIN = (c) => String(c).charAt(0).toUpperCase() + String(c).slice(1);
 // a fund also on other chains: the numbers are Ethereum's only, never the whole fund
-const ethOnly = (s) => (Array.isArray(s.otherChains) && s.otherChains.length ? ` Ethereum only. This fund is also on ${esc(s.otherChains.map(CHAIN).join(", "))}.` : "");
+const ethOnly = (s) => (Array.isArray(s.otherChains) && s.otherChains.length ? ` Ethereum only. This fund is also on ${esc(s.otherChains.map(chainName).join(", "))}.` : "");
 
 // Flags (#28): words with colour, never colour only. The build decides them (build/flag-rules.mjs).
 const FLAG_TAGS = { outflow: "Outflow", "big-redemption": "Big redemption", inflow: "Inflow" };

@@ -10,7 +10,7 @@
     "wrapper": "regulated-fund",
     "jurisdiction": "BVI",
     "redemption": "daily",
-    "chains": ["ethereum", "avalanche", "optimism", "arbitrum", "polygon"],
+    "chains": ["ethereum", "solana", "avalanche", "binance", "aptos", "optimism", "arbitrum", "polygon", "tempo"],
     "tokens": [{ "chain": "ethereum", "address": "0x7712c34205737192402172409a8F7ccef8aA2AEc", "decimals": 6, "symbol": "BUIDL" }],
     "one_liner": "BlackRock's tokenized US Treasury fund. A private BVI fund for US qualified purchasers, not registered with the SEC. Daily redemptions, Securitize as transfer agent.",
     "mislabel": false,
@@ -26,7 +26,7 @@
     "wrapper": "regulated-fund",
     "jurisdiction": "Cayman Islands",
     "redemption": "daily",
-    "chains": ["ethereum", "solana"],
+    "chains": ["binance", "ethereum", "solana", "arc"],
     "tokens": [{ "chain": "ethereum", "address": "0x136471a34f6ef19fe571effc1ca711fdb8e49f2b", "decimals": 6, "symbol": "USYC" }],
     "one_liner": "Short-duration US Treasury fund, now under Circle. A Cayman Islands mutual fund, for non-US investors only. The token is issued by Circle's Bermuda company.",
     "mislabel": false,
@@ -42,7 +42,7 @@
     "wrapper": "note",
     "jurisdiction": "BVI (USDY), US (OUSG)",
     "redemption": "daily",
-    "chains": ["ethereum", "stellar", "binance", "sei", "ripple", "sui", "solana", "arbitrum", "mantle", "noble", "aptos", "plume", "polygon"],
+    "chains": ["ethereum", "stellar", "binance", "sei", "xrpl", "sui", "solana", "arbitrum", "mantle", "noble", "aptos", "plume", "polygon", "tempo"],
     "tokens": [
       { "chain": "ethereum", "address": "0x96f6ef951840721adbf46ac996b59e0235cb985c", "decimals": 18, "symbol": "USDY" },
       { "chain": "ethereum", "address": "0x1b19c19393e2d034d8ff31ff34c81252fcbbee92", "decimals": 18, "symbol": "OUSG" }
@@ -65,7 +65,7 @@
     "wrapper": "regulated-fund",
     "jurisdiction": "US",
     "redemption": "daily",
-    "chains": ["ethereum"],
+    "chains": ["ethereum", "plume", "solana"],
     "tokens": [{ "chain": "ethereum", "address": "0x43415eb6ff9db7e26a15b704e7a3edce97d31c4e", "decimals": 6, "symbol": "USTB" }],
     "one_liner": "A private US fund of short-term Treasury bills, managed by Invesco and issued on Superstate's platform. For accredited investors and qualified purchasers; not an ETF.",
     "mislabel": false,
@@ -81,7 +81,7 @@
     "wrapper": "regulated-fund",
     "jurisdiction": "BVI",
     "redemption": "daily",
-    "chains": ["binance", "ethereum", "ripple", "solana", "arbitrum"],
+    "chains": ["binance", "ethereum", "xrpl", "solana", "arbitrum"],
     "tokens": [{ "chain": "ethereum", "address": "0xdd50c053c096cb04a3e3362e2b622529ec5f2e8a", "decimals": 6, "symbol": "TBILL" }],
     "supply_missing": [
       { "symbol": "TBILL", "decimals": 18, "price": "ethereum:0xdd50C053C096CB04A3e3362E2b622529EC5f2e8a", "on": { "binance": "0x5b4681F0d7A01B817675F25892D3Ad73572FD1D9" } }
@@ -102,7 +102,7 @@
     "wrapper": "on-chain-pool",
     "jurisdiction": "US",
     "redemption": "varies",
-    "chains": ["ethereum"],
+    "chains": ["ethereum", "avalanche", "solana", "stellar", "base", "plume", "monad", "pharos", "binance", "optimism", "arbitrum"],
     "flows_not_tracked": "A platform for many pools; most of its money is in JAAA, on several chains.",
     "one_liner": "A platform for tokenized credit funds. Almost 90% is in JAAA, a Janus Henderson fund of AAA-rated CLOs (bundles of company loans). The rest is Treasuries, Apollo credit and smaller loan pools, each with its own terms.",
     "mislabel": false,
@@ -118,7 +118,7 @@
     "wrapper": "on-chain-pool",
     "jurisdiction": "BVI",
     "redemption": "variable",
-    "chains": ["ethereum", "solana", "base"],
+    "chains": ["ethereum", "solana", "base", "arbitrum", "mantle", "monad", "binance", "ink", "tempo", "robinhood"],
     "tokens": [
       { "chain": "ethereum", "address": "0x80ac24aa929eaf5013f6436cda2a7ba190f5cc0b", "decimals": 6, "symbol": "syrupUSDC" },
       { "chain": "ethereum", "address": "0x356b8d89c1e1239cbbb9de4815c39a1474d5ba7d", "decimals": 6, "symbol": "syrupUSDT" }
@@ -138,7 +138,7 @@
     "wrapper": "regulated-fund",
     "jurisdiction": "US",
     "redemption": "varies",
-    "chains": ["ethereum", "avalanche"],
+    "chains": ["ethereum", "solana", "sei", "aptos", "ink", "avalanche", "polygon"],
     "tokens": [
       { "chain": "ethereum", "address": "0x51c2d74017390cbbd30550179a16a1c28f7210fc", "decimals": 6, "symbol": "STAC" },
       { "chain": "ethereum", "address": "0x17418038ecf73ba4026c4f428547bf099706f27b", "decimals": 6, "symbol": "ACRED" }
@@ -173,7 +173,7 @@
     "wrapper": "regulated-fund",
     "jurisdiction": "EU",
     "redemption": "varies",
-    "chains": ["ethereum"],
+    "chains": ["ethereum", "base", "robinhood", "etherlink", "monad", "optimism", "tac", "xrpl-evm", "rootstock", "plasma", "avalanche"],
     "one_liner": "Tokens that follow different strategies. About 70% is in three Fasanara credit products (mainly invoices and loans to small companies). The T-bill token mTBILL is only about 12%; the rest is other credit and crypto strategies.",
     "mislabel": false,
     "lane": "main"
@@ -189,7 +189,7 @@
     "wrapper": "none",
     "jurisdiction": "BVI",
     "redemption": "instant",
-    "chains": ["ethereum"],
+    "chains": ["ethereum", "solana", "avalanche", "base", "robinhood", "monad", "tempo"],
     "tokens": [{ "chain": "ethereum", "address": "0x4c9edd5852cd905f086c759e8383e09bff1e68b3", "decimals": 18, "symbol": "USDe" }],
     "one_liner": "Delta-neutral basis trade — earns funding rates, NOT backed by real-world assets. Often appears in RWA listings but is a synthetic yield product.",
     "mislabel": true,
@@ -206,7 +206,7 @@
     "holds": ["blackrock-buidl", "Cash (the rest of the reserves)"],
     "jurisdiction": "US",
     "redemption": "instant",
-    "chains": ["ethereum"],
+    "chains": ["ethereum", "solana", "base", "arbitrum"],
     "tokens": [{ "chain": "ethereum", "address": "0xc139190f447e929f090edeb554d95abb8b18ac1c", "decimals": 18, "symbol": "USDtb" }],
     "one_liner": "A dollar stablecoin issued by Anchorage Digital Bank, a US federally chartered bank. Almost all of its reserves are in BlackRock's BUIDL (US Treasuries). Separate from USDe: no basis trade. Holding it pays no yield.",
     "mislabel": false,
@@ -255,7 +255,7 @@
     "wrapper": "protocol",
     "jurisdiction": "unknown",
     "redemption": "variable",
-    "chains": ["ethereum"],
+    "chains": ["ethereum", "solana", "monad", "avalanche", "arbitrum", "base"],
     "tokens": [
       { "chain": "ethereum", "address": "0x5086bf358635b81d8c47c66d1c8b9e567db70c72", "decimals": 18, "symbol": "reUSD" },
       { "chain": "ethereum", "address": "0xddc0f880ff6e4e22e4b74632fbb43ce4df6ccc5a", "decimals": 18, "symbol": "reUSDe" }
@@ -305,7 +305,7 @@
     "wrapper": "note",
     "jurisdiction": "BVI",
     "redemption": "market-hours",
-    "chains": ["ethereum"],
+    "chains": ["ethereum", "binance", "solana", "hyperevm"],
     "flows_not_tracked": "Many tokenized stocks, one token each; not a single fund token.",
     "one_liner": "Tokenized US stocks such as TSLA and NVDA. Each token is a note from a BVI company that follows the stock's price; you do not own the share. Not a yield product.",
     "mislabel": false,
@@ -322,7 +322,7 @@
     "wrapper": "on-chain-pool",
     "jurisdiction": "US",
     "redemption": "varies",
-    "chains": ["ethereum", "solana"],
+    "chains": ["solana", "ethereum", "base", "ink", "tempo"],
     "tokens": [
       { "chain": "ethereum", "address": "0x19ebb35279a16207ec4ba82799cc64715065f7f6", "decimals": 6, "symbol": "PRIME" },
       { "chain": "ethereum", "address": "0x997e2efbce91d170b00ea402e35a66c887ee1da9", "decimals": 6, "symbol": "AUTO" }
@@ -356,7 +356,7 @@
     "wrapper": "regulated-fund",
     "jurisdiction": "BVI",
     "redemption": "daily",
-    "chains": ["ethereum", "base", "celo"],
+    "chains": ["ethereum", "stellar", "monad", "base", "binance", "plume", "avalanche", "celo", "arbitrum", "solana"],
     "tokens": [{ "chain": "ethereum", "address": "0x8c213ee79581ff4984583c6a801e5263418c4b86", "decimals": 6, "symbol": "JTRSY" }],
     "one_liner": "Mostly the Janus Henderson Anemoy Treasury Fund (JTRSY): 0-3 month US T-bills in a BVI-regulated fund, daily USDC redemption, non-US professional investors only. The same issuer also runs smaller credit funds (Apollo credit, AAA CLO).",
     "mislabel": false,
@@ -403,7 +403,7 @@
     "holds": ["BlackOpal LiquidStone II (Brazilian card receivables, via nOPAL)", "nPRIME vault", "Smaller Nest vaults (T-bills, credit, basis carry)"],
     "jurisdiction": "unknown",
     "redemption": "varies",
-    "chains": ["ethereum", "plume", "solana", "binance", "avalanche"],
+    "chains": ["binance", "ethereum", "solana", "plume", "avalanche", "base"],
     "tokens": [
       { "chain": "ethereum", "address": "0x119dd7daff816f29d7ee47596ae5e4bdc4299165", "decimals": 6, "symbol": "nOPAL" },
       { "chain": "ethereum", "address": "0x7f80d7a9c0dfe52de38692f4642a5aa3d3a7f5dd", "decimals": 6, "symbol": "nETHERFI" },
@@ -448,7 +448,7 @@
     "wrapper": "on-chain-pool",
     "jurisdiction": "unknown",
     "redemption": "secondary-market",
-    "chains": ["ethereum"],
+    "chains": ["ethereum", "base", "solana", "binance", "monad"],
     "tokens": [{ "chain": "ethereum", "address": "0x98a878b1cd98131b271883b390f68d2c90674665", "decimals": 18, "symbol": "apxUSD" }],
     "tvl_partial": "DefiLlama's pool counts only the staked part (apyUSD), a bit under half of all apxUSD. rwa.xyz puts the total at about $262M (15 Dec 2026).",
     "one_liner": "A 'dollar' backed mostly (~82%) by Strategy's STRC preferred shares; the yield is their dividend. It lost up to 30% of its value when STRC fell, so it does not behave like a dollar.",
@@ -496,7 +496,7 @@
     "holds": ["blackrock-buidl", "WisdomTree WTGXX", "Superstate USTB"],
     "jurisdiction": "US",
     "redemption": "daily",
-    "chains": ["ethereum"],
+    "chains": ["ethereum", "optimism", "polygon", "solana", "base", "binance", "sei", "avalanche", "arbitrum", "ink", "plume", "tempo", "plasma"],
     "tokens": [{ "chain": "ethereum", "address": "0xcacd6fd266af91b8aed52accc382b4e165586e29", "decimals": 18, "symbol": "frxUSD" }],
     "one_liner": "A stablecoin backed 1:1 by tokenized T-bill funds held at approved custodians (WisdomTree, Superstate, BlackRock BUIDL). Yield goes to sfrxUSD holders. Reserve reports are self-published, not audited.",
     "mislabel": false,
@@ -573,7 +573,7 @@
     "wrapper": "regulated-fund",
     "jurisdiction": "EU",
     "redemption": "daily",
-    "chains": ["stellar", "arbitrum", "ethereum", "polygon", "base", "solana"],
+    "chains": ["stellar", "arbitrum", "ethereum", "polygon", "base", "solana", "starknet", "etherlink"],
     "supply_tokens": [
       { "symbol": "USTBL", "decimals": 5, "price": "ethereum:0xe4880249745eac5f1ed9d8f7df844792d560e750", "on": { "ethereum": "0xe4880249745eac5f1ed9d8f7df844792d560e750", "polygon": "0xe4880249745eac5f1ed9d8f7df844792d560e750", "arbitrum": "0x021289588cd81dc1ac87ea91e91607eef68303f5", "base": "0xe4880249745eac5f1ed9d8f7df844792d560e750", "stellar": "CARUUX2FZNPH6DGJOEUFSIUQWYHNL5AVDV7PMVSHWL7OBYIBFC76F4TO", "solana": "3E2qphMMBQtH3HZH2ZSg7CkbF8gSLePuoy7yVpkDxHGn" } },
       { "symbol": "EUTBL", "decimals": 5, "price": "ethereum:0xa0769f7a8fc65e47de93797b4e21c073c117fc80", "on": { "ethereum": "0xa0769f7a8fc65e47de93797b4e21c073c117fc80", "polygon": "0xa0769f7a8fc65e47de93797b4e21c073c117fc80", "arbitrum": "0xcbeb19549054cc0a6257a77736fc78c367216ce7", "base": "0xa0769f7a8fc65e47de93797b4e21c073c117fc80", "stellar": "CBGV2QFQBBGEQRUKUMCPO3SZOHDDYO6SCP5CH6TW7EALKVHCXTMWDDOF", "solana": "6rS8E5CQHLHmLenNNevUdJ9APzKNairr1kfWAM3EhDX3" } },

@@ -42,6 +42,10 @@ function suggest(protocol, name) {
   return { backing_type: null, lane: null, why: "no clue in the name or description; research needed" };
 }
 
+// DefiLlama's chain names → the registry's (#62)
+const CHAIN_ALIAS = { bsc: "binance", ripple: "xrpl", xdai: "gnosis", "op mainnet": "optimism", "plume mainnet": "plume", "robinhood chain": "robinhood" };
+const registryChain = (c) => { const n = c.toLowerCase(); return CHAIN_ALIAS[n] ?? n.replace(/ /g, "-"); };
+
 export function draftEntry({ fund, protocol }) {
   const entry = {
     name: fund.name,
@@ -52,7 +56,7 @@ export function draftEntry({ fund, protocol }) {
     wrapper: "",
     jurisdiction: "",
     redemption: "",
-    chains: protocol?.chains?.length ? protocol.chains.map((c) => c.toLowerCase()) : null, // null = unknown
+    chains: protocol?.chains?.length ? protocol.chains.map(registryChain) : null, // null = unknown
     one_liner: "",
     mislabel: null, // an opinion: decided in the review
     lane: "",

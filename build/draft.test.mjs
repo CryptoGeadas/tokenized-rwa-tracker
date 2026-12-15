@@ -233,3 +233,8 @@ test("the draft command writes only review sheets, never the registry", async ()
   assert.equal(outs.length, 2);
   for (const o of outs) assert.ok(o.startsWith('join(HERE, "..", "review", `rwa-'), o);
 });
+
+test("the draft uses the registry's chain names, not DefiLlama's (#62)", () => {
+  const { entry } = draftEntry({ fund: { slug: "x", name: "X" }, protocol: { chains: ["BSC", "Ripple", "OP Mainnet", "XRPL EVM", "Ethereum"] }, pools: [] });
+  assert.deepEqual(entry.chains, ["binance", "xrpl", "optimism", "xrpl-evm", "ethereum"]);
+});

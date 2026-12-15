@@ -1,5 +1,5 @@
 import { esc, fmtTvl } from "./format.js";
-import { tvlCell, backingBadge, BACKING_COLORS } from "./fmt.js";
+import { chainName, tvlCell, backingBadge, BACKING_COLORS } from "./fmt.js";
 import { renderScatter } from "./scatter.js";
 import { renderTable } from "./table.js";
 import { flagTagsHtml } from "./flows.js";
@@ -156,7 +156,7 @@ function renderSecondary() {
         <td>${esc(f.issuer)}</td>
         <td>${backingBadge(f.backing_type)}</td>
         <td class="num">${tvlCell(f)}</td>
-        <td class="chains-cell">${(f.chains || []).join(", ")}</td>
+        <td class="chains-cell">${esc((f.chains || []).map(chainName).join(", "))}</td>
         <td class="oneliner">${esc(f.one_liner)}${f.holds?.length ? `<br>Holds: ${esc(f.holds.map((h) => h.name).join(", "))}` : ""}</td>
       </tr>`
     ).join("");
