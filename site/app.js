@@ -54,7 +54,7 @@ function renderSummary() {
   const cov = panel.querySelector("[data-coverage]");
   const stamp = Number.isFinite(when.getTime()) ? `data ${when.toISOString().slice(0, 16).replace("T", " ")} UTC` : "";
   if (cov) cov.textContent = allReviewed
-    ? `All funds over $50M reviewed · ${c.classifiedTvlShare == null ? "share of RWA TVL unknown" : `${Math.round(c.classifiedTvlShare * 100)}% of TVL in RWA funds over $5M`} · ${stamp}`
+    ? `All funds over $50M on DefiLlama reviewed · ${c.classifiedTvlShare == null ? "share of RWA TVL unknown" : `${Math.round(c.classifiedTvlShare * 100)}% of TVL in its RWA funds over $5M`} · ${stamp}`
     : `${s.unclassifiedCount} fund${s.unclassifiedCount === 1 ? "" : "s"} over $50M waiting for review · ${stamp}`;
 }
 
@@ -109,9 +109,9 @@ function renderCoverage() {
   const c = state.data.stats?.coverage;
   const allReviewed = c && Array.isArray(state.data.unclassified) && state.data.unclassified.length === 0 && c.overLine === c.classifiedOverLine;
   if (!allReviewed) { el.style.display = "none"; return; }
-  const share = c.classifiedTvlShare == null ? "share of RWA TVL unknown" : `${Math.round(c.classifiedTvlShare * 100)}% of TVL in RWA funds over $5M`;
+  const share = c.classifiedTvlShare == null ? "share of RWA TVL unknown" : `${Math.round(c.classifiedTvlShare * 100)}% of TVL in its RWA funds over $5M`;
   const day = new Date(state.data.generatedAt).toISOString().slice(0, 10);
-  el.textContent = `All funds over $50M reviewed · ${c.classifiedOverLine} funds, ${share} · checked ${day}`;
+  el.textContent = `All funds over $50M on DefiLlama reviewed · ${c.classifiedOverLine} funds, ${share} · checked ${day}`;
   el.style.display = "block";
 }
 

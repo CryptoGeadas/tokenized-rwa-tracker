@@ -210,3 +210,9 @@ test("supply_tokens: known chains, well-formed ids, no token twice, chains liste
   assert.throws(at([t, { ...t, on: { ethereum: id.toUpperCase().replace("0X", "0x") } }]), /same token twice/);
   assert.throws(at([t], ["stellar"]), /not in chains/);
 });
+
+test("pays_no_yield is true or left out (#59)", () => {
+  const e = { name: "U", issuer: "I", backing_type: "government-debt", trust_tier: 2, lane: "main", one_liner: "x", chains: ["ethereum"], mislabel: false, wrapper: "note" };
+  assert.ok(checkRegistry({ u: { ...e, pays_no_yield: true } }).u);
+  assert.throws(() => checkRegistry({ u: { ...e, pays_no_yield: "yes" } }), /pays_no_yield must be true/);
+});

@@ -119,3 +119,11 @@ test("a counted TVL wins over DefiLlama's and drops the partial mark; without it
   const [back] = runPipeline(reg, pools, []).mainStage;
   assert.deepEqual([back.tvl, back.tvlSource, back.tvlPartial], [70e6, "defillama", "Stellar is not counted."]);
 });
+
+test("a fund whose token pays no yield shows none, not another token's yield; its TVL still counts (#59)", () => {
+  const e = { name: "U", issuer: "I", backing_type: "government-debt", trust_tier: 2, lane: "main", one_liner: "x", chains: ["ethereum"], mislabel: false, wrapper: "protocol" };
+  const pools = [{ project: "u", chain: "Ethereum", symbol: "STAKED", tvlUsd: 9e6, apyBase: 10.9, apyMean30d: 27 }, { project: "u", chain: "Ethereum", symbol: "U", tvlUsd: 400e6, apyBase: null }];
+  const [none] = runPipeline({ u: { ...e, pays_no_yield: true } }, pools, []).mainStage;
+  assert.deepEqual([none.apyBase, none.apyMean30d, none.symbol, none.tvl], [null, null, null, 409e6]);
+  assert.equal(runPipeline({ u: e }, pools, []).mainStage[0].apyBase, 10.9);
+});

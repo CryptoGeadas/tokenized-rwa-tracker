@@ -62,7 +62,8 @@ export function runPipeline(registry, allPools, protocols, fallbackTvl = {}, cou
     if (!psSlugs.includes(slug)) {
       allFundPools.push(...(poolsByProject[slug] || []));
     }
-    const pool = bestPool(allFundPools);
+    // pays_no_yield (#59): no yield is shown, never the yield of another token of the same project
+    const pool = entry?.pays_no_yield ? null : bestPool(allFundPools);
 
     const totalTvl = allFundPools.reduce((s, p) => s + (p.tvlUsd || 0), 0);
     const protoMatch = protocols.find((p) => p.slug === slug) || protocols.find((p) => psSlugs.includes(p.slug));

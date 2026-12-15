@@ -19,11 +19,11 @@ import { SUPPLY_CHAINS, ID_FORMAT } from "./supply.mjs";
 
 export const BACKING_TYPES = ["government-debt", "private-credit", "basis-trade/synthetic", "real-estate", "commodity", "equity", "insurance", "mixed/other"];
 export const TOKEN_WRAPPER = "token-wrapper";
-export const WRAPPERS = ["regulated-fund", "on-chain-pool", "protocol", "LLC", "none", TOKEN_WRAPPER];
+export const WRAPPERS = ["regulated-fund", "on-chain-pool", "protocol", "LLC", "note", "none", TOKEN_WRAPPER];
 const SLUG = /^[a-z0-9][a-z0-9.()-]*$/; // a holds item in this form must be a registry slug
 export const LANES = ["main", "real-estate", "commodity", "equity"];
 const REQUIRED = ["name", "issuer", "backing_type", "lane", "one_liner"];
-const KNOWN = new Set([...REQUIRED, "trust_tier", "tier_overrides", "wrapper", "jurisdiction", "redemption", "chains", "mislabel", "pool_projects", "holds", "tvl_source", "tokens", "flows_not_tracked", "tvl_partial", "supply_tokens"]);
+const KNOWN = new Set([...REQUIRED, "trust_tier", "tier_overrides", "wrapper", "jurisdiction", "redemption", "chains", "mislabel", "pool_projects", "holds", "tvl_source", "tokens", "flows_not_tracked", "tvl_partial", "supply_tokens", "pays_no_yield"]);
 // tokens (#21): the fund's token contracts whose mints and burns are its flows.
 // TOKEN_CHAINS = the chains the flows job reads (flows-job.mjs DATASETS; a test keeps them equal).
 export const TOKEN_CHAINS = ["ethereum"];
@@ -76,6 +76,8 @@ export function checkRegistry(raw = {}) {
       const off = e.supply_tokens.flatMap((t) => Object.keys(t.on)).find((c) => !e.chains.includes(c));
       if (off) throw new Error(`${at}: supply_tokens is on "${off}", which is not in chains`);
     }
+    // pays_no_yield (#59): holding the token pays nothing; DefiLlama's yield is for another token
+    if (e.pays_no_yield !== undefined && e.pays_no_yield !== true) throw new Error(`${at}: pays_no_yield must be true, or left out`);
     // tvl_partial (#56): what DefiLlama's number leaves out, when that is a large part of the fund
     if (e.tvl_partial !== undefined && (typeof e.tvl_partial !== "string" || !e.tvl_partial.trim() || /[\r\n]/.test(e.tvl_partial)))
       throw new Error(`${at}: tvl_partial must be a one-line reason`);

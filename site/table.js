@@ -19,6 +19,7 @@ const WRAPPER_LABELS = {
   protocol: "Protocol",
   none: "None",
   LLC: "LLC",
+  note: "Note (a debt of the issuer)",
   "token-wrapper": "Wrapper (holds other RWA tokens)",
 };
 
@@ -27,6 +28,7 @@ const REDEMPTION_LABELS = {
   instant: "Instant",
   "epoch-based": "Epoch-based",
   variable: "Variable",
+  varies: "Varies",
   "secondary-market": "Secondary market",
   "market-hours": "Market hours",
 };
