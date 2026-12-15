@@ -14,7 +14,8 @@ function bestPool(pools) {
 }
 
 // fallbackTvl: { slug: usd } from a second source (CoinGecko, #20), used only when DefiLlama has no TVL.
-export function runPipeline(registry, allPools, protocols, fallbackTvl = {}) {
+// counted: { slug: { tvl, byChain } } counted from on-chain supply (#58); it wins over DefiLlama's number.
+export function runPipeline(registry, allPools, protocols, fallbackTvl = {}, counted = {}) {
   const poolSlugsFor = (slug) => {
     const e = registry[slug];
     if (e?.pool_projects) return e.pool_projects;
@@ -67,8 +68,9 @@ export function runPipeline(registry, allPools, protocols, fallbackTvl = {}) {
     const protoMatch = protocols.find((p) => p.slug === slug) || protocols.find((p) => psSlugs.includes(p.slug));
     const llamaTvl = totalTvl > 0 ? totalTvl : protoMatch?.tvl || 0;
     const fallback = entry && llamaTvl === 0 && fallbackTvl?.[slug] > 0 ? fallbackTvl[slug] : 0;
-    const tvl = llamaTvl || fallback;
-    const tvlSource = fallback ? "coingecko" : "defillama";
+    const onchain = entry?.supply_tokens ? counted[slug] : undefined;
+    const tvl = onchain?.tvl || llamaTvl || fallback;
+    const tvlSource = onchain ? "onchain" : fallback ? "coingecko" : "defillama";
 
     if (!entry) {
       if (tvl >= TVL_FLOOR && !claimedPoolSlugs.has(slug)) {
@@ -110,6 +112,7 @@ export function runPipeline(registry, allPools, protocols, fallbackTvl = {}) {
       tvl,
       tvlSource,
       tvlPartial: tvlSource === "defillama" ? entry.tvl_partial : undefined, // the reason is about DefiLlama's number (#56)
+      tvlByChain: onchain?.byChain,
       apyBase: pool?.apyBase ?? null,
       apyReward: pool?.apyReward ?? null,
       apyBase7d: pool?.apyBase7d ?? null,

@@ -31,3 +31,10 @@ test("a partial TVL is marked in the row and explained in the open row; other fu
   assert.match(draw("a"), /TVL is partial<\/div><div class="dv">Stellar &lt;b&gt; is not counted\./);
   assert.doesNotMatch(draw("b"), /TVL is partial/);
 });
+
+test("a counted TVL shows the total by chain in the open row (#58)", () => {
+  const el = { innerHTML: "" };
+  renderTable(el, [{ ...fund("a", "A"), tvl: 3e9, tvlByChain: { stellar: 2.5e9, base: 5e8 } }], "name", "asc", "a");
+  assert.match(el.innerHTML, /TVL by chain<\/div><div class="dv">Stellar \$2\.50B · Base \$500\.0M\. Counted on-chain/);
+  assert.doesNotMatch(el.innerHTML, />partial</);
+});

@@ -1,4 +1,4 @@
-import { esc, fmtPct } from "./format.js";
+import { esc, fmtPct, fmtTvl } from "./format.js";
 import { tvlCell, backingBadge, tierBadge } from "./fmt.js";
 import { flowsCardHtml, flagTagsHtml } from "./flows.js";
 
@@ -59,6 +59,11 @@ function renderDetailCard(f, colCount, opts) {
     ? `<div class="detail-item full"><div class="dk">TVL is partial</div><div class="dv">${esc(f.tvlPartial)}</div></div>`
     : "";
 
+  // TVL counted from on-chain supply (#58): show where the money is
+  const byChainHtml = f.tvlByChain
+    ? `<div class="detail-item full"><div class="dk">TVL by chain</div><div class="dv">${Object.entries(f.tvlByChain).map(([c, v]) => `${esc(c[0].toUpperCase() + c.slice(1))} ${fmtTvl(v)}`).join(" · ")}. Counted on-chain: each token's supply × its price.</div></div>`
+    : "";
+
   return `<tr class="detail-row" id="detail-${esc(f.slug)}"><td colspan="${colCount}">
     <div class="detail-card">
       <div class="detail-grid">
@@ -84,6 +89,7 @@ function renderDetailCard(f, colCount, opts) {
         </div>
         ${mislabelHtml}
         ${partialHtml}
+        ${byChainHtml}
         ${holdsHtml}
         <div class="detail-item full">
           <div class="dk">What you're actually holding</div>

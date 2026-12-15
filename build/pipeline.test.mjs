@@ -109,3 +109,13 @@ test("tvl_partial reaches the page only with DefiLlama's own number (#56)", () =
   assert.deepEqual(out.mainStage.map((f) => f.tvlPartial), ["Stellar is not counted.", undefined]);
   assert.equal(runPipeline(reg, [], [], { a: 70e6 }).mainStage[0].tvlPartial, undefined);
 });
+
+test("a counted TVL wins over DefiLlama's and drops the partial mark; without it the fund is partial again (#58)", () => {
+  const reg = { a: fund({ supply_tokens: [{}], tvl_partial: "Stellar is not counted." }), b: fund() };
+  const pools = [{ project: "a", tvlUsd: 70e6 }, { project: "b", tvlUsd: 60e6 }];
+  const [a, b] = runPipeline(reg, pools, [], {}, { a: { tvl: 300e6, byChain: { stellar: 300e6 } } }).mainStage;
+  assert.deepEqual([a.tvl, a.tvlSource, a.tvlPartial, a.tvlByChain], [300e6, "onchain", undefined, { stellar: 300e6 }]);
+  assert.deepEqual([b.tvl, b.tvlSource, b.tvlByChain], [60e6, "defillama", undefined]);
+  const [back] = runPipeline(reg, pools, []).mainStage;
+  assert.deepEqual([back.tvl, back.tvlSource, back.tvlPartial], [70e6, "defillama", "Stellar is not counted."]);
+});

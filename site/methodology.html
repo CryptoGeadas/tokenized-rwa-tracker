@@ -262,7 +262,7 @@
         <li>Each fund in the hand-curated <code>rwa-registry.json</code> is joined to its DefiLlama pool(s) by project slug (e.g., <code>blackrock-buidl</code>, <code>ondo-yield-assets</code>).</li>
         <li>TVL is summed across all matching pools. Yield is taken from the largest pool&rsquo;s <code>apyBase</code> field.</li>
         <li>When DefiLlama reports no TVL for a fund we track (today: Ondo Global Markets, a basket of tokenized stocks), we use the market cap of the matching <a href="https://www.coingecko.com/en/categories" target="_blank" rel="noopener">CoinGecko category</a> instead, marked <strong>CG</strong> next to the number. If CoinGecko has no number either, the fund is hidden rather than shown with a guess.</li>
-        <li>DefiLlama&rsquo;s pools can miss chains or tokens. When we know they leave out a large part of a fund (today: Spiko), the TVL is marked <strong>partial</strong> and the open row says what is missing.</li>
+        <li>DefiLlama&rsquo;s pools can miss chains or tokens. When we know they leave out a large part of a fund (today: Spiko), we count the TVL ourselves: each token&rsquo;s supply on each chain, read from public blockchain nodes, times its price from DefiLlama. The open row shows the total by chain. If any of these reads fails, the page goes back to DefiLlama&rsquo;s number, marked <strong>partial</strong>. For Spiko we do not count Starknet and Etherlink, about $16M in December 2026.</li>
       </ul>
 
       <h3>Which funds we review</h3>

@@ -4,6 +4,7 @@ import { dirname, join } from "node:path";
 import { runPipeline, DROP } from "./pipeline.mjs";
 import { checkRegistry, registryWarnings, registryLog } from "./registry.mjs";
 import { fetchFallbackTvl } from "./coingecko.mjs";
+import { fetchSupplyTvl } from "./supply.mjs";
 import { withFlows, FLAG_RULES } from "./flows.mjs";
 import { loadLedgerForBuild } from "./flows-file.mjs";
 import { netFetch } from "./net.mjs";
@@ -30,11 +31,11 @@ async function fetchJSON(url) {
 async function main() {
   // Check the registry before fetching, so a registry typo is the error you see.
   const registry = checkRegistry(JSON.parse(await readFile(join(HERE, "rwa-registry.json"), "utf8")));
-  const [protocols, { data: pools }, fallback] = await Promise.all([fetchJSON(PROTOCOLS_FEED), fetchJSON(POOLS_FEED), fetchFallbackTvl(registry)]);
+  const [protocols, { data: pools }, fallback, counted] = await Promise.all([fetchJSON(PROTOCOLS_FEED), fetchJSON(POOLS_FEED), fetchFallbackTvl(registry), fetchSupplyTvl(registry)]);
 
   console.log(`  ${protocols.length} protocols · ${pools.length} pools`);
 
-  const result = withFlows(runPipeline(registry, pools, protocols, fallback), registry, await loadLedgerForBuild(LEDGER), Date.now());
+  const result = withFlows(runPipeline(registry, pools, protocols, fallback, counted), registry, await loadLedgerForBuild(LEDGER), Date.now());
   const flowsCard = process.env.FLOWS_CARD ? process.env.FLOWS_CARD === "1" : FLOWS_CARD;
   if (process.env.FLOWS_CARD === "1" && !FLOWS_CARD) console.warn("  ⚠ FLOWS_CARD=1: Money flows card on — local check only, do NOT commit site/data/latest.json from this build");
 

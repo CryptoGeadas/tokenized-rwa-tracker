@@ -200,3 +200,13 @@ test("tvl_partial: a one-line reason (#56)", () => {
   assert.equal(checkRegistry({ x: entry({ tvl_partial: "Stellar is not counted." }) }).x.tvl_partial, "Stellar is not counted.");
   for (const bad of ["", "  ", true, null, ["x"], "two\nlines"]) assert.throws(() => checkRegistry({ x: entry({ tvl_partial: bad }) }), /x.*tvl_partial/, JSON.stringify(bad));
 });
+
+test("supply_tokens: known chains, well-formed ids, no token twice, chains listed (#58)", () => {
+  const id = "0x0990b149e915cb08e2143a5c6f669c907eddc8b0", t = { symbol: "T", decimals: 5, price: `ethereum:${id}`, on: { ethereum: id } };
+  const at = (supply_tokens, chains = ["ethereum", "stellar"]) => () => checkRegistry({ x: entry({ supply_tokens, chains }) });
+  assert.doesNotThrow(at([t]));
+  for (const bad of [[], "x", [{ ...t, extra: 1 }], [{ ...t, decimals: "5" }], [{ ...t, price: id }], [{ ...t, on: {} }], [{ ...t, on: { mars: id } }], [{ ...t, on: { stellar: id } }]])
+    assert.throws(at(bad), /x.*supply_tokens/, JSON.stringify(bad));
+  assert.throws(at([t, { ...t, on: { ethereum: id.toUpperCase().replace("0X", "0x") } }]), /same token twice/);
+  assert.throws(at([t], ["stellar"]), /not in chains/);
+});
