@@ -109,6 +109,7 @@ export function runPipeline(registry, allPools, protocols, fallbackTvl = {}) {
       holds: entry.holds?.map((h) => (registry[h] ? { slug: h, name: registry[h].name } : { name: h })),
       tvl,
       tvlSource,
+      tvlPartial: tvlSource === "defillama" ? entry.tvl_partial : undefined, // the reason is about DefiLlama's number (#56)
       apyBase: pool?.apyBase ?? null,
       apyReward: pool?.apyReward ?? null,
       apyBase7d: pool?.apyBase7d ?? null,

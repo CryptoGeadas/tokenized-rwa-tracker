@@ -21,7 +21,7 @@ export const WRAPPERS = ["regulated-fund", "on-chain-pool", "protocol", "LLC", "
 const SLUG = /^[a-z0-9][a-z0-9.()-]*$/; // a holds item in this form must be a registry slug
 export const LANES = ["main", "real-estate", "commodity", "equity"];
 const REQUIRED = ["name", "issuer", "backing_type", "lane", "one_liner"];
-const KNOWN = new Set([...REQUIRED, "trust_tier", "tier_overrides", "wrapper", "jurisdiction", "redemption", "chains", "mislabel", "pool_projects", "holds", "tvl_source", "tokens", "flows_not_tracked"]);
+const KNOWN = new Set([...REQUIRED, "trust_tier", "tier_overrides", "wrapper", "jurisdiction", "redemption", "chains", "mislabel", "pool_projects", "holds", "tvl_source", "tokens", "flows_not_tracked", "tvl_partial"]);
 // tokens (#21): the fund's token contracts whose mints and burns are its flows.
 // TOKEN_CHAINS = the chains the flows job reads (flows-job.mjs DATASETS; a test keeps them equal).
 export const TOKEN_CHAINS = ["ethereum"];
@@ -59,6 +59,9 @@ export function checkRegistry(raw = {}) {
       const keys = e.tokens.map((t) => `${t.chain}:${t.address.toLowerCase()}`);
       if (new Set(keys).size !== keys.length) throw new Error(`${at} lists the same token twice`);
     }
+    // tvl_partial (#56): what DefiLlama's number leaves out, when that is a large part of the fund
+    if (e.tvl_partial !== undefined && (typeof e.tvl_partial !== "string" || !e.tvl_partial.trim() || /[\r\n]/.test(e.tvl_partial)))
+      throw new Error(`${at}: tvl_partial must be a one-line reason`);
     // flows_not_tracked (#27): the owner's one-line reason this fund's flows are not read
     if (e.flows_not_tracked !== undefined) {
       if (typeof e.flows_not_tracked !== "string" || !e.flows_not_tracked.trim() || /[\r\n]/.test(e.flows_not_tracked))

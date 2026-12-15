@@ -195,3 +195,8 @@ test("flows_not_tracked: a one-line reason, never with tokens (#27)", () => {
   const t = { chain: "ethereum", address: "0x7712c34205737192402172409a8F7ccef8aA2AEc", decimals: 6, symbol: "BUIDL" };
   assert.throws(() => checkRegistry({ x: entry({ tokens: [t], flows_not_tracked: "x" }) }), /x.*either tokens or flows_not_tracked/);
 });
+
+test("tvl_partial: a one-line reason (#56)", () => {
+  assert.equal(checkRegistry({ x: entry({ tvl_partial: "Stellar is not counted." }) }).x.tvl_partial, "Stellar is not counted.");
+  for (const bad of ["", "  ", true, null, ["x"], "two\nlines"]) assert.throws(() => checkRegistry({ x: entry({ tvl_partial: bad }) }), /x.*tvl_partial/, JSON.stringify(bad));
+});

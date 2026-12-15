@@ -1,7 +1,9 @@
 // The escape and the money, percent and date formatters are the shared copy in format.js (#48).
 import { esc, fmtTvl } from "./format.js";
 // A TVL taken from CoinGecko (DefiLlama has none, #20) is marked so the reader knows the source.
-export const tvlCell = (f) => fmtTvl(f.tvl) + (f.tvlSource === "coingecko" ? ` <span class="tvl-src" title="Market cap from CoinGecko: DefiLlama reports no TVL for this fund">CG</span>` : "");
+export const tvlCell = (f) => fmtTvl(f.tvl) + (f.tvlSource === "coingecko" ? ` <span class="tvl-src" title="Market cap from CoinGecko: DefiLlama reports no TVL for this fund">CG</span>` : "")
+  // a number that leaves out a large part of the fund says so (#56); the open row gives the reason
+  + (f.tvlPartial ? ` <span class="tvl-src" title="${esc(f.tvlPartial)}">partial</span>` : "");
 
 // Colours are the site's tokens (/site.css), so one change there reaches the tracker (#45): mint
 // for the safest backing, a light neutral for credit, amber for synthetic (caution), and quiet

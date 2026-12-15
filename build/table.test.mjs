@@ -24,3 +24,10 @@ test("the page keeps focus on the row's button after the table redraws, and rows
   const css = await readFile(new URL("../site/styles.css", import.meta.url), "utf8");
   assert.match(css, /\.row-toggle:focus-visible \{[^}]*outline: 2px solid var\(--accent\)/);
 });
+
+test("a partial TVL is marked in the row and explained in the open row; other funds are unchanged (#56)", () => {
+  const draw = (expanded) => { const el = { innerHTML: "" }; renderTable(el, [{ ...fund("a", "A"), tvlPartial: "Stellar <b> is not counted." }, fund("b", "B")], "name", "asc", expanded); return el.innerHTML; };
+  assert.equal(draw(null).match(/>partial<\/span>/g).length, 1);
+  assert.match(draw("a"), /TVL is partial<\/div><div class="dv">Stellar &lt;b&gt; is not counted\./);
+  assert.doesNotMatch(draw("b"), /TVL is partial/);
+});

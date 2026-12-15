@@ -127,7 +127,7 @@ export function renderScatter(container, tooltip, funds) {
     tooltip.innerHTML =
       `<div class="tt-name">${esc(f.name)}</div>${mislabelLine}` +
       `<div class="tt-row">${esc(f.issuer)} · Tier ${f.trust_tier}</div>` +
-      `<div class="tt-row">${fmtPct(f.apyBase)} · ${fmtTvl(f.tvl)}</div>`;
+      `<div class="tt-row">${fmtPct(f.apyBase)} · ${fmtTvl(f.tvl)}${f.tvlPartial ? " (partial)" : ""}</div>`;
     tooltip.classList.add("visible");
   })
   .on("mousemove", function (event) {

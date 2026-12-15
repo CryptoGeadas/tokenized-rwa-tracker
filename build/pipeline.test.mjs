@@ -102,3 +102,10 @@ test("no fallback number (CoinGecko failed or lacks the category) → dropped as
     assert.deepEqual(out.dropped.map((d) => d.reason), ["no TVL on DefiLlama"], JSON.stringify(fallback));
   }
 });
+
+test("tvl_partial reaches the page only with DefiLlama's own number (#56)", () => {
+  const reg = { a: fund({ tvl_partial: "Stellar is not counted." }), b: fund() };
+  const out = runPipeline(reg, [{ project: "a", tvlUsd: 70e6 }, { project: "b", tvlUsd: 60e6 }], []);
+  assert.deepEqual(out.mainStage.map((f) => f.tvlPartial), ["Stellar is not counted.", undefined]);
+  assert.equal(runPipeline(reg, [], [], { a: 70e6 }).mainStage[0].tvlPartial, undefined);
+});

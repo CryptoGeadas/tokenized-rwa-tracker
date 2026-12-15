@@ -55,6 +55,10 @@ function renderDetailCard(f, colCount, opts) {
     ? `<div class="detail-item full"><div class="dk">Holds</div><div class="dv">${f.holds.map((h) => esc(h.name)).join(", ")}</div></div>`
     : "";
 
+  const partialHtml = f.tvlPartial
+    ? `<div class="detail-item full"><div class="dk">TVL is partial</div><div class="dv">${esc(f.tvlPartial)}</div></div>`
+    : "";
+
   return `<tr class="detail-row" id="detail-${esc(f.slug)}"><td colspan="${colCount}">
     <div class="detail-card">
       <div class="detail-grid">
@@ -79,6 +83,7 @@ function renderDetailCard(f, colCount, opts) {
           <div class="dv">${(f.chains || []).map((c) => esc(c)).join(", ") || "—"}</div>
         </div>
         ${mislabelHtml}
+        ${partialHtml}
         ${holdsHtml}
         <div class="detail-item full">
           <div class="dk">What you're actually holding</div>
