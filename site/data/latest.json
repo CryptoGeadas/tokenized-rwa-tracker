@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-15T13:50:19.379Z",
+  "generatedAt": "2026-12-15T14:04:35.451Z",
   "source": "https://defillama.com",
   "config": {
     "flowsCard": true,
@@ -10,6 +10,76 @@
     }
   },
   "mainStage": [
+    {
+      "slug": "spiko",
+      "name": "Spiko",
+      "issuer": "Spiko (Twenty First Capital; SAFO managed by Amundi)",
+      "backing_type": "mixed/other",
+      "trust_tier": 2,
+      "tier_overrides": "Two kinds of fund under one DefiLlama name. The T-Bills funds alone would be government-debt. The SAFO funds (about 80% of the money, Dec 2026) earn an overnight rate paid by a big bank through a total return swap. The fund owns a portfolio of shares and bonds as protection, not T-bills. A small part (under 1%) is in two Cash & Carry funds. Tier 2, not 1: a regulated EU fund with CACEIS as custodian, but the issuer started in May 2024, and SAFO adds bank and swap risk.",
+      "wrapper": "regulated-fund",
+      "jurisdiction": "EU",
+      "redemption": "daily",
+      "chains": [
+        "stellar",
+        "arbitrum",
+        "ethereum",
+        "polygon",
+        "base",
+        "solana"
+      ],
+      "one_liner": "French UCITS funds, approved by the AMF, open to non-professional investors. Two kinds: T-bill money market funds (USTBL, EUTBL) and Amundi's SAFO funds, which earn an overnight rate from a bank swap, backed by shares and bonds. Daily redemptions in fiat, USDC or EURC.",
+      "mislabel": false,
+      "lane": "main",
+      "tvl": 3493721667.8293066,
+      "tvlSource": "onchain",
+      "tvlByChain": {
+        "stellar": 2453956420.245993,
+        "arbitrum": 591695798.5773618,
+        "ethereum": 252761215.48187947,
+        "polygon": 144707075.78245464,
+        "base": 40433074.403782316,
+        "solana": 10168083.33783543
+      },
+      "apyBase": 2.70987,
+      "apyReward": null,
+      "apyBase7d": 2.73366,
+      "apyMean30d": 2.80464,
+      "poolCount": 16,
+      "symbol": "EURSAFO",
+      "poolChain": "Arbitrum",
+      "flows": {
+        "status": "collecting",
+        "since": null,
+        "asOf": "2026-12-13",
+        "updatedAt": "2026-12-14T21:38:01.135Z",
+        "tokenLinks": [
+          {
+            "symbol": "USTBL",
+            "address": "0xe4880249745eac5f1ed9d8f7df844792d560e750"
+          },
+          {
+            "symbol": "EUTBL",
+            "address": "0xa0769f7a8fc65e47de93797b4e21c073c117fc80"
+          },
+          {
+            "symbol": "SAFO",
+            "address": "0xcbade7d9bdee88411cb6cbcbb29952b742036992"
+          },
+          {
+            "symbol": "eurSAFO",
+            "address": "0x0990b149e915cb08e2143a5c6f669c907eddc8b0"
+          }
+        ],
+        "otherChains": [
+          "stellar",
+          "arbitrum",
+          "polygon",
+          "base",
+          "solana"
+        ]
+      }
+    },
     {
       "slug": "circle-usyc",
       "name": "Hashnote USYC",
@@ -322,69 +392,6 @@
             "symbol": "USDe",
             "address": "0x4c9edd5852cd905f086c759e8383e09bff1e68b3"
           }
-        ]
-      }
-    },
-    {
-      "slug": "spiko",
-      "name": "Spiko",
-      "issuer": "Spiko (Twenty First Capital; SAFO managed by Amundi)",
-      "backing_type": "mixed/other",
-      "trust_tier": 2,
-      "tier_overrides": "Two kinds of fund under one DefiLlama name. The T-Bills funds alone would be government-debt. The SAFO funds (about 80% of the money with all chains counted, rwa.xyz, Dec 2026) earn an overnight rate paid by a big bank through a total return swap, backed by a basket of US shares, not by T-bills. Tier 2, not 1: a regulated EU fund with CACEIS as custodian, but the issuer started in May 2024, and SAFO adds bank and swap risk.",
-      "wrapper": "regulated-fund",
-      "jurisdiction": "EU",
-      "redemption": "daily",
-      "chains": [
-        "stellar",
-        "arbitrum",
-        "ethereum",
-        "polygon",
-        "base",
-        "solana"
-      ],
-      "one_liner": "French UCITS funds, approved by the AMF, open to non-professional investors. Two kinds: T-bill money market funds (USTBL, EUTBL) and Amundi's SAFO funds, which earn an overnight rate from a bank swap backed by US shares. Daily redemptions in fiat, USDC or EURC.",
-      "mislabel": false,
-      "lane": "main",
-      "tvl": 789514672,
-      "tvlSource": "defillama",
-      "tvlPartial": "DefiLlama's pools cover 4 Spiko tokens on Ethereum, Arbitrum, Polygon and Base. Not counted: about $2.5B on Stellar and about $0.25B in other Spiko tokens. rwa.xyz puts the total at about $3.5B (15 Dec 2026).",
-      "apyBase": 2.70987,
-      "apyReward": null,
-      "apyBase7d": 2.73366,
-      "apyMean30d": 2.80464,
-      "poolCount": 16,
-      "symbol": "EURSAFO",
-      "poolChain": "Arbitrum",
-      "flows": {
-        "status": "collecting",
-        "since": null,
-        "asOf": "2026-12-13",
-        "updatedAt": "2026-12-14T21:38:01.135Z",
-        "tokenLinks": [
-          {
-            "symbol": "USTBL",
-            "address": "0xe4880249745eac5f1ed9d8f7df844792d560e750"
-          },
-          {
-            "symbol": "EUTBL",
-            "address": "0xa0769f7a8fc65e47de93797b4e21c073c117fc80"
-          },
-          {
-            "symbol": "SAFO",
-            "address": "0xcbade7d9bdee88411cb6cbcbb29952b742036992"
-          },
-          {
-            "symbol": "eurSAFO",
-            "address": "0x0990b149e915cb08e2143a5c6f669c907eddc8b0"
-          }
-        ],
-        "otherChains": [
-          "stellar",
-          "arbitrum",
-          "polygon",
-          "base",
-          "solana"
         ]
       }
     },
@@ -712,7 +719,7 @@
           "name": "Stablecoins and other tokenized Treasury funds (the rest of the reserves)"
         }
       ],
-      "tvl": 350503844.3442825,
+      "tvl": 350442002.1959497,
       "tvlSource": "defillama",
       "apyBase": null,
       "apyReward": null,
@@ -1069,7 +1076,7 @@
       "one_liner": "A dollar token earning a hedged gold carry trade (long physical gold, short CME gold futures, plus gold lending) and T-bills through Theo's thBILL. Minting and redeeming is for whitelisted firms only.",
       "mislabel": false,
       "lane": "main",
-      "tvl": 128248162.89333497,
+      "tvl": 128247063.56666695,
       "tvlSource": "defillama",
       "apyBase": null,
       "apyReward": null,
@@ -1156,7 +1163,7 @@
       "one_liner": "Loans to large crypto trading firms, run by a Finnish asset manager. Deposits in AUSD on Monad; loan data checked live through Accountable. Real credit risk, but the borrowers are crypto firms, not the real economy.",
       "mislabel": false,
       "lane": "main",
-      "tvl": 106898202.31814913,
+      "tvl": 106891072.78750148,
       "tvlSource": "defillama",
       "apyBase": null,
       "apyReward": null,
@@ -1259,7 +1266,7 @@
           "name": "Superstate USTB"
         }
       ],
-      "tvl": 85545078.36161938,
+      "tvl": 85603679.94474559,
       "tvlSource": "defillama",
       "apyBase": null,
       "apyReward": null,
@@ -1310,7 +1317,7 @@
       "one_liner": "Not something you can buy: the old MakerDAO real-world loan vaults that back USDS (e.g. New Silver real-estate loans, Fortunafi). Shown so you know USDS holds them.",
       "mislabel": false,
       "lane": "main",
-      "tvl": 76112441.41056982,
+      "tvl": 76170628.146728,
       "tvlSource": "defillama",
       "apyBase": null,
       "apyReward": null,
@@ -1457,7 +1464,7 @@
       "one_liner": "Mostly the Janus Henderson Anemoy Treasury Fund (JTRSY): 0-3 month US T-bills in a BVI-regulated fund, daily USDC redemption, non-US professional investors only. The same issuer also runs smaller credit funds (Apollo credit, AAA CLO).",
       "mislabel": false,
       "lane": "main",
-      "tvl": 20335022.446839474,
+      "tvl": 20333817.823718246,
       "tvlSource": "defillama",
       "apyBase": null,
       "apyReward": null,
@@ -1612,7 +1619,7 @@
         "one_liner": "Tokenized US rental properties. Each token is a share in an LLC holding a single property. Rental yield distributed weekly.",
         "mislabel": false,
         "lane": "real-estate",
-        "tvl": 155061977.92827448,
+        "tvl": 155057645.5238204,
         "tvlSource": "defillama",
         "apyBase": null,
         "apyReward": null,
@@ -1676,7 +1683,7 @@
         "one_liner": "Tokenized US equities — TSLA, NVDA, etc. on-chain. Not a yield product; equity exposure only.",
         "mislabel": false,
         "lane": "equity",
-        "tvl": 994848481.6982499,
+        "tvl": 993780222.4344274,
         "tvlSource": "coingecko",
         "apyBase": null,
         "apyReward": null,
@@ -1767,7 +1774,7 @@
     {
       "slug": "paimon",
       "name": "Paimon",
-      "tvl": 14166719.053087465,
+      "tvl": 14166952.579588208,
       "chains": [],
       "apyBase": null,
       "category": "RWA",
@@ -1825,7 +1832,7 @@
     {
       "slug": "defa-by-invoicemate",
       "name": "Defa By InvoiceMate",
-      "tvl": 12338150.297182392,
+      "tvl": 12337480.928993246,
       "chains": [],
       "apyBase": null,
       "category": "RWA",
@@ -1838,7 +1845,7 @@
     {
       "slug": "binaryx-platform",
       "name": "Binaryx Platform",
-      "tvl": 9011027.459610803,
+      "tvl": 9011976.032475743,
       "chains": [],
       "apyBase": null,
       "category": "RWA",
@@ -1879,7 +1886,7 @@
     {
       "slug": "solv-rwa",
       "name": "Solv RWA",
-      "tvl": 5592724.770272467,
+      "tvl": 5638688.606298933,
       "chains": [],
       "apyBase": null,
       "category": "RWA",
@@ -1892,7 +1899,7 @@
     {
       "slug": "mansory",
       "name": "Mansory",
-      "tvl": 5054174.500223592,
+      "tvl": 5074284.883397083,
       "chains": [],
       "apyBase": null,
       "category": "RWA",
@@ -1911,7 +1918,7 @@
     "coverage": {
       "overLine": 29,
       "classifiedOverLine": 29,
-      "classifiedTvlShare": 0.9843281939271847
+      "classifiedTvlShare": 0.9864987397844811
     }
   }
 }
