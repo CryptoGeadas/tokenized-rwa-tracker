@@ -31,11 +31,11 @@ async function fetchJSON(url) {
 async function main() {
   // Check the registry before fetching, so a registry typo is the error you see.
   const registry = checkRegistry(JSON.parse(await readFile(join(HERE, "rwa-registry.json"), "utf8")));
-  const [protocols, { data: pools }, fallback, counted] = await Promise.all([fetchJSON(PROTOCOLS_FEED), fetchJSON(POOLS_FEED), fetchFallbackTvl(registry), fetchSupplyTvl(registry)]);
+  const [protocols, { data: pools }, fallback, counted, missing] = await Promise.all([fetchJSON(PROTOCOLS_FEED), fetchJSON(POOLS_FEED), fetchFallbackTvl(registry), fetchSupplyTvl(registry), fetchSupplyTvl(registry, { field: "supply_missing" })]);
 
   console.log(`  ${protocols.length} protocols · ${pools.length} pools`);
 
-  const result = withFlows(runPipeline(registry, pools, protocols, fallback, counted), registry, await loadLedgerForBuild(LEDGER), Date.now());
+  const result = withFlows(runPipeline(registry, pools, protocols, fallback, counted, missing), registry, await loadLedgerForBuild(LEDGER), Date.now());
   const flowsCard = process.env.FLOWS_CARD ? process.env.FLOWS_CARD === "1" : FLOWS_CARD;
   if (process.env.FLOWS_CARD === "1" && !FLOWS_CARD) console.warn("  ⚠ FLOWS_CARD=1: Money flows card on — local check only, do NOT commit site/data/latest.json from this build");
 

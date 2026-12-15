@@ -127,3 +127,14 @@ test("a fund whose token pays no yield shows none, not another token's yield; it
   assert.deepEqual([none.apyBase, none.apyMean30d, none.symbol, none.tvl], [null, null, null, 409e6]);
   assert.equal(runPipeline({ u: e }, pools, []).mainStage[0].apyBase, 10.9);
 });
+
+test("a chain DefiLlama's pools miss is added once: not when it lists that chain, not to a protocol total (#61)", () => {
+  const e = { name: "O", issuer: "I", backing_type: "government-debt", trust_tier: 2, lane: "main", one_liner: "x", chains: ["ethereum", "binance"], mislabel: false, wrapper: "note", tvl_partial: "BNB Chain is not counted.", supply_missing: [{ symbol: "T", decimals: 18, price: "ethereum:0x1", on: { binance: "0x1" } }] };
+  const eth = { project: "o", chain: "Ethereum", symbol: "T", tvlUsd: 30e6, apyBase: 4 }, bsc = { ...eth, chain: "BSC", tvlUsd: 250e6 };
+  const missing = { o: { tvl: 254e6, byChain: { binance: 254e6 } } };
+  const run = (pools, m, protocols = []) => { const f = runPipeline({ o: e }, pools, protocols, {}, {}, m).mainStage[0]; return [f.tvl, f.tvlAdded, f.tvlPartial]; };
+  assert.deepEqual(run([eth], missing), [284e6, { binance: 254e6 }, undefined]);
+  assert.deepEqual(run([eth, bsc], missing), [280e6, undefined, undefined], "DefiLlama has it now");
+  assert.deepEqual(run([eth], {}), [30e6, undefined, "BNB Chain is not counted."], "the read failed");
+  assert.deepEqual(run([], missing, [{ slug: "o", name: "O", category: "RWA", tvl: 285e6 }]), [285e6, undefined, "BNB Chain is not counted."]);
+});

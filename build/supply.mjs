@@ -7,6 +7,8 @@
 //     All or nothing per fund: one failed read, or a price that is missing, old or doubtful,
 //     leaves the fund out, and the page shows DefiLlama's number with the "partial" mark.
 //     Never a half-counted total.
+//   With { field: "supply_missing" } it counts only the tokens DefiLlama's pools leave out (#61);
+//     the pipeline adds that to DefiLlama's total.
 //   readSupplies(chain, tokens, opts) → [units]   tokens = [{ id, decimals }]
 //     Tries the chain's RPCs in order; throws when none gives every supply.
 // ─────────────────────────────────────────────────────────────────────────────
@@ -18,6 +20,7 @@ export const SUPPLY_CHAINS = {
   polygon: EVM("https://polygon-bor-rpc.publicnode.com", "https://polygon.drpc.org"),
   arbitrum: EVM("https://arbitrum-one-rpc.publicnode.com", "https://arb1.arbitrum.io/rpc"),
   base: EVM("https://base-rpc.publicnode.com", "https://mainnet.base.org"),
+  binance: EVM("https://bsc-rpc.publicnode.com", "https://bsc-dataseed.bnbchain.org", "https://bsc-dataseed1.defibit.io"),
   solana: { kind: "solana", urls: ["https://solana-rpc.publicnode.com", "https://api.mainnet-beta.solana.com"] },
   stellar: { kind: "stellar", urls: ["https://mainnet.sorobanrpc.com", "https://rpc.lightsail.network", "https://soroban-rpc.creit.tech"] },
 };
@@ -116,22 +119,23 @@ async function fetchPrices(keys, { fetchImpl, sleep, now, log }) {
   }));
 }
 
-export async function fetchSupplyTvl(registry, { fetchImpl, sleep, now = Date.now(), log = console } = {}) {
+export async function fetchSupplyTvl(registry, { field = "supply_tokens", fetchImpl, sleep, now = Date.now(), log = console } = {}) {
   const out = {};
   for (const [slug, e] of Object.entries(registry)) {
-    if (!e.supply_tokens) continue;
+    const tokens = e[field];
+    if (!tokens) continue;
     try {
-      const prices = await fetchPrices([...new Set(e.supply_tokens.map((t) => t.price))], { fetchImpl, sleep, now, log });
-      const chains = [...new Set(e.supply_tokens.flatMap((t) => Object.keys(t.on)))];
+      const prices = await fetchPrices([...new Set(tokens.map((t) => t.price))], { fetchImpl, sleep, now, log });
+      const chains = [...new Set(tokens.flatMap((t) => Object.keys(t.on)))];
       const totals = await Promise.all(chains.map(async (chain) => {
-        const list = e.supply_tokens.filter((t) => t.on[chain]);
+        const list = tokens.filter((t) => t.on[chain]);
         const units = await readSupplies(chain, list.map((t) => ({ id: t.on[chain], decimals: t.decimals })), { fetchImpl, sleep, log });
         return [chain, units.reduce((sum, u, i) => sum + u * prices.get(list[i].price), 0)];
       }));
       const tvl = totals.reduce((s, [, v]) => s + v, 0);
       if (!(tvl > 0)) throw new Error("the counted total is zero");
       out[slug] = { tvl, byChain: Object.fromEntries(totals.sort((a, b) => b[1] - a[1])) };
-      log.log(`  counted on-chain: ${slug} $${(tvl / 1e6).toFixed(0)}M`);
+      log.log(`  counted on-chain${field === "supply_missing" ? " (missing part)" : ""}: ${slug} $${(tvl / 1e6).toFixed(0)}M`);
     } catch (err) {
       log.warn(`  ⚠ ${slug} not counted on-chain (${err.message}): DefiLlama's number is used this refresh`);
     }

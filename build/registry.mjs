@@ -23,7 +23,7 @@ export const WRAPPERS = ["regulated-fund", "on-chain-pool", "protocol", "LLC", "
 const SLUG = /^[a-z0-9][a-z0-9.()-]*$/; // a holds item in this form must be a registry slug
 export const LANES = ["main", "real-estate", "commodity", "equity"];
 const REQUIRED = ["name", "issuer", "backing_type", "lane", "one_liner"];
-const KNOWN = new Set([...REQUIRED, "trust_tier", "tier_overrides", "wrapper", "jurisdiction", "redemption", "chains", "mislabel", "pool_projects", "holds", "tvl_source", "tokens", "flows_not_tracked", "tvl_partial", "supply_tokens", "pays_no_yield"]);
+const KNOWN = new Set([...REQUIRED, "trust_tier", "tier_overrides", "wrapper", "jurisdiction", "redemption", "chains", "mislabel", "pool_projects", "holds", "tvl_source", "tokens", "flows_not_tracked", "tvl_partial", "supply_tokens", "supply_missing", "pays_no_yield"]);
 // tokens (#21): the fund's token contracts whose mints and burns are its flows.
 // TOKEN_CHAINS = the chains the flows job reads (flows-job.mjs DATASETS; a test keeps them equal).
 export const TOKEN_CHAINS = ["ethereum"];
@@ -31,7 +31,8 @@ const TOKEN_KEYS = ["chain", "address", "decimals", "symbol"];
 const tokenOk = (t) => t && typeof t === "object" && Object.keys(t).length === TOKEN_KEYS.length && TOKEN_KEYS.every((k) => k in t)
   && typeof t.chain === "string" && /^0x[0-9a-fA-F]{40}$/.test(t.address)
   && Number.isInteger(t.decimals) && t.decimals >= 0 && t.decimals <= 36 && typeof t.symbol === "string" && t.symbol.trim();
-// supply_tokens (#58): the fund's tokens whose supply is counted as its TVL, on every chain they are on
+// supply_tokens (#58): the fund's tokens whose supply is counted as its TVL, on every chain they are on.
+// supply_missing (#61), same shape: only the tokens and chains DefiLlama's pools leave out, added to its total
 const SUPPLY_KEYS = ["symbol", "decimals", "price", "on"];
 const supplyOk = (t) => t && typeof t === "object" && Object.keys(t).length === SUPPLY_KEYS.length && SUPPLY_KEYS.every((k) => k in t)
   && typeof t.symbol === "string" && t.symbol.trim() && Number.isInteger(t.decimals) && t.decimals >= 0 && t.decimals <= 36
@@ -68,13 +69,16 @@ export function checkRegistry(raw = {}) {
       const keys = e.tokens.map((t) => `${t.chain}:${t.address.toLowerCase()}`);
       if (new Set(keys).size !== keys.length) throw new Error(`${at} lists the same token twice`);
     }
-    if (e.supply_tokens !== undefined) {
-      if (!(Array.isArray(e.supply_tokens) && e.supply_tokens.length && e.supply_tokens.every(supplyOk)))
-        throw new Error(`${at}: supply_tokens must be a list of { symbol, decimals, price ("chain:address"), on: { chain: token id } } on ${Object.keys(SUPPLY_CHAINS).join(", ")}`);
-      const ids = e.supply_tokens.flatMap((t) => Object.entries(t.on).map(([c, id]) => `${c}:${SUPPLY_CHAINS[c].kind === "evm" ? id.toLowerCase() : id}`));
-      if (new Set(ids).size !== ids.length) throw new Error(`${at}: supply_tokens lists the same token twice`);
-      const off = e.supply_tokens.flatMap((t) => Object.keys(t.on)).find((c) => !e.chains.includes(c));
-      if (off) throw new Error(`${at}: supply_tokens is on "${off}", which is not in chains`);
+    if (e.supply_tokens !== undefined && e.supply_missing !== undefined) throw new Error(`${at}: give either supply_tokens or supply_missing, not both`);
+    for (const field of ["supply_tokens", "supply_missing"]) {
+      const list = e[field];
+      if (list === undefined) continue;
+      if (!(Array.isArray(list) && list.length && list.every(supplyOk)))
+        throw new Error(`${at}: ${field} must be a list of { symbol, decimals, price ("chain:address"), on: { chain: token id } } on ${Object.keys(SUPPLY_CHAINS).join(", ")}`);
+      const ids = list.flatMap((t) => Object.entries(t.on).map(([c, id]) => `${c}:${SUPPLY_CHAINS[c].kind === "evm" ? id.toLowerCase() : id}`));
+      if (new Set(ids).size !== ids.length) throw new Error(`${at}: ${field} lists the same token twice`);
+      const off = list.flatMap((t) => Object.keys(t.on)).find((c) => !e.chains.includes(c));
+      if (off) throw new Error(`${at}: ${field} is on "${off}", which is not in chains`);
     }
     // pays_no_yield (#59): holding the token pays nothing; DefiLlama's yield is for another token
     if (e.pays_no_yield !== undefined && e.pays_no_yield !== true) throw new Error(`${at}: pays_no_yield must be true, or left out`);

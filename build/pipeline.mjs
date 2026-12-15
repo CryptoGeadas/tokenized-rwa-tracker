@@ -15,7 +15,11 @@ function bestPool(pools) {
 
 // fallbackTvl: { slug: usd } from a second source (CoinGecko, #20), used only when DefiLlama has no TVL.
 // counted: { slug: { tvl, byChain } } counted from on-chain supply (#58); it wins over DefiLlama's number.
-export function runPipeline(registry, allPools, protocols, fallbackTvl = {}, counted = {}) {
+// missing: { slug: { byChain } } the part DefiLlama's pools leave out (#61). Each chain is added to the
+//   pools' total, unless DefiLlama now has a pool of the fund on that chain (never counted twice), and
+//   never to a protocol total, which can already hold it.
+const POOL_CHAIN = { binance: "bsc" }; // our chain name → DefiLlama's, where they differ
+export function runPipeline(registry, allPools, protocols, fallbackTvl = {}, counted = {}, missing = {}) {
   const poolSlugsFor = (slug) => {
     const e = registry[slug];
     if (e?.pool_projects) return e.pool_projects;
@@ -70,7 +74,12 @@ export function runPipeline(registry, allPools, protocols, fallbackTvl = {}, cou
     const llamaTvl = totalTvl > 0 ? totalTvl : protoMatch?.tvl || 0;
     const fallback = entry && llamaTvl === 0 && fallbackTvl?.[slug] > 0 ? fallbackTvl[slug] : 0;
     const onchain = entry?.supply_tokens ? counted[slug] : undefined;
-    const tvl = onchain?.tvl || llamaTvl || fallback;
+    const poolChains = new Set(allFundPools.map((p) => String(p.chain).toLowerCase()));
+    const missingChains = entry?.supply_missing ? [...new Set(entry.supply_missing.flatMap((t) => Object.keys(t.on)))].filter((c) => !poolChains.has(POOL_CHAIN[c] ?? c)) : [];
+    const addMissing = totalTvl > 0 && missingChains.length > 0 && missing[slug];
+    const added = addMissing ? Object.fromEntries(missingChains.map((c) => [c, missing[slug].byChain[c]])) : undefined;
+    const covered = added || (entry?.supply_missing && totalTvl > 0 && !missingChains.length); // nothing is left out any more
+    const tvl = onchain?.tvl || (added ? Object.values(added).reduce((s, v) => s + v, llamaTvl) : llamaTvl) || fallback;
     const tvlSource = onchain ? "onchain" : fallback ? "coingecko" : "defillama";
 
     if (!entry) {
@@ -112,8 +121,9 @@ export function runPipeline(registry, allPools, protocols, fallbackTvl = {}, cou
       holds: entry.holds?.map((h) => (registry[h] ? { slug: h, name: registry[h].name } : { name: h })),
       tvl,
       tvlSource,
-      tvlPartial: tvlSource === "defillama" ? entry.tvl_partial : undefined, // the reason is about DefiLlama's number (#56)
+      tvlPartial: tvlSource === "defillama" && !covered ? entry.tvl_partial : undefined, // the reason is about DefiLlama's number (#56)
       tvlByChain: onchain?.byChain,
+      tvlAdded: added,
       apyBase: pool?.apyBase ?? null,
       apyReward: pool?.apyReward ?? null,
       apyBase7d: pool?.apyBase7d ?? null,

@@ -216,3 +216,11 @@ test("pays_no_yield is true or left out (#59)", () => {
   assert.ok(checkRegistry({ u: { ...e, pays_no_yield: true } }).u);
   assert.throws(() => checkRegistry({ u: { ...e, pays_no_yield: "yes" } }), /pays_no_yield must be true/);
 });
+
+test("supply_missing has the same checks as supply_tokens, and a fund gives only one of them (#61)", () => {
+  const list = [{ symbol: "T", decimals: 18, price: "ethereum:0x0990b149e915cb08e2143a5c6f669c907eddc8b0", on: { binance: "0x0990b149e915cb08e2143a5c6f669c907eddc8b0" } }];
+  const e = { name: "U", issuer: "I", backing_type: "government-debt", trust_tier: 2, lane: "main", one_liner: "x", chains: ["ethereum", "binance"], mislabel: false, wrapper: "note" };
+  assert.ok(checkRegistry({ u: { ...e, supply_missing: list } }).u);
+  assert.throws(() => checkRegistry({ u: { ...e, chains: ["ethereum"], supply_missing: list } }), /supply_missing is on "binance"/);
+  assert.throws(() => checkRegistry({ u: { ...e, supply_missing: list, supply_tokens: list } }), /not both/);
+});

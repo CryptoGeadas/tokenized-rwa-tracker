@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-15T14:43:58.031Z",
+  "generatedAt": "2026-12-15T14:45:42.052Z",
   "source": "https://defillama.com",
   "config": {
     "flowsCard": true,
@@ -81,6 +81,91 @@
       }
     },
     {
+      "slug": "ondo-yield-assets",
+      "name": "Ondo USDY / OUSG",
+      "issuer": "Ondo Finance",
+      "backing_type": "government-debt",
+      "trust_tier": 2,
+      "tier_overrides": "Tier 2, not 1: most of the money is in USDY, which is a note. You hold a debt of the issuer, secured by the assets, not a share of a fund. OUSG is a fund share, but it is the smaller part.",
+      "wrapper": "note",
+      "jurisdiction": "BVI (USDY), US (OUSG)",
+      "redemption": "daily",
+      "chains": [
+        "ethereum",
+        "stellar",
+        "binance",
+        "sei",
+        "ripple",
+        "sui",
+        "solana",
+        "arbitrum",
+        "mantle",
+        "noble",
+        "aptos",
+        "plume",
+        "polygon"
+      ],
+      "one_liner": "Two US Treasury products. USDY, most of the money, is a note from a BVI company for non-US investors, secured by Treasuries and bank deposits. OUSG is a US private fund for qualified purchasers.",
+      "mislabel": false,
+      "lane": "main",
+      "tvl": 2678476588.670873,
+      "tvlSource": "defillama",
+      "tvlAdded": {
+        "binance": 281719039.67087317
+      },
+      "apyBase": 3.8,
+      "apyReward": null,
+      "apyBase7d": 3.85,
+      "apyMean30d": 3.76211,
+      "poolCount": 11,
+      "symbol": "USDY",
+      "poolChain": "Ethereum",
+      "flows": {
+        "status": "full",
+        "since": null,
+        "asOf": "2026-12-13",
+        "in30": 53626414.05,
+        "out30": 91064616.88,
+        "net7": -7432315.34,
+        "net30": -37438202.83,
+        "maxOut30": 10056021.48,
+        "maxOutDay": "2026-12-07",
+        "maxOutTx": "0x7a42e8c711963fe9b49a3b2e8e3477cf3d0b9640b66c2f37e546620b758eeba0",
+        "supplyUsd": 1394339517.48,
+        "supplyDay": "2026-12-14",
+        "flagsChecked": true,
+        "updatedAt": "2026-12-14T21:38:01.135Z",
+        "tokenSymbols": [
+          "USDY",
+          "OUSG"
+        ],
+        "tokenLinks": [
+          {
+            "symbol": "USDY",
+            "address": "0x96f6ef951840721adbf46ac996b59e0235cb985c"
+          },
+          {
+            "symbol": "OUSG",
+            "address": "0x1b19c19393e2d034d8ff31ff34c81252fcbbee92"
+          }
+        ],
+        "otherChains": [
+          "stellar",
+          "binance",
+          "sei",
+          "ripple",
+          "sui",
+          "solana",
+          "arbitrum",
+          "mantle",
+          "noble",
+          "aptos",
+          "plume",
+          "polygon"
+        ]
+      }
+    },
+    {
       "slug": "circle-usyc",
       "name": "Hashnote USYC",
       "issuer": "Hashnote / Circle",
@@ -142,73 +227,6 @@
         ],
         "otherChains": [
           "solana"
-        ]
-      }
-    },
-    {
-      "slug": "ondo-yield-assets",
-      "name": "Ondo USDY / OUSG",
-      "issuer": "Ondo Finance",
-      "backing_type": "government-debt",
-      "trust_tier": 2,
-      "tier_overrides": "Tier 2, not 1: most of the money is in USDY, which is a note. You hold a debt of the issuer, secured by the assets, not a share of a fund. OUSG is a fund share, but it is the smaller part.",
-      "wrapper": "note",
-      "jurisdiction": "BVI (USDY), US (OUSG)",
-      "redemption": "daily",
-      "chains": [
-        "ethereum",
-        "solana",
-        "mantle",
-        "arbitrum",
-        "sui"
-      ],
-      "one_liner": "Two US Treasury products. USDY, most of the money, is a note from a BVI company for non-US investors, secured by Treasuries and bank deposits. OUSG is a US private fund for qualified purchasers.",
-      "mislabel": false,
-      "lane": "main",
-      "tvl": 2396757549,
-      "tvlSource": "defillama",
-      "tvlPartial": "DefiLlama's pools do not include USDY on BNB Chain. rwa.xyz puts the total at about $2.7B (15 Dec 2026).",
-      "apyBase": 3.8,
-      "apyReward": null,
-      "apyBase7d": 3.85,
-      "apyMean30d": 3.76211,
-      "poolCount": 11,
-      "symbol": "USDY",
-      "poolChain": "Ethereum",
-      "flows": {
-        "status": "full",
-        "since": null,
-        "asOf": "2026-12-13",
-        "in30": 53626414.05,
-        "out30": 91064616.88,
-        "net7": -7432315.34,
-        "net30": -37438202.83,
-        "maxOut30": 10056021.48,
-        "maxOutDay": "2026-12-07",
-        "maxOutTx": "0x7a42e8c711963fe9b49a3b2e8e3477cf3d0b9640b66c2f37e546620b758eeba0",
-        "supplyUsd": 1394339517.48,
-        "supplyDay": "2026-12-14",
-        "flagsChecked": true,
-        "updatedAt": "2026-12-14T21:38:01.135Z",
-        "tokenSymbols": [
-          "USDY",
-          "OUSG"
-        ],
-        "tokenLinks": [
-          {
-            "symbol": "USDY",
-            "address": "0x96f6ef951840721adbf46ac996b59e0235cb985c"
-          },
-          {
-            "symbol": "OUSG",
-            "address": "0x1b19c19393e2d034d8ff31ff34c81252fcbbee92"
-          }
-        ],
-        "otherChains": [
-          "solana",
-          "mantle",
-          "arbitrum",
-          "sui"
         ]
       }
     },
@@ -744,6 +762,70 @@
             "symbol": "USDtb",
             "address": "0xc139190f447e929f090edeb554d95abb8b18ac1c"
           }
+        ]
+      }
+    },
+    {
+      "slug": "openeden-tbill",
+      "name": "OpenEden TBILL",
+      "issuer": "OpenEden",
+      "backing_type": "government-debt",
+      "trust_tier": 2,
+      "tier_overrides": "Tier 2, not 1: BNY holds and manages the assets, but the fund auditor listed in its documents is a small firm, and OpenEden itself is a young company.",
+      "wrapper": "regulated-fund",
+      "jurisdiction": "BVI",
+      "redemption": "daily",
+      "chains": [
+        "binance",
+        "ethereum",
+        "ripple",
+        "solana",
+        "arbitrum"
+      ],
+      "one_liner": "A tokenized US T-bill fund from OpenEden, registered in the BVI. BNY holds and manages the T-bills. For professional investors only.",
+      "mislabel": false,
+      "lane": "main",
+      "tvl": 285534834.3923967,
+      "tvlSource": "defillama",
+      "tvlAdded": {
+        "binance": 254319787.39239672
+      },
+      "apyBase": 3.69427,
+      "apyReward": null,
+      "apyBase7d": 3.9197,
+      "apyMean30d": 3.62565,
+      "poolCount": 2,
+      "symbol": "TBILL",
+      "poolChain": "Ethereum",
+      "flows": {
+        "status": "full",
+        "since": null,
+        "asOf": "2026-12-13",
+        "in30": 473220.1,
+        "out30": 738655.59,
+        "net7": 0,
+        "net30": -265435.5,
+        "maxOut30": 269236.16,
+        "maxOutDay": "2026-11-18",
+        "maxOutTx": "0xdc0e9c9b418fe7c10f35e8be7cab194ba55993d521e5cbd5997843fca6fa0720",
+        "supplyUsd": 19818371.58,
+        "supplyDay": "2026-12-14",
+        "flagsChecked": true,
+        "updatedAt": "2026-12-14T21:38:01.135Z",
+        "tokenSymbols": [
+          "TBILL"
+        ],
+        "tokenLinks": [
+          {
+            "symbol": "TBILL",
+            "address": "0xdd50c053c096cb04a3e3362e2b622529ec5f2e8a"
+          }
+        ],
+        "otherChains": [
+          "binance",
+          "ripple",
+          "solana",
+          "arbitrum"
         ]
       }
     },
@@ -1387,62 +1469,6 @@
       }
     },
     {
-      "slug": "openeden-tbill",
-      "name": "OpenEden TBILL",
-      "issuer": "OpenEden",
-      "backing_type": "government-debt",
-      "trust_tier": 2,
-      "tier_overrides": "Tier 2, not 1: BNY holds and manages the assets, but the fund auditor listed in its documents is a small firm, and OpenEden itself is a young company.",
-      "wrapper": "regulated-fund",
-      "jurisdiction": "BVI",
-      "redemption": "daily",
-      "chains": [
-        "ethereum",
-        "arbitrum"
-      ],
-      "one_liner": "A tokenized US T-bill fund from OpenEden, registered in the BVI. BNY holds and manages the T-bills. For professional investors only.",
-      "mislabel": false,
-      "lane": "main",
-      "tvl": 31215047,
-      "tvlSource": "defillama",
-      "tvlPartial": "DefiLlama's pools cover Ethereum and XRP Ledger. Not counted: about $254M on BNB Chain. rwa.xyz puts the total at about $285M (15 Dec 2026).",
-      "apyBase": 3.69427,
-      "apyReward": null,
-      "apyBase7d": 3.9197,
-      "apyMean30d": 3.62565,
-      "poolCount": 2,
-      "symbol": "TBILL",
-      "poolChain": "Ethereum",
-      "flows": {
-        "status": "full",
-        "since": null,
-        "asOf": "2026-12-13",
-        "in30": 473220.1,
-        "out30": 738655.59,
-        "net7": 0,
-        "net30": -265435.5,
-        "maxOut30": 269236.16,
-        "maxOutDay": "2026-11-18",
-        "maxOutTx": "0xdc0e9c9b418fe7c10f35e8be7cab194ba55993d521e5cbd5997843fca6fa0720",
-        "supplyUsd": 19818371.58,
-        "supplyDay": "2026-12-14",
-        "flagsChecked": true,
-        "updatedAt": "2026-12-14T21:38:01.135Z",
-        "tokenSymbols": [
-          "TBILL"
-        ],
-        "tokenLinks": [
-          {
-            "symbol": "TBILL",
-            "address": "0xdd50c053c096cb04a3e3362e2b622529ec5f2e8a"
-          }
-        ],
-        "otherChains": [
-          "arbitrum"
-        ]
-      }
-    },
-    {
       "slug": "anemoy-capital",
       "name": "Anemoy funds (JTRSY and others)",
       "issuer": "Anemoy Capital / Janus Henderson",
@@ -1913,9 +1939,9 @@
     "secondaryCount": 3,
     "unclassifiedCount": 0,
     "coverage": {
-      "overLine": 29,
-      "classifiedOverLine": 29,
-      "classifiedTvlShare": 0.9864613847072236
+      "overLine": 30,
+      "classifiedOverLine": 30,
+      "classifiedTvlShare": 0.9868234568709086
     }
   }
 }

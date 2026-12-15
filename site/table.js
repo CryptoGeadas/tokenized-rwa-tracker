@@ -66,6 +66,11 @@ function renderDetailCard(f, colCount, opts) {
     ? `<div class="detail-item full"><div class="dk">TVL by chain</div><div class="dv">${Object.entries(f.tvlByChain).map(([c, v]) => `${esc(c[0].toUpperCase() + c.slice(1))} ${fmtTvl(v)}`).join(" · ")}. Counted on-chain: each token's supply × its price.</div></div>`
     : "";
 
+  // a chain DefiLlama's pools miss, added to its total (#61)
+  const addedHtml = f.tvlAdded
+    ? `<div class="detail-item full"><div class="dk">Added to DefiLlama's TVL</div><div class="dv">${Object.entries(f.tvlAdded).map(([c, v]) => `${esc(c === "binance" ? "BNB Chain" : c[0].toUpperCase() + c.slice(1))} ${fmtTvl(v)}`).join(" · ")}. Its pools do not include it, so we count it on-chain: each token's supply × its price.</div></div>`
+    : "";
+
   return `<tr class="detail-row" id="detail-${esc(f.slug)}"><td colspan="${colCount}">
     <div class="detail-card">
       <div class="detail-grid">
@@ -92,6 +97,7 @@ function renderDetailCard(f, colCount, opts) {
         ${mislabelHtml}
         ${partialHtml}
         ${byChainHtml}
+        ${addedHtml}
         ${holdsHtml}
         <div class="detail-item full">
           <div class="dk">What you're actually holding</div>

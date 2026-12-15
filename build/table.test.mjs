@@ -38,3 +38,9 @@ test("a counted TVL shows the total by chain in the open row (#58)", () => {
   assert.match(el.innerHTML, /TVL by chain<\/div><div class="dv">Stellar \$2\.50B · Base \$500\.0M\. Counted on-chain/);
   assert.doesNotMatch(el.innerHTML, />partial</);
 });
+
+test("the open row says which chain was added to DefiLlama's TVL (#61)", () => {
+  const el = { innerHTML: "" };
+  renderTable(el, [{ ...fund("a", "A"), tvlAdded: { binance: 254e6 } }], "name", "asc", "a");
+  assert.match(el.innerHTML, /Added to DefiLlama's TVL.*BNB Chain \$254\.0M/s);
+});
