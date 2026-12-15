@@ -224,3 +224,10 @@ test("supply_missing has the same checks as supply_tokens, and a fund gives only
   assert.throws(() => checkRegistry({ u: { ...e, chains: ["ethereum"], supply_missing: list } }), /supply_missing is on "binance"/);
   assert.throws(() => checkRegistry({ u: { ...e, supply_missing: list, supply_tokens: list } }), /not both/);
 });
+
+test("every main-stage fund in the registry says why it has its tier (#63)", async () => {
+  const { readFileSync } = await import("node:fs");
+  const registry = JSON.parse(readFileSync(new URL("./rwa-registry.json", import.meta.url), "utf8"));
+  const missing = Object.entries(registry).filter(([, e]) => e.lane === "main" && !(e.tier_overrides?.trim().length > 40)).map(([slug]) => slug);
+  assert.deepEqual(missing, []);
+});
