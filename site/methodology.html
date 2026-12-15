@@ -18,7 +18,7 @@
 
     .meth-section { margin: 0; }
     .meth-section p { margin: 0 0 12px; }
-    .meth-section ul { margin: 0 0 12px; padding-left: 20px; }
+    .meth-section ul, .meth-section ol { margin: 0 0 12px; padding-left: 20px; }
     .meth-section li { margin-bottom: 4px; }
     .meth-section strong { font-weight: 600; }
     .meth-section code { font: 13px var(--font-mono); color: var(--fg); background: var(--panel); border: 1px solid var(--border); border-radius: var(--r-ctl); padding: 1px 5px; }
@@ -115,10 +115,20 @@
       <h2>Trust Tier Rubric</h2>
       <p>Every main-stage fund is assigned a trust tier from T1 (highest) to T4 (lowest). The tier reflects our editorial assessment of structural risk &mdash; not yield, not TVL, not brand familiarity. Three factors drive the rating:</p>
       <ul>
-        <li><strong>Wrapper quality</strong> &mdash; Is the fund held in a regulated vehicle (SEC-registered, MiFID, MAS)? Or is it a bare on-chain pool with no legal wrapper?</li>
+        <li><strong>Wrapper quality</strong> &mdash; What do you legally own: a share of a fund, a debt of the issuer, or a place in an on-chain pool with no legal wrapper?</li>
         <li><strong>Issuer track record</strong> &mdash; How long has the issuer operated? Have they survived a stress event? Are they backed by institutional capital?</li>
-        <li><strong>Backing transparency</strong> &mdash; Can an investor independently verify what assets back the token? Are there audits, attestations, or on-chain proof-of-reserves?</li>
+        <li><strong>Backing transparency</strong> &mdash; Can an investor independently verify what assets back the token? Who holds them, and who audits the fund?</li>
       </ul>
+
+      <h3>The four tests for Tier 1</h3>
+      <p>A fund must pass all four. If we cannot confirm one of them from public documents, the fund cannot be Tier 1.</p>
+      <ol>
+        <li><strong>Manager.</strong> An established manager with a record of several years runs the fund.</li>
+        <li><strong>Custody and audit.</strong> A major independent custodian holds the assets and a well-known firm audits the fund. Both are named in public documents.</li>
+        <li><strong>Your claim.</strong> You own a share of a fund, not a debt of the issuer.</li>
+        <li><strong>Source of the return.</strong> The return comes from the assets the fund owns, not from a swap with a bank.</li>
+      </ol>
+      <p>The country of the fund is shown when you open its row, but it does not decide the tier. Places like the BVI and the Cayman Islands are common for funds, and the country alone says little about who holds the assets or what you own. We changed this rule on 15 December 2026. Before that, a fund from the BVI or Bermuda was meant to be Tier 2, but we had not applied that to every fund. With the new rule, Hashnote USYC and Ondo USDY / OUSG moved from Tier 1 to Tier 2. We have not yet checked every Tier 2 fund against the four tests, so some may move up.</p>
 
       <div class="tier-grid">
         <div class="tier-card">
@@ -126,9 +136,9 @@
             <span class="tier-badge tier-badge-1">1</span>
             <span class="tier-label">High Trust</span>
           </div>
-          <p>Regulated wrapper from a major jurisdiction (US, EU, Singapore). Established institutional issuer with multi-year track record. Transparent backing with regular attestations or on-chain proof.</p>
+          <p>Passes all four tests: an established manager, a major custodian and a well-known auditor, a share of a fund, and a return from the assets the fund owns.</p>
           <ul>
-            <li>BlackRock BUIDL, Ondo USDY/OUSG, Hashnote USYC, Invesco USTB</li>
+            <li>BlackRock BUIDL, Invesco USTB</li>
           </ul>
         </div>
 
@@ -137,9 +147,9 @@
             <span class="tier-badge tier-badge-2">2</span>
             <span class="tier-label">Moderate Trust</span>
           </div>
-          <p>Known issuer with a regulated or semi-regulated wrapper, but in a lesser jurisdiction (BVI, Bermuda) or with a shorter track record. Backing is verifiable but may lack the depth of T1 attestations.</p>
+          <p>Known issuer and real backing, but at least one of the four tests is not passed or not confirmed. For example, the token is a note, the auditor is not public, or the return depends on a swap.</p>
           <ul>
-            <li>OpenEden TBILL, Maple Finance, Securitize Funds, Usual USD0, Frax USD, Midas RWA</li>
+            <li>Hashnote USYC, Ondo USDY/OUSG, Spiko, OpenEden TBILL, Maple Finance, Securitize Funds, Usual USD0, Frax USD, Midas RWA</li>
           </ul>
         </div>
 
@@ -262,7 +272,7 @@
         <li>Each fund in the hand-curated <code>rwa-registry.json</code> is joined to its DefiLlama pool(s) by project slug (e.g., <code>blackrock-buidl</code>, <code>ondo-yield-assets</code>).</li>
         <li>TVL is summed across all matching pools. Yield is taken from the largest pool&rsquo;s <code>apyBase</code> field, so for a platform with many products it is the yield of one product. When holding the token pays nothing (for example Usual USD0), no yield is shown.</li>
         <li>When DefiLlama reports no TVL for a fund we track (today: Ondo Global Markets, a basket of tokenized stocks), we use the market cap of the matching <a href="https://www.coingecko.com/en/categories" target="_blank" rel="noopener">CoinGecko category</a> instead, marked <strong>CG</strong> next to the number. If CoinGecko has no number either, the fund is hidden rather than shown with a guess.</li>
-        <li>DefiLlama&rsquo;s pools can miss chains or tokens. When we know they leave out a large part of a fund (today: Spiko), we count the TVL ourselves: each token&rsquo;s supply on each chain, read from public blockchain nodes, times its price from DefiLlama. The open row shows the total by chain. If any of these reads fails, the page goes back to DefiLlama&rsquo;s number, marked <strong>partial</strong>. For Spiko we do not count Starknet and Etherlink, about $16M in December 2026.</li>
+        <li>DefiLlama&rsquo;s pools can miss chains or tokens. For Spiko, where they leave out most of the money, we count the TVL ourselves: each token&rsquo;s supply on each chain, read from public blockchain nodes, times its price from DefiLlama. The open row shows the total by chain. If any of these reads fails, the page goes back to DefiLlama&rsquo;s number, marked <strong>partial</strong>. For Spiko we do not count Starknet and Etherlink, about $16M in December 2026. Other funds where we know a part is missing, but do not count it ourselves yet, carry the same <strong>partial</strong> mark; the open row says what is missing.</li>
       </ul>
 
       <h3>Which funds we review</h3>
