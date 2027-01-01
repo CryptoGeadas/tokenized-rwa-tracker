@@ -6,6 +6,7 @@ import { flagTagsHtml } from "./flows.js";
 import { renderStrip } from "./strip.js";
 import { anyActive, keepShownFilters, parseFilters, filtersQuery, toggleFilter, clearFilters, matches, filterFunds, filtersHtml, noMatchHtml } from "./filters.js";
 import { LANE_LABELS, fmtStamp, secondaryLabel, shownLanes, lanesLabel } from "./summary.js";
+import { chartFunds, missingLineHtml } from "./chart-missing.js";
 
 const $ = (s) => document.querySelector(s);
 // filters (#65): the Trust Filter chips, read from the URL so a shared link opens the same view
@@ -27,6 +28,7 @@ async function load() {
   state.filters = keepShownFilters(state.filters, state.data.mainStage);
   history.replaceState(null, "", (filtersQuery(state.filters, location.search) || location.pathname) + location.hash);
   rerender();
+  renderChartMissing();
   // #29, behind the flowsCard switch; a bad record must never stop the rest of the page
   try { renderStrip($("#flows-strip"), state.data); } catch (e) { console.error("flows strip:", e); const el = $("#flows-strip"); el.innerHTML = `<div class="fl-strip"><p class="fl-strip-quiet">Money flows unavailable right now.</p></div>`; el.hidden = !state.data?.config?.flowsCard; }
   renderUnclassified();
@@ -73,7 +75,29 @@ function rerender() {
 
 // the chart keeps every dot; the ones the chips leave out are faded
 function drawScatter() {
-  renderScatter($("#scatter-chart"), $(".scatter-tooltip"), state.data.mainStage.filter((f) => f.apyBase != null), (f) => !matches(f, state.filters));
+  renderScatter($("#scatter-chart"), $(".scatter-tooltip"), chartFunds(state.data.mainStage), (f) => !matches(f, state.filters));
+}
+
+// The funds with no dot, named under the chart (#71). The chips fade dots but never remove them,
+// so the line uses every fund and is drawn once per data load.
+function renderChartMissing() {
+  const el = $("#chart-missing");
+  const html = missingLineHtml(state.data.mainStage);
+  el.innerHTML = html;
+  el.hidden = !html;
+}
+
+// A name under the chart (#71): open that fund's row and bring it into view. A fund the chips
+// hide has no row, so clear the chips first rather than do nothing.
+function openFundRow(slug) {
+  const fund = state.data.mainStage.find((f) => f.slug === slug);
+  if (!fund) return;
+  const button = `.row-toggle[aria-controls="detail-${CSS.escape(slug)}"]`;
+  state.expandedSlug = slug;
+  if (matches(fund, state.filters)) drawTable(); else setFilters(clearFilters(), button);
+  $(button)?.closest("tr").scrollIntoView({ block: "start" });
+  // keyboard users land on the opened row, as after a click on the row itself (#22)
+  $(button)?.focus({ preventScroll: true });
 }
 
 function drawTable() {
@@ -222,6 +246,12 @@ function renderFooter() {
 // ─── Event handlers ───────────────────────────────────────────────────────
 
 document.addEventListener("click", (e) => {
+  const fundLink = e.target.closest("#chart-missing a[data-fund]");
+  if (fundLink) {
+    e.preventDefault();
+    openFundRow(fundLink.dataset.fund);
+    return;
+  }
   const chip = e.target.closest(".fchip[data-group]");
   if (chip) {
     const { group, value } = chip.dataset;

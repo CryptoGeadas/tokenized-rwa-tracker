@@ -36,7 +36,7 @@ const REDEMPTION_LABELS = {
 // No yield figure means one of two things (#70): the registry says holding the token pays
 // nothing (pays_no_yield), or we do not know the yield. Unknown is not none. A snapshot from
 // before #70 has no pays_no_yield, so a fund with no figure there reads Unknown.
-function yieldKind(f) {
+export function yieldKind(f) {
   if (f.pays_no_yield === true) return "none";
   return typeof f.apyBase === "number" && Number.isFinite(f.apyBase) ? "figure" : "unknown";
 }

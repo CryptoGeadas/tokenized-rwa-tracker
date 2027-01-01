@@ -30,6 +30,10 @@
 .dot-legend.insurance { background: var(--cyan); }
 .dot-legend.other { background: var(--faint); }
 .legend-note { margin-left: auto; }
+/* the funds with no dot, under the legend (#71): as quiet as the legend, names look like links */
+.chart-missing { margin: 10px 0 0; font: 12px var(--font-mono); line-height: 1.6; color: var(--muted); }
+.chart-missing .cm-group { display: block; }
+.chart-missing a { color: var(--fg-2); text-decoration: underline; text-underline-offset: 2px; }
 
 .scatter-tooltip {
   position: absolute; pointer-events: none; z-index: 20;
