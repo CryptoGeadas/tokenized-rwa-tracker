@@ -114,7 +114,7 @@ test("the page wires it up: chips above the table, choice read from and written 
   assert.match(app, /emptyHtml: anyActive\(state\.filters\) \? noMatchHtml\(\) : undefined/, "the no-match box only when a filter is on");
   assert.doesNotMatch(app, /renderTable\(\$\("#table-container"\), state\.data\.mainStage/, "every redraw of the table uses the filtered list");
   assert.match(app, /const shown = filterFunds\(state\.data\.mainStage, state\.filters\);[\s\S]{0,200}?renderTable\(\$\("#table-container"\), shown,/, "the table gets the filtered list");
-  assert.match(app, /renderScatter\([^;]*, \(f\) => !matches\(f, state\.filters\)\)/, "the chart fades the funds that do not match");
+  assert.match(app, /renderScatter\([^;]*, \(f\) => !matches\(f, state\.filters\), openFundRow\)/, "the chart fades the funds that do not match");
   assert.match(app, /\$\("#table-filters"\)\.innerHTML = filtersHtml\(state\.data\.mainStage, state\.filters\)/, "the chips are drawn, counted on the full list");
   assert.match(app, /closest\("\.fchip\[data-group\]"\)[\s\S]*?setFilters\(toggleFilter\(state\.filters, group, value\), `[^`]*CSS\.escape\(value\)/, "a chip press toggles that chip and keeps focus on it");
   assert.match(app, /closest\("\.filter-clear"\)\) \{\s*setFilters\(clearFilters\(\)/, "Clear empties every filter");

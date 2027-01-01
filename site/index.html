@@ -91,12 +91,9 @@
         <div id="scatter-chart"></div>
         <div class="scatter-tooltip"></div>
       </div>
+      <!-- Types filled by app.js: each backing type on the chart, with its colour and shape (#75). -->
       <div class="scatter-legend">
-        <span><span class="dot-legend gov"></span> Government debt</span>
-        <span><span class="dot-legend credit"></span> Private credit</span>
-        <span><span class="dot-legend synth"></span> Basis trade / synthetic</span>
-        <span><span class="dot-legend insurance"></span> Insurance</span>
-        <span><span class="dot-legend other"></span> Mixed / other</span>
+        <span id="legend-types" class="legend-types"></span>
         <span class="legend-note">Dot size = TVL &middot; Left = higher trust</span>
       </div>
       <!-- Filled by app.js: the funds with no dot, each linked to its row (#71). -->

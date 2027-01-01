@@ -1,6 +1,7 @@
 import { esc, fmtTvl } from "./format.js";
 import { chainName, tvlCell, backingBadge, BACKING_COLORS } from "./fmt.js";
 import { renderScatter } from "./scatter.js";
+import { legendHtml } from "./scatter-layout.js";
 import { renderTable } from "./table.js";
 import { flagTagsHtml } from "./flows.js";
 import { renderStrip } from "./strip.js";
@@ -29,6 +30,8 @@ async function load() {
   history.replaceState(null, "", (filtersQuery(state.filters, location.search) || location.pathname) + location.hash);
   rerender();
   renderChartMissing();
+  // the legend names each backing type on the chart, with its shape (#75)
+  $("#legend-types").innerHTML = legendHtml(chartFunds(state.data.mainStage));
   // #29, behind the flowsCard switch; a bad record must never stop the rest of the page
   try { renderStrip($("#flows-strip"), state.data); } catch (e) { console.error("flows strip:", e); const el = $("#flows-strip"); el.innerHTML = `<div class="fl-strip"><p class="fl-strip-quiet">Money flows unavailable right now.</p></div>`; el.hidden = !state.data?.config?.flowsCard; }
   renderUnclassified();
@@ -73,9 +76,11 @@ function rerender() {
   drawTable();
 }
 
-// the chart keeps every dot; the ones the chips leave out are faded
+// the chart keeps every dot; the ones the chips leave out are faded. A dot opens its row like a name under the chart (#75).
+let chartW = 0;
 function drawScatter() {
-  renderScatter($("#scatter-chart"), $(".scatter-tooltip"), chartFunds(state.data.mainStage), (f) => !matches(f, state.filters));
+  chartW = $("#scatter-chart").clientWidth;
+  renderScatter($("#scatter-chart"), $(".scatter-tooltip"), chartFunds(state.data.mainStage), (f) => !matches(f, state.filters), openFundRow);
 }
 
 // The funds with no dot, named under the chart (#71). The chips fade dots but never remove them,
@@ -280,8 +285,9 @@ document.addEventListener("click", (e) => {
   }
 });
 
+// a phone fires resize when its address bar hides on scroll: redraw only for a new width, so a tapped tooltip stays open (#75)
 window.addEventListener("resize", () => {
-  if (state.data) drawScatter();
+  if (state.data && $("#scatter-chart").clientWidth !== chartW) drawScatter();
 });
 
 load();

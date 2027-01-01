@@ -177,9 +177,9 @@ test("the share never reads over 100%, and an old supply read names its day inst
   assert.match(flowsCardHtml({ flows: { ...flagged, supplyUsd: 0, flags: [] } }, NOW), /On Ethereum now: \$0\./);
 });
 
-test("the scatter chart takes only what it uses: container, tooltip, funds, and which dots to fade (#50, #65)", async () => {
+test("the scatter chart takes only what it uses: container, tooltip, funds, which dots to fade and what a picked dot does (#50, #65, #75)", async () => {
   const src = await readFile(new URL("../site/scatter.js", import.meta.url), "utf8");
-  assert.ok(src.includes("export function renderScatter(container, tooltip, funds, isDim = () => false) {"));
+  assert.ok(src.includes("export function renderScatter(container, tooltip, funds, isDim = () => false, onPick = () => {}) {"));
   const app = await readFile(new URL("../site/app.js", import.meta.url), "utf8");
   assert.ok(!app.includes("isDark"));
 });

@@ -23,12 +23,10 @@
   display: flex; gap: 8px 20px; flex-wrap: wrap; margin-top: 10px;
   align-items: center; font: 12px var(--font-mono); color: var(--muted);
 }
-.dot-legend { display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-right: 4px; vertical-align: middle; }
-.dot-legend.gov { background: var(--accent); }
-.dot-legend.credit { background: var(--fg-2); }
-.dot-legend.synth { background: var(--warn); }
-.dot-legend.insurance { background: var(--cyan); }
-.dot-legend.other { background: var(--faint); }
+/* the legend's entries, drawn by app.js with the chart's own shapes (#75) */
+.legend-types { display: contents; }
+.legend-item { display: inline-flex; align-items: center; gap: 6px; }
+.legend-shape { flex: none; overflow: visible; }
 .legend-note { margin-left: auto; }
 /* the funds with no dot, under the legend (#71): as quiet as the legend, names look like links */
 .chart-missing { margin: 10px 0 0; font: 12px var(--font-mono); line-height: 1.6; color: var(--muted); }
@@ -45,9 +43,19 @@
 .scatter-tooltip .tt-name { font-weight: 600; }
 .scatter-tooltip .tt-mislabel { color: var(--warn); font: 500 11px var(--font-mono); }
 .scatter-tooltip .tt-row { color: var(--muted); font-size: 12px; margin-top: 2px; }
+.scatter-tooltip .tt-hint { color: var(--faint); font: 11px var(--font-mono); margin-top: 6px; }
 /* a dot the Trust Filter chips leave out (#65) */
-.dot { transition: opacity 150ms ease; }
+.dot { transition: opacity 150ms ease; cursor: pointer; }
 .dot.dim { opacity: 0.15; }
+/* each dot is a button (#75): a ring shows keyboard focus, and which dot a tapped tooltip is for */
+.dot:focus { outline: none; }
+.dot-ring { fill: none; stroke: var(--fg); stroke-width: 1.5px; opacity: 0; pointer-events: none; }
+.dot:focus-visible .dot-ring, .dot.is-open .dot-ring { opacity: 1; }
+.dot.dim:focus-visible, .dot.dim.is-open { opacity: 1; }
+/* names of the biggest funds and NOT RWA, with a halo in the chart's colour so grid lines stay behind them (#75) */
+.dot-label text { paint-order: stroke; stroke: var(--sunken); stroke-width: 3px; stroke-linejoin: round; }
+.dot-label-name { fill: var(--fg-2); font: 500 11px var(--font-body); }
+.dot-label-warn { fill: var(--warn); font: 500 10px var(--font-mono); }
 
 /* Trust Filter chips (#65): multi-select pills, the same look as the Scanner's chain chips */
 .filters { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 28px; margin: 0 0 14px; }
