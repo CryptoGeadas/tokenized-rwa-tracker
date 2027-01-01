@@ -4,9 +4,11 @@ import { renderScatter } from "./scatter.js";
 import { renderTable } from "./table.js";
 import { flagTagsHtml } from "./flows.js";
 import { renderStrip } from "./strip.js";
+import { anyActive, keepShownFilters, parseFilters, filtersQuery, toggleFilter, clearFilters, matches, filterFunds, filtersHtml, noMatchHtml } from "./filters.js";
 
 const $ = (s) => document.querySelector(s);
-const state = { data: null, sortKey: "trust_tier", sortDir: "asc", expandedSlug: null };
+// filters (#65): the Trust Filter chips, read from the URL so a shared link opens the same view
+const state = { data: null, sortKey: "trust_tier", sortDir: "asc", expandedSlug: null, filters: parseFilters(location.search) };
 // the build's switches (#21: Money flows card, off until go-live)
 const tableOpts = () => ({ flowsCard: state.data?.config?.flowsCard === true });
 
@@ -20,6 +22,9 @@ async function load() {
     $("#scatter-section").innerHTML = `<p style="color:var(--muted);padding:20px">No data — run <code>node build/build.mjs</code> first.</p>`;
     return;
   }
+  // a link may name a backing type the table no longer has (#65): drop it and tidy the URL
+  state.filters = keepShownFilters(state.filters, state.data.mainStage);
+  history.replaceState(null, "", (filtersQuery(state.filters, location.search) || location.pathname) + location.hash);
   rerender();
   // #29, behind the flowsCard switch; a bad record must never stop the rest of the page
   try { renderStrip($("#flows-strip"), state.data); } catch (e) { console.error("flows strip:", e); const el = $("#flows-strip"); el.innerHTML = `<div class="fl-strip"><p class="fl-strip-quiet">Money flows unavailable right now.</p></div>`; el.hidden = !state.data?.config?.flowsCard; }
@@ -59,8 +64,29 @@ function renderSummary() {
 }
 
 function rerender() {
-  renderScatter($("#scatter-chart"), $(".scatter-tooltip"), state.data.mainStage.filter((f) => f.apyBase != null));
-  renderTable($("#table-container"), state.data.mainStage, state.sortKey, state.sortDir, state.expandedSlug, tableOpts());
+  $("#table-filters").innerHTML = filtersHtml(state.data.mainStage, state.filters);
+  drawScatter();
+  drawTable();
+}
+
+// the chart keeps every dot; the ones the chips leave out are faded
+function drawScatter() {
+  renderScatter($("#scatter-chart"), $(".scatter-tooltip"), state.data.mainStage.filter((f) => f.apyBase != null), (f) => !matches(f, state.filters));
+}
+
+function drawTable() {
+  const shown = filterFunds(state.data.mainStage, state.filters);
+  // the no-match box only when a filter is on: an empty snapshot is not a filter result
+  renderTable($("#table-container"), shown, state.sortKey, state.sortDir, state.expandedSlug, { ...tableOpts(), emptyHtml: anyActive(state.filters) ? noMatchHtml() : undefined });
+}
+
+// A chip press or Clear: redraw, keep the choice in the URL, and put focus back where it was,
+// because the redraw replaced the buttons.
+function setFilters(filters, focusSelector) {
+  state.filters = filters;
+  history.replaceState(null, "", (filtersQuery(state.filters, location.search) || location.pathname) + location.hash);
+  rerender();
+  $(focusSelector)?.focus();
 }
 
 // ─── Unclassified section ──────────────────────────────────────────────────
@@ -191,28 +217,36 @@ function renderFooter() {
 // ─── Event handlers ───────────────────────────────────────────────────────
 
 document.addEventListener("click", (e) => {
+  const chip = e.target.closest(".fchip[data-group]");
+  if (chip) {
+    const { group, value } = chip.dataset;
+    setFilters(toggleFilter(state.filters, group, value), `.fchip[data-group="${group}"][data-value="${CSS.escape(value)}"]`);
+    return;
+  }
+  if (e.target.closest(".filter-clear")) {
+    setFilters(clearFilters(), ".fchip[data-group]");
+    return;
+  }
   const th = e.target.closest(".tbl th[data-sort]");
   if (th) {
     const key = th.dataset.sort;
     if (state.sortKey === key) state.sortDir = state.sortDir === "asc" ? "desc" : "asc";
     else { state.sortKey = key; state.sortDir = "asc"; }
-    renderTable($("#table-container"), state.data.mainStage, state.sortKey, state.sortDir, state.expandedSlug, tableOpts());
+    drawTable();
     return;
   }
   const tr = e.target.closest(".tbl tbody tr[data-slug]");
   if (tr) {
     const slug = tr.dataset.slug;
     state.expandedSlug = state.expandedSlug === slug ? null : slug;
-    renderTable($("#table-container"), state.data.mainStage, state.sortKey, state.sortDir, state.expandedSlug, tableOpts());
+    drawTable();
     // keyboard users (#22): the redraw replaced the row, so put focus back on its button
     if (e.target.closest(".row-toggle")) $(`.row-toggle[aria-controls="detail-${CSS.escape(slug)}"]`)?.focus();
   }
 });
 
 window.addEventListener("resize", () => {
-  if (state.data) {
-      renderScatter($("#scatter-chart"), $(".scatter-tooltip"), state.data.mainStage.filter((f) => f.apyBase != null));
-  }
+  if (state.data) drawScatter();
 });
 
 load();

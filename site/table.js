@@ -116,7 +116,9 @@ function safeCard(f) {
 }
 
 // opts.flowsCard: the snapshot's switch for the Money flows card (#21)
+// opts.emptyHtml: what to show when no fund is left (#65: the filters matched nothing)
 export function renderTable(container, funds, sortKey, sortDir, expandedSlug, opts = {}) {
+  if (!funds.length && opts.emptyHtml) { container.innerHTML = opts.emptyHtml; return; }
   const sorted = funds.slice();
   const dir = sortDir === "asc" ? 1 : -1;
   sorted.sort((a, b) => {

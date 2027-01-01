@@ -5,7 +5,8 @@ import { BACKING_COLORS } from "./fmt.js";
 const UNKNOWN = { fill: "transparent", stroke: "var(--fg)" };
 const MONO = "Geist Mono, ui-monospace, monospace";
 
-export function renderScatter(container, tooltip, funds) {
+// isDim(fund): true for a dot the Trust Filter chips leave out (#65); it stays, faded, behind the rest
+export function renderScatter(container, tooltip, funds, isDim = () => false) {
   container.innerHTML = "";
   if (!funds.length) return;
 
@@ -100,12 +101,15 @@ export function renderScatter(container, tooltip, funds) {
     .data(funds)
     .join("g")
     .attr("class", "dot")
+    .classed("dim", isDim)
     .attr("transform", (f) => {
       const jitter = jitterSeed[f.slug] * zoneW * 0.5;
       const x = tierX(f.trust_tier ?? 4) + jitter;
       const y = yScale(f.apyBase);
       return `translate(${x},${y})`;
     });
+  // the dots still chosen draw on top of the faded ones
+  dots.filter((f) => !isDim(f)).raise();
 
   dots.append("circle")
     .attr("r", (f) => rScale(f.tvl))

@@ -41,6 +41,33 @@
 .scatter-tooltip .tt-name { font-weight: 600; }
 .scatter-tooltip .tt-mislabel { color: var(--warn); font: 500 11px var(--font-mono); }
 .scatter-tooltip .tt-row { color: var(--muted); font-size: 12px; margin-top: 2px; }
+/* a dot the Trust Filter chips leave out (#65) */
+.dot { transition: opacity 150ms ease; }
+.dot.dim { opacity: 0.15; }
+
+/* Trust Filter chips (#65): multi-select pills, the same look as the Scanner's chain chips */
+.filters { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 28px; margin: 0 0 14px; }
+.fgroup { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+.fgroup-label { font: 500 11px var(--font-mono); text-transform: uppercase; letter-spacing: 0.12em; color: var(--muted); margin-right: 4px; }
+.fchip {
+  display: inline-flex; align-items: center;
+  min-height: 36px; padding: 6px 12px;
+  border-radius: 99px; cursor: pointer;
+  background: transparent; border: 1px solid var(--border-strong); color: var(--muted);
+  font: 500 12px var(--font-mono);
+  transition: border-color 150ms ease, color 150ms ease, background-color 150ms ease;
+}
+.fchip:hover { color: var(--fg); border-color: var(--muted); }
+.fchip.on { border-color: color-mix(in srgb, var(--accent) 50%, transparent); color: var(--fg); background: color-mix(in srgb, var(--accent) 10%, transparent); }
+.fchip:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.fchip-n { color: var(--faint); margin-left: 2px; }
+.fchip.on .fchip-n { color: var(--muted); }
+.fchip.zero:not(.on) { opacity: 0.5; }
+.filter-status { flex-basis: 100%; margin: 0; font: 12px var(--font-mono); color: var(--muted); }
+.filter-status .filter-clear { background: none; border: 0; padding: 0; color: var(--accent); font: inherit; cursor: pointer; text-decoration: underline; text-underline-offset: 3px; }
+.filter-clear:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.tbl-empty { padding: 40px 12px; text-align: center; color: var(--muted); border-top: 1px solid var(--border-strong); border-bottom: 1px solid var(--border); }
+.tbl-empty p { margin: 0 0 14px; }
 
 /* trust filter table: scrolls inside its own box on small screens, never the page */
 /* the open row's card sizes itself to the visible table, not the scrolled width (#34) */
