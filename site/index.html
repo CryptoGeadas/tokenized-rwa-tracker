@@ -100,12 +100,14 @@
       <p id="chart-missing" class="chart-missing" hidden></p>
     </section>
 
+    <!-- Filled by strip.js, heading and all; hidden while the flows switch is off. Its own section, so the Trust Filter heading labels only the table (#76). -->
+    <section id="flows-strip" hidden></section>
+
     <section id="table-section">
       <div class="section-head">
         <h2>Trust Filter</h2>
         <span class="label">sortable &middot; all main-stage funds</span>
       </div>
-      <div id="flows-strip" hidden></div>
       <div id="table-filters" class="filters"></div>
       <p class="table-hint">Click a fund to see why it has its tier.</p>
       <div id="table-container"></div>

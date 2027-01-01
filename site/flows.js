@@ -38,25 +38,42 @@ export const flagTagsHtml = (f) => {
   const flags = knownFlags(f.flows);
   return flags.length ? `<span class="fl-tags">${flags.map(flagTag).join("")}</span>` : "";
 };
-// One plain sentence per flag, used by the card and the strip, so both read the same.
-export function flagSentence(g, s) {
-  const during = s.status === "partial" ? `since ${esc(fmtDay(s.since))}` : "in 30 days";
-  // the share is of the supply at the start of those days (#55). A mint and then a big redemption
-  // inside them can pass 100%: words, never "500% of its tokens"
-  const share = g.share == null || g.share > 1 ? "more than all its tokens on Ethereum at the start." : `${Math.round(g.share * 100)}% of its tokens on Ethereum at the start.`;
-  if (g.kind === "outflow") return `${fmtUsd(s.net30)} more redeemed than minted ${during}, ${share}`;
-  if (g.kind === "inflow") return `${fmtUsd(s.net30)} more minted than redeemed ${during}, ${share}`;
+// The share is of the supply at the start of those days (#55). A mint and then a big redemption
+// inside them can pass 100%: words, never "500% of its tokens". short: only the number, for a
+// later sentence in the same line (#76). No share is unknown: that part is left out, never a guess.
+const shareText = (n, short = false) => {
+  if (typeof n !== "number" || !Number.isFinite(n) || n < 0) return "";
+  if (n > 1) return short ? "more than all" : "more than all its tokens on Ethereum at the start";
+  return `${Math.round(n * 100)}%${short ? "" : " of its tokens on Ethereum at the start"}`;
+};
+// One plain sentence per flag, used by the card and the box, so both read the same (#76: short,
+// each part once). A missing day leaves that part out, never "Invalid Date".
+export function flagSentence(g, s, shortShare = false) {
+  const during = s.status !== "partial" ? " in 30 days" : DAY.test(s.since ?? "") ? ` since ${esc(fmtDay(s.since))}` : "";
+  const share = shareText(g.share, shortShare);
+  const end = share ? ` (${share}).` : ".";
+  if (g.kind === "outflow") return `${fmtUsd(s.net30)} net outflow${during}${end}`;
+  if (g.kind === "inflow") return `${fmtUsd(s.net30)} net inflow${during}${end}`;
   // the reader can check it: the transaction on Etherscan (#30); a missing or malformed hash, no link
-  const what = `${fmtUsd(s.maxOut30)} on ${esc(fmtDay(s.maxOutDay))}`;
+  const what = `${fmtUsd(s.maxOut30)}${DAY.test(s.maxOutDay ?? "") ? ` on ${esc(fmtDay(s.maxOutDay))}` : ""}`;
   const linked = TX.test(s.maxOutTx ?? "") ? `<a href="${EXPLORER}/tx/${s.maxOutTx}" target="_blank" rel="noopener">${what} ↗</a>` : what;
-  return `One redemption of ${linked}, ${share}`;
+  return `Biggest: ${linked}${end}`;
+}
+// All of a fund's flags as one line (the box): what the share is of, said once (#76)
+export function flagLine(s) {
+  let named = false;
+  return knownFlags(s).map((g) => {
+    const text = flagSentence(g, s, named);
+    named ||= !!shareText(g.share);
+    return text;
+  }).join(" ");
 }
 
 // Where readers check the numbers (#30): the token contracts and each big redemption on Etherscan,
 // the methodology section, and the data credit (SQD's own light logo, unaltered, per its brand page;
 // the same file the owner approved for the Scanner).
 const EXPLORER = "https://etherscan.io";
-const TX = /^0x[0-9a-fA-F]{64}$/, ADDRESS = /^0x[0-9a-fA-F]{40}$/;
+const TX = /^0x[0-9a-fA-F]{64}$/, ADDRESS = /^0x[0-9a-fA-F]{40}$/, DAY = /^\d{4}-\d{2}-\d{2}$/;
 export const SQD_CREDIT = `<a class="fl-credit" href="https://sqd.dev" target="_blank" rel="noopener">Data from <img src="./assets/logos/sqd-light.svg" alt="SQD" width="38" height="16"></a>`;
 export const METHOD_LINK = `<a href="methodology.html#flows">How money flows work</a>`;
 function footHtml(s, credit) {

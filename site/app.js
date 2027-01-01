@@ -4,7 +4,7 @@ import { renderScatter } from "./scatter.js";
 import { legendHtml } from "./scatter-layout.js";
 import { renderTable, nextSort } from "./table.js";
 import { flagTagsHtml } from "./flows.js";
-import { renderStrip } from "./strip.js";
+import { renderStrip, STRIP_UNAVAILABLE } from "./strip.js";
 import { anyActive, keepShownFilters, parseFilters, filtersQuery, toggleFilter, clearFilters, matches, filterFunds, filtersHtml, noMatchHtml } from "./filters.js";
 import { LANE_LABELS, fmtStamp, secondaryLabel, shownLanes, lanesLabel } from "./summary.js";
 import { chartFunds, missingLineHtml } from "./chart-missing.js";
@@ -33,7 +33,7 @@ async function load() {
   // the legend names each backing type on the chart, with its shape (#75)
   $("#legend-types").innerHTML = legendHtml(chartFunds(state.data.mainStage));
   // #29, behind the flowsCard switch; a bad record must never stop the rest of the page
-  try { renderStrip($("#flows-strip"), state.data); } catch (e) { console.error("flows strip:", e); const el = $("#flows-strip"); el.innerHTML = `<div class="fl-strip"><p class="fl-strip-quiet">Money flows unavailable right now.</p></div>`; el.hidden = !state.data?.config?.flowsCard; }
+  try { renderStrip($("#flows-strip"), state.data); } catch (e) { console.error("flows strip:", e); const el = $("#flows-strip"); el.innerHTML = STRIP_UNAVAILABLE; el.hidden = !state.data?.config?.flowsCard; }
   renderUnclassified();
   renderSecondary();
   renderSmaller();

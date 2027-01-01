@@ -74,3 +74,22 @@ test("contract links and the SQD credit open in a new tab; a collecting card lin
   assert.match(html, /<a href="https:\/\/etherscan\.io\/token\/0x7712c34205737192402172409a8f7ccef8aa2aec" target="_blank" rel="noopener">Check the BUIDL contract ↗<\/a>/);
   assert.match(html, /<a class="fl-credit" href="https:\/\/sqd\.dev" target="_blank" rel="noopener">/);
 });
+
+test("the methodology still matches the box (#76): where it sits, the same lines, and what counts as checked without live counts", async () => {
+  const { FLAG_RULES } = await import("./flag-rules.mjs");
+  const methodology = await readFile(site("methodology.html"), "utf8");
+  const flows = methodology.slice(methodology.indexOf('id="flows"'), methodology.indexOf("</section>", methodology.indexOf('id="flows"')));
+  const pct = (n) => `${Math.round(n * 100)}%`;
+  assert.ok(flows.includes(`<strong>Outflow:</strong> net redemptions reach ${pct(FLAG_RULES.outflow)} of its tokens on Ethereum at the start.`));
+  assert.ok(flows.includes(`<strong>Big redemption:</strong> one redemption reaches ${pct(FLAG_RULES.bigRedemption)}.`));
+  assert.ok(flows.includes(`<strong>Inflow:</strong> net mints reach ${pct(FLAG_RULES.inflow)}.`));
+  // the box's rule line says the same, from the same numbers
+  const box = stripHtml({ config: { flowsCard: true, flagRules: FLAG_RULES }, mainStage: [{ slug: "b", name: "B", flows: full }] }, NOW);
+  assert.ok(box.includes(`net redemptions reach ${pct(FLAG_RULES.outflow)} of its tokens on Ethereum at the start of the 30 days, one redemption reaches ${pct(FLAG_RULES.bigRedemption)}, or net mints reach ${pct(FLAG_RULES.inflow)}.`));
+  assert.match(flows, /shown on its row and in the box above the table/);
+  assert.doesNotMatch(flows, /strip/);
+  // the counts that left the box: described, never a number the daily data would make wrong
+  assert.match(flows, /The box counts a fund as <strong>checked<\/strong>/);
+  for (const words of ["collecting", "price", "supply read", "not tracked", "No large money flows"]) assert.ok(flows.includes(words), words);
+  assert.doesNotMatch(flows, /\d+ funds? (checked|tracked)|\d+ not tracked/);
+});
