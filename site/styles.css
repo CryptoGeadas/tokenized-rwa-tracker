@@ -98,6 +98,7 @@
 .tbl .yield-missing { color: var(--muted); font-weight: 400; } /* No yield / Unknown: words, not a figure (#70) */
 .tbl .tvl-cell { color: var(--muted); font-family: var(--font-mono); font-size: 13px; font-variant-numeric: tabular-nums; }
 .tbl .chains-cell { color: var(--muted); font-size: 12px; }
+.tbl .name-backing { display: none; } /* the Backing column's copy, for a phone only (#67) */
 
 /* backing type badges */
 .bt { display: inline-flex; align-items: center; gap: 4px; font: 500 12px var(--font-mono); }
@@ -261,8 +262,11 @@ a.uncl-name:hover { color: var(--accent); }
 @media (max-width: 760px) {
   .scatter-legend { flex-direction: column; align-items: flex-start; gap: 6px; }
   .legend-note { margin-left: 0; }
-  .tbl .oneliner, .tbl .chains-cell, .tbl .issuer-cell { display: none; }
-  .fl-tags { display: flex; margin: 4px 0 0; } /* tags on one line under the fund name */
+  .tbl .oneliner, .tbl .chains-cell, .tbl .issuer-cell, .tbl .backing-cell { display: none; }
+  /* backing moves under the fund name, so Fund, Yield, TVL and Tier fit in 335 px (#67) */
+  .tbl .name-backing { display: block; margin-top: 3px; }
+  .tbl .yield-missing { white-space: nowrap; } /* "No yield" on one line; it still fits (#67) */
+  .fl-tags { display: flex; flex-wrap: wrap; margin: 4px 0 0; } /* tags under the fund name; two tags wrap rather than widen the column (#67) */
   .tbl th, .tbl td { padding: 8px 5px; }
   .tbl .detail-row td { padding: 0; } /* the open card fills the visible table exactly (#34) */
   .tbl th { letter-spacing: 0.06em; }

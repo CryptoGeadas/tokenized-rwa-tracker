@@ -94,3 +94,28 @@ test("with the real registry, USD0, USDtb and frxUSD read No yield; JTRSY, Theo,
   renderTable(el, mainStage, "name", "asc", null);
   assert.deepEqual(yieldCells(el.innerHTML), want);
 });
+
+// #67: on a phone (760 px or less) Backing moves under the fund name, so Fund, Yield, TVL and Tier fit
+const phoneCss = (css) => css.match(/@media \(max-width: 760px\) \{([\s\S]*?)\n\}/)[1];
+
+test("each row carries its backing under the fund name too, and the Backing column is marked so a phone can hide it (#67)", () => {
+  const el = { innerHTML: "" };
+  renderTable(el, [{ ...fund("a", "A"), mislabel: true }, { ...fund("b", "B"), backing_type: "private-credit" }], "name", "asc", null);
+  const html = el.innerHTML;
+  assert.match(html, /<th class="backing-cell [^"]*" data-sort="backing_type">Backing/);
+  assert.match(html, /<td class="backing-cell"><span class="bt bt-gov">Gov debt<\/span><\/td>/);
+  assert.match(html, /<td class="name-cell"><button [^>]*>A<\/button> <span class="mislabel-badge">⚠ Not RWA<\/span><span class="name-backing"><span class="bt bt-gov">Gov debt<\/span><\/span><\/td>/, "after the name and its badges, before the flow tags");
+  assert.match(html, /<span class="name-backing"><span class="bt bt-credit">Credit<\/span><\/span>/);
+  assert.match(html, /<th class="num [^"]*" data-sort="trust_tier">Tier/, "the Tier header stays, so a phone can still sort by tier");
+});
+
+test("the backing under the name shows only on a phone, where the Backing column hides: one copy on screen and for screen readers (#67)", async () => {
+  const css = await readFile(new URL("../site/styles.css", import.meta.url), "utf8");
+  assert.match(css, /^\.tbl \.name-backing \{ display: none; \}/m, "hidden on a wide screen");
+  const phone = phoneCss(css);
+  assert.match(phone, /\.tbl \.backing-cell[,{ ]/, "the Backing column hides on a phone");
+  assert.doesNotMatch(phone, /\.tbl \.oneliner, [^{]*\.tbl \.num/, "Yield, TVL and Tier stay");
+  assert.match(phone, /\.tbl \.name-backing \{ display: block;/);
+  assert.match(phone, /\.fl-tags \{[^}]*flex-wrap: wrap/, "two flow tags can wrap, so they do not widen the Fund column");
+  assert.match(phone, /\.tbl \.yield-missing \{ white-space: nowrap; \}/, "No yield stays on one line");
+});

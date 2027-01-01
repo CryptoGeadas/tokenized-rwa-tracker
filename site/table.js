@@ -5,7 +5,7 @@ import { flowsCardHtml, flagTagsHtml } from "./flows.js";
 const COLS = [
   { key: "name", label: "Fund" },
   { key: "issuer", label: "Issuer", cls: "issuer-cell" },
-  { key: "backing_type", label: "Backing" },
+  { key: "backing_type", label: "Backing", cls: "backing-cell" },
   { key: "apyBase", label: "Yield", cls: "num" },
   { key: "tvl", label: "TVL", cls: "num" },
   { key: "chains", label: "Chains", cls: "chains-cell" },
@@ -168,11 +168,14 @@ export function renderTable(container, funds, sortKey, sortDir, expandedSlug, op
   const rows = sorted.map((f) => {
     const mislabelBadge = f.mislabel ? ` <span class="mislabel-badge">⚠ Not RWA</span>` : "";
     const wrapperTag = f.holds?.length ? `<span class="wrapper-tag" title="Holds other RWA tokens">wrapper</span>` : "";
+    // a phone hides the Backing column and shows this copy under the name instead, so Tier fits on
+    // screen (#67). CSS shows one copy at a time, so a screen reader hears it once
+    const nameBacking = `<span class="name-backing">${backingBadge(f.backing_type)}</span>`;
     const isOpen = expandedSlug === f.slug;
     const row = `<tr data-slug="${esc(f.slug)}" class="${isOpen ? "expanded" : ""}">
-      <td class="name-cell"><button type="button" class="row-toggle" aria-expanded="${isOpen}" aria-controls="detail-${esc(f.slug)}">${esc(f.name)}</button>${wrapperTag}${mislabelBadge}${opts.flowsCard ? flagTagsHtml(f) : ""}</td>
+      <td class="name-cell"><button type="button" class="row-toggle" aria-expanded="${isOpen}" aria-controls="detail-${esc(f.slug)}">${esc(f.name)}</button>${wrapperTag}${mislabelBadge}${nameBacking}${opts.flowsCard ? flagTagsHtml(f) : ""}</td>
       <td class="issuer-cell">${esc(f.issuer)}</td>
-      <td>${backingBadge(f.backing_type)}</td>
+      <td class="backing-cell">${backingBadge(f.backing_type)}</td>
       <td class="num yield-cell">${yieldCell(f)}</td>
       <td class="num tvl-cell">${tvlCell(f)}</td>
       <td class="chains-cell">${(f.chains || []).length}</td>
