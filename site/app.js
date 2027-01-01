@@ -5,6 +5,7 @@ import { renderTable } from "./table.js";
 import { flagTagsHtml } from "./flows.js";
 import { renderStrip } from "./strip.js";
 import { anyActive, keepShownFilters, parseFilters, filtersQuery, toggleFilter, clearFilters, matches, filterFunds, filtersHtml, noMatchHtml } from "./filters.js";
+import { LANE_LABELS, fmtStamp, secondaryLabel, shownLanes, lanesLabel } from "./summary.js";
 
 const $ = (s) => document.querySelector(s);
 // filters (#65): the Trust Filter chips, read from the URL so a shared link opens the same view
@@ -44,6 +45,7 @@ function renderSummary() {
   const set = (k, v) => { const el = panel.querySelector(`[data-${k}]`); if (el) el.textContent = v; };
   set("main", s.mainStageCount);
   set("secondary", s.secondaryCount);
+  set("secondary-label", secondaryLabel(s.secondaryCount));
   set("review", s.unclassifiedCount);
   set("smaller", Array.isArray(d.smaller) ? d.smaller.length : "—");
   const review = panel.querySelector("[data-review]");
@@ -57,7 +59,7 @@ function renderSummary() {
   const c = s.coverage;
   const allReviewed = c && Array.isArray(d.unclassified) && d.unclassified.length === 0 && c.overLine === c.classifiedOverLine;
   const cov = panel.querySelector("[data-coverage]");
-  const stamp = Number.isFinite(when.getTime()) ? `data ${when.toISOString().slice(0, 16).replace("T", " ")} UTC` : "";
+  const stamp = `data ${fmtStamp(d.generatedAt)}`;
   if (cov) cov.textContent = allReviewed
     ? `All funds over $50M on DefiLlama reviewed · ${c.classifiedTvlShare == null ? "share of RWA TVL unknown" : `${Math.round(c.classifiedTvlShare * 100)}% of TVL in its RWA funds over $5M`} · ${stamp}`
     : `${s.unclassifiedCount} fund${s.unclassifiedCount === 1 ? "" : "s"} over $50M waiting for review · ${stamp}`;
@@ -152,7 +154,6 @@ function renderSmaller() {
 
 // ─── Secondary lane tables ────────────────────────────────────────────────
 
-const LANE_LABELS = { "real-estate": "Real Estate", commodity: "Commodity", equity: "Equity" };
 const LANE_COLS = [
   { key: "name", label: "Fund" },
   { key: "issuer", label: "Issuer" },
@@ -167,9 +168,12 @@ function renderSecondary() {
   const section = $("#secondary-section");
   const container = $("#secondary-lanes");
 
-  const laneKeys = Object.keys(lanes).filter((k) => lanes[k].length > 0);
+  const laneKeys = shownLanes(lanes);
   if (!laneKeys.length) { section.style.display = "none"; return; }
   section.style.display = "block";
+  // the header names only the lanes shown below (#74)
+  const head = section.querySelector("[data-lanes]");
+  if (head) head.textContent = lanesLabel(lanes);
 
   container.innerHTML = laneKeys.map((key) => {
     const funds = lanes[key].slice().sort((a, b) => (b.tvl || 0) - (a.tvl || 0)).slice(0, 10);
@@ -200,9 +204,10 @@ function renderFooter() {
   const when = new Date(d.generatedAt);
   const ageH = Math.round((Date.now() - when) / 3.6e6);
   const s = d.stats;
+  const stamp = fmtStamp(d.generatedAt);
   $("#foot").innerHTML = `
     ${s.mainStageCount} main-stage · ${s.secondaryCount} secondary · ${s.unclassifiedCount} in review ·${Array.isArray(d.smaller) ? ` ${d.smaller.length} smaller, not reviewed ·` : ""}
-    data ${ageH}h old (${when.toISOString().slice(0, 16).replace("T", " ")} UTC) ·
+    data ${ageH}h old (${stamp}) ·
     source <a href="https://defillama.com">DefiLlama</a> ·
     <a href="./data/latest.json">raw JSON</a> ·
     <a href="methodology.html">methodology</a>
@@ -210,7 +215,7 @@ function renderFooter() {
 
   // shared site footer: the tool fills its own data-health line
   const line = $("[data-tool-dataline]");
-  if (line) line.textContent = `Data as of ${when.toISOString().slice(11, 16)} UTC, ${when.toISOString().slice(0, 10)} · Source: DefiLlama · Funds tracked: ${s.mainStageCount + s.secondaryCount + s.unclassifiedCount + (Array.isArray(d.smaller) ? d.smaller.length : 0)} · Not financial advice`;
+  if (line) line.textContent = `Data as of ${stamp} · Source: DefiLlama · Funds tracked: ${s.mainStageCount + s.secondaryCount + s.unclassifiedCount + (Array.isArray(d.smaller) ? d.smaller.length : 0)} · Not financial advice`;
   $("[data-tool-dot]")?.classList.toggle("stale", ageH > 36);
 }
 
