@@ -1,5 +1,5 @@
 import { esc, fmtPct, fmtTvl } from "./format.js";
-import { chainName, tvlCell, backingBadge, tierBadge } from "./fmt.js";
+import { chainName, tvlCell, backingBadge, tierBadge, BACKING_COLORS } from "./fmt.js";
 import { flowsCardHtml, flagTagsHtml } from "./flows.js";
 
 const COLS = [
@@ -44,6 +44,16 @@ const YIELD_WORD = { none: "No yield", unknown: "Unknown" };
 // figures first in either sort direction, then No yield, then Unknown
 const YIELD_GROUP = { figure: 0, none: 1, unknown: 2 };
 
+// A first press on a header (#78): amounts start highest first, text A to Z, and Tier at Tier 1,
+// because a tier is a rank, not an amount. A column not listed here (the holding text) has no sort.
+export const FIRST_DIR = { name: "asc", issuer: "asc", backing_type: "asc", apyBase: "desc", tvl: "desc", chains: "desc", trust_tier: "asc" };
+
+// a press on the column in use flips it; a press on another starts that one in its own direction (#78)
+export function nextSort({ sortKey, sortDir }, key) {
+  if (sortKey === key) return { sortKey: key, sortDir: sortDir === "asc" ? "desc" : "asc" };
+  return { sortKey: key, sortDir: FIRST_DIR[key] };
+}
+
 function yieldCell(f) {
   const kind = yieldKind(f);
   return kind === "figure" ? fmtPct(f.apyBase) : `<span class="yield-missing">${YIELD_WORD[kind]}</span>`;
@@ -57,14 +67,17 @@ function yieldWhy(f) {
   return null;
 }
 
+// the value a column sorts on, or null when the fund has none (#78)
 function sortVal(f, key) {
-  if (key === "name") return (f.name || "").toLowerCase();
-  if (key === "issuer") return (f.issuer || "").toLowerCase();
-  if (key === "backing_type") return f.backing_type || "";
-  if (key === "chains") return (f.chains || []).length;
-  if (key === "one_liner") return (f.one_liner || "").toLowerCase();
-  return f[key] ?? -Infinity;
+  if (key === "chains") return f.chains?.length || null;
+  // Backing goes A to Z by the word on its badge, not the registry key (#78)
+  if (key === "backing_type") return f.backing_type ? (BACKING_COLORS[f.backing_type]?.label || f.backing_type).toLowerCase() : null;
+  if (key === "name" || key === "issuer") return f[key] ? String(f[key]).toLowerCase() : null;
+  return typeof f[key] === "number" && Number.isFinite(f[key]) ? f[key] : null;
 }
+
+// rows with no value go last in either direction (#78); for Yield, No yield comes before Unknown (#70)
+const sortGroup = (f, key) => key === "apyBase" ? YIELD_GROUP[yieldKind(f)] : sortVal(f, key) == null ? 1 : 0;
 
 function renderDetailCard(f, colCount, opts) {
   const tierHtml = f.trust_tier != null
@@ -150,19 +163,26 @@ export function renderTable(container, funds, sortKey, sortDir, expandedSlug, op
   const sorted = funds.slice();
   const dir = sortDir === "asc" ? 1 : -1;
   sorted.sort((a, b) => {
-    // a fund with no yield figure never jumps to the top when the direction flips (#70)
-    const group = sortKey === "apyBase" ? YIELD_GROUP[yieldKind(a)] - YIELD_GROUP[yieldKind(b)] : 0;
-    if (group) return group;
-    const va = sortVal(a, sortKey), vb = sortVal(b, sortKey);
-    if (va < vb) return -dir;
-    if (va > vb) return dir;
+    // a fund with no value never jumps to the top when the direction flips (#70, #78)
+    const ga = sortGroup(a, sortKey), gb = sortGroup(b, sortKey);
+    if (ga !== gb) return ga - gb;
+    if (ga === 0) {
+      const va = sortVal(a, sortKey), vb = sortVal(b, sortKey);
+      if (va < vb) return -dir;
+      if (va > vb) return dir;
+    }
     return (b.tvl || 0) - (a.tvl || 0);
   });
 
   const ths = COLS.map((c) => {
+    // sorting the holding text has no use, so its header stays plain text (#78)
+    if (!Object.hasOwn(FIRST_DIR, c.key)) return `<th class="${c.cls || ""}">${c.label}</th>`;
     const active = sortKey === c.key;
-    const caret = active ? (sortDir === "asc" ? "&#9650;" : "&#9660;") : "";
-    return `<th class="${c.cls || ""} ${active ? "active" : ""}" data-sort="${c.key}">${c.label}<span class="caret">${caret}</span></th>`;
+    // a button, so Tab reaches it (#78). aria-sort on the active header says the order, so the
+    // signs are hidden from screen readers; the others keep a ↕ that CSS shows on hover and focus
+    const aria = active ? ` aria-sort="${sortDir === "asc" ? "ascending" : "descending"}"` : "";
+    const caret = active ? `<span class="caret" aria-hidden="true">${sortDir === "asc" ? "&#9650;" : "&#9660;"}</span>` : `<span class="caret idle" aria-hidden="true">&#8597;</span>`;
+    return `<th class="${c.cls || ""} ${active ? "active" : ""}" data-sort="${c.key}"${aria}><button type="button" class="sort-btn">${c.label}${caret}</button></th>`;
   }).join("");
 
   const rows = sorted.map((f) => {

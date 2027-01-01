@@ -2,7 +2,7 @@ import { esc, fmtTvl } from "./format.js";
 import { chainName, tvlCell, backingBadge, BACKING_COLORS } from "./fmt.js";
 import { renderScatter } from "./scatter.js";
 import { legendHtml } from "./scatter-layout.js";
-import { renderTable } from "./table.js";
+import { renderTable, nextSort } from "./table.js";
 import { flagTagsHtml } from "./flows.js";
 import { renderStrip } from "./strip.js";
 import { anyActive, keepShownFilters, parseFilters, filtersQuery, toggleFilter, clearFilters, matches, filterFunds, filtersHtml, noMatchHtml } from "./filters.js";
@@ -270,9 +270,11 @@ document.addEventListener("click", (e) => {
   const th = e.target.closest(".tbl th[data-sort]");
   if (th) {
     const key = th.dataset.sort;
-    if (state.sortKey === key) state.sortDir = state.sortDir === "asc" ? "desc" : "asc";
-    else { state.sortKey = key; state.sortDir = "asc"; }
+    // a new column starts in its own direction: Yield highest first, Tier at Tier 1 (#78)
+    Object.assign(state, nextSort(state, key));
     drawTable();
+    // keyboard users (#78): the redraw replaced the header, so put focus back on its button
+    if (e.target.closest(".sort-btn")) $(`.tbl th[data-sort="${CSS.escape(key)}"] .sort-btn`)?.focus();
     return;
   }
   const tr = e.target.closest(".tbl tbody tr[data-slug]");

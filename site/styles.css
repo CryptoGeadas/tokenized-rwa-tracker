@@ -90,15 +90,23 @@
 .tbl { width: 100%; border-collapse: separate; border-spacing: 0; }
 .tbl th {
   font: 400 10.5px var(--font-mono); text-transform: uppercase; letter-spacing: 0.09em;
-  color: var(--faint); padding: 10px 12px; text-align: left; cursor: pointer;
+  color: var(--faint); padding: 10px 12px; text-align: left;
   user-select: none; border-bottom: 1px solid var(--border-strong);
   position: sticky; top: 0; background: var(--bg); z-index: 2;
 }
-.tbl th:hover { color: var(--fg); }
+.tbl th[data-sort] { cursor: pointer; } /* the holding column has no sort (#78) */
+.tbl th[data-sort]:hover { color: var(--fg); }
 .tbl th.active { color: var(--fg); }
 .tbl th.num { text-align: right; font-size: 11px; font-family: var(--font-mono); }
 .tbl th.oneliner { max-width: none; font-size: 11px; color: var(--muted); }
-.caret { font-size: 8px; margin-left: 3px; }
+/* each sortable header is a button so Tab reaches it (#78); it looks like the header text */
+.sort-btn { all: unset; cursor: pointer; white-space: nowrap; border-radius: var(--r-ctl); }
+.sort-btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+/* the sign keeps one width, so a header does not move when it changes (#78). On a phone it adds
+   no width to Yield or TVL (their figures are wider) and about 2 px to Tier, which had a sign on load */
+.caret { display: inline-block; width: 1em; margin-left: 3px; font-size: 8px; text-align: center; }
+.caret.idle { opacity: 0; color: var(--faint); transition: opacity 150ms ease; } /* the ↕ on the other headers */
+.tbl th:hover .caret.idle, .sort-btn:focus-visible .caret.idle { opacity: 1; }
 .tbl td { padding: 12px; border-bottom: 1px solid var(--border); font-size: 14px; vertical-align: middle; }
 .tbl tbody tr { transition: background-color 150ms ease; }
 .tbl tbody tr:hover { background: var(--panel); }

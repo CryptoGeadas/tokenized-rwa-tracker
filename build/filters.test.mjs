@@ -119,7 +119,7 @@ test("the page wires it up: chips above the table, choice read from and written 
   assert.match(app, /closest\("\.fchip\[data-group\]"\)[\s\S]*?setFilters\(toggleFilter\(state\.filters, group, value\), `[^`]*CSS\.escape\(value\)/, "a chip press toggles that chip and keeps focus on it");
   assert.match(app, /closest\("\.filter-clear"\)\) \{\s*setFilters\(clearFilters\(\)/, "Clear empties every filter");
   assert.match(app, /function setFilters\([^)]*\) \{[^}]*history\.replaceState\(null, "", \(filtersQuery\(state\.filters, location\.search\)[^}]*\$\(focusSelector\)\?\.focus\(\);/, "each press writes the URL and puts focus back");
-  assert.match(app, /th\[data-sort\]"\);\s*if \(th\) \{[^}]*\}[^}]*drawTable\(\);/, "sorting redraws the filtered table");
+  assert.match(app, /th\[data-sort\]"\);\s*if \(th\) \{[^}]*drawTable\(\);/, "sorting redraws the filtered table");
   const scatter = await read("../site/scatter.js");
   assert.match(scatter, /\.classed\("dim", isDim\)/);
   assert.match(scatter, /dots\.filter\(\(f\) => !isDim\(f\)\)\.raise\(\)/, "the chosen dots draw on top");

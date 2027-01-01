@@ -2,7 +2,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
-import { renderTable } from "../site/table.js";
+import { renderTable, FIRST_DIR, nextSort } from "../site/table.js";
 
 const fund = (slug, name) => ({ slug, name, issuer: "I", backing_type: "government-debt", apyBase: 4, tvl: 1e8, chains: ["ethereum"], trust_tier: 1, one_liner: "x" });
 const render = (expanded) => { const el = { innerHTML: "" }; renderTable(el, [fund("a", "Fund A"), fund("b", "Fund <B>")], "trust_tier", "asc", expanded); return el.innerHTML; };
@@ -102,11 +102,11 @@ test("each row carries its backing under the fund name too, and the Backing colu
   const el = { innerHTML: "" };
   renderTable(el, [{ ...fund("a", "A"), mislabel: true }, { ...fund("b", "B"), backing_type: "private-credit" }], "name", "asc", null);
   const html = el.innerHTML;
-  assert.match(html, /<th class="backing-cell [^"]*" data-sort="backing_type">Backing/);
+  assert.match(html, /<th class="backing-cell [^"]*" data-sort="backing_type"><button type="button" class="sort-btn">Backing/);
   assert.match(html, /<td class="backing-cell"><span class="bt bt-gov">Gov debt<\/span><\/td>/);
   assert.match(html, /<td class="name-cell"><button [^>]*><span class="row-arrow" aria-hidden="true">▸<\/span>A<\/button> <span class="mislabel-badge">⚠ Not RWA<\/span><span class="name-backing"><span class="bt bt-gov">Gov debt<\/span><\/span><\/td>/, "after the name and its badges, before the flow tags");
   assert.match(html, /<span class="name-backing"><span class="bt bt-credit">Credit<\/span><\/span>/);
-  assert.match(html, /<th class="num [^"]*" data-sort="trust_tier">Tier/, "the Tier header stays, so a phone can still sort by tier");
+  assert.match(html, /<th class="num [^"]*" data-sort="trust_tier"><button type="button" class="sort-btn">Tier/, "the Tier header stays, so a phone can still sort by tier");
 });
 
 test("the backing under the name shows only on a phone, where the Backing column hides: one copy on screen and for screen readers (#67)", async () => {
@@ -160,4 +160,104 @@ test("the name opens its row from the keyboard and on touch: a real button insid
   // a tap fires click too, and the arrow sits inside the button, so any press on the row opens it
   assert.match(app, /const tr = e\.target\.closest\("\.tbl tbody tr\[data-slug\]"\);/);
   assert.doesNotMatch(app, /\.row-toggle[^\n]*addEventListener\("(mouse|pointer)/, "no mouse-only handler on the name");
+});
+
+// #78: a first press sorted Yield and TVL lowest first with the dashes on top, and the headers
+// could not be reached from the keyboard
+const slugs = (html) => [...html.matchAll(/<tr data-slug="([^"]+)"/g)].map((m) => m[1]);
+const sortBy = (funds, key, dir) => { const el = { innerHTML: "" }; renderTable(el, funds, key, dir, null); return slugs(el.innerHTML); };
+const head = (key, dir) => { const el = { innerHTML: "" }; renderTable(el, [fund("a", "A")], key, dir, null); return el.innerHTML.match(/<thead>([\s\S]*?)<\/thead>/)[1]; };
+
+test("a first press: Yield, TVL and Chains highest first, text A to Z, Tier from Tier 1; a second press flips (#78)", () => {
+  assert.deepEqual(FIRST_DIR, { name: "asc", issuer: "asc", backing_type: "asc", apyBase: "desc", tvl: "desc", chains: "desc", trust_tier: "asc" });
+  const opens = { sortKey: "trust_tier", sortDir: "asc" };
+  for (const key of ["apyBase", "tvl", "chains"]) assert.deepEqual(nextSort(opens, key), { sortKey: key, sortDir: "desc" });
+  for (const key of ["name", "issuer", "backing_type"]) assert.deepEqual(nextSort(opens, key), { sortKey: key, sortDir: "asc" });
+  assert.deepEqual(nextSort({ sortKey: "tvl", sortDir: "desc" }, "trust_tier"), { sortKey: "trust_tier", sortDir: "asc" }, "Tier is a rank: Tier 1 first");
+  assert.deepEqual(nextSort(opens, "trust_tier"), { sortKey: "trust_tier", sortDir: "desc" }, "the page opens on Tier 1 first, so a press on Tier flips it");
+  assert.deepEqual(nextSort({ sortKey: "apyBase", sortDir: "desc" }, "apyBase"), { sortKey: "apyBase", sortDir: "asc" });
+  assert.equal(Object.hasOwn(FIRST_DIR, "one_liner"), false, "the holding column has no sort");
+});
+
+test("one press on Yield shows the highest yield first (#78)", () => {
+  const funds = [{ ...fund("lo", "Lo"), apyBase: 2 }, noFigure("unk"), { ...fund("hi", "Hi"), apyBase: 9 }, noFigure("none", { pays_no_yield: true }), { ...fund("mid", "Mid"), apyBase: 5 }];
+  const { sortKey, sortDir } = nextSort({ sortKey: "trust_tier", sortDir: "asc" }, "apyBase");
+  assert.deepEqual(sortBy(funds, sortKey, sortDir), ["hi", "mid", "lo", "none", "unk"]);
+});
+
+test("a fund with no TVL goes last in both directions (#78)", () => {
+  const funds = [{ ...fund("a", "A"), tvl: 5e8 }, { ...fund("null", "N"), tvl: null }, { ...fund("b", "B"), tvl: 9e8 }, { ...fund("nofield", "X"), tvl: undefined }, { ...fund("c", "C"), tvl: 1e8 }];
+  assert.deepEqual(sortBy(funds, "tvl", "desc"), ["b", "a", "c", "null", "nofield"]);
+  assert.deepEqual(sortBy(funds, "tvl", "asc"), ["c", "a", "b", "null", "nofield"]);
+});
+
+test("a fund with no chains listed goes last in both directions (#78)", () => {
+  const funds = [{ ...fund("one", "1"), chains: ["ethereum"] }, { ...fund("empty", "E"), chains: [] }, { ...fund("three", "3"), chains: ["ethereum", "base", "solana"] }, { ...fund("nofield", "M"), chains: undefined }, { ...fund("two", "2"), chains: ["ethereum", "base"] }];
+  assert.deepEqual(sortBy(funds, "chains", "desc"), ["three", "two", "one", "empty", "nofield"]);
+  assert.deepEqual(sortBy(funds, "chains", "asc"), ["one", "two", "three", "empty", "nofield"]);
+});
+
+test("a fund with no tier, issuer or backing goes last in both directions too (#78)", () => {
+  const tiers = [{ ...fund("t2", "A"), trust_tier: 2 }, { ...fund("tnone", "B"), trust_tier: null }, { ...fund("t1", "C"), trust_tier: 1 }, { ...fund("t3", "D"), trust_tier: 3 }];
+  assert.deepEqual(sortBy(tiers, "trust_tier", "asc"), ["t1", "t2", "t3", "tnone"], "the page's first view: Tier 1 first, not rated last");
+  assert.deepEqual(sortBy(tiers, "trust_tier", "desc"), ["t3", "t2", "t1", "tnone"]);
+  const issuers = [{ ...fund("beta", "A"), issuer: "Beta" }, { ...fund("none", "B"), issuer: "" }, { ...fund("alpha", "C"), issuer: "alpha" }];
+  assert.deepEqual(sortBy(issuers, "issuer", "asc"), ["alpha", "beta", "none"]);
+  assert.deepEqual(sortBy(issuers, "issuer", "desc"), ["beta", "alpha", "none"]);
+  const backings = [{ ...fund("gov", "A") }, { ...fund("none", "B"), backing_type: null }, { ...fund("credit", "C"), backing_type: "private-credit" }];
+  assert.deepEqual(sortBy(backings, "backing_type", "asc"), ["credit", "gov", "none"]);
+  assert.deepEqual(sortBy(backings, "backing_type", "desc"), ["gov", "credit", "none"]);
+});
+
+test("Backing sorts A to Z by the word on its badge, not the registry key (#78)", () => {
+  const funds = ["basis-trade/synthetic", "private-credit", "government-debt", "commodity"].map((t) => ({ ...fund(t, t), backing_type: t }));
+  // Commodity, Credit, Gov debt, Synthetic
+  assert.deepEqual(sortBy(funds, "backing_type", "asc"), ["commodity", "private-credit", "government-debt", "basis-trade/synthetic"]);
+});
+
+test("Tab reaches each sortable header: a native button in every header but the holding column, so Enter sorts (#78)", () => {
+  const ths = [...head("apyBase", "desc").matchAll(/<th\b[^>]*>[\s\S]*?<\/th>/g)].map((m) => m[0]);
+  assert.equal(ths.length, 8);
+  const sortable = ths.filter((t) => /data-sort=/.test(t));
+  assert.deepEqual(sortable.map((t) => t.match(/data-sort="([^"]+)"/)[1]), ["name", "issuer", "backing_type", "apyBase", "tvl", "chains", "trust_tier"]);
+  for (const t of sortable) assert.match(t, /^<th [^>]*><button type="button" class="sort-btn">[^<]+<span class="caret( idle)?" aria-hidden="true">[^<]+<\/span><\/button><\/th>$/);
+  assert.equal(ths.find((t) => /What you're actually holding/.test(t)), `<th class="oneliner">What you're actually holding</th>`, "no button and no data-sort: it cannot be sorted");
+});
+
+test("only the active header has aria-sort and ▼ or ▲; the others carry a ↕ for hover and focus, hidden from screen readers (#78)", () => {
+  const desc = head("apyBase", "desc");
+  assert.equal(desc.match(/aria-sort=/g).length, 1);
+  assert.match(desc, /<th class="num active" data-sort="apyBase" aria-sort="descending"><button type="button" class="sort-btn">Yield<span class="caret" aria-hidden="true">&#9660;<\/span><\/button><\/th>/);
+  assert.match(head("apyBase", "asc"), /data-sort="apyBase" aria-sort="ascending"><button type="button" class="sort-btn">Yield<span class="caret" aria-hidden="true">&#9650;<\/span>/);
+  assert.match(desc, /<th class="num " data-sort="tvl"><button type="button" class="sort-btn">TVL<span class="caret idle" aria-hidden="true">&#8597;<\/span>/);
+  assert.equal(desc.match(/class="caret idle"/g).length, 6);
+  assert.match(head("trust_tier", "asc"), /data-sort="trust_tier" aria-sort="ascending">/, "the page opens with Tier marked");
+});
+
+test("a header press starts the column in its own direction, and focus goes back to the same header button after the redraw (#78)", async () => {
+  const app = await readFile(new URL("../site/app.js", import.meta.url), "utf8");
+  assert.match(app, /import \{[^}]*\bnextSort\b[^}]*\} from "\.\/table\.js"/);
+  assert.match(app, /sortKey: "trust_tier", sortDir: "asc"/, "the page still opens on Tier 1 first");
+  const handler = app.match(/const th = e\.target\.closest\("\.tbl th\[data-sort\]"\);\s*if \(th\) \{([\s\S]*?)\n  \}/)[1];
+  assert.match(handler, /Object\.assign\(state, nextSort\(state, key\)\);\s*drawTable\(\);/);
+  assert.doesNotMatch(handler, /sortDir = "asc"/, "a new column no longer always starts low to high");
+  assert.match(handler, /drawTable\(\);[\s\S]*\$\(`\.tbl th\[data-sort="\$\{CSS\.escape\(key\)\}"\] \.sort-btn`\)\?\.focus\(\)/, "found by its column key, not its text");
+});
+
+test("the header button looks like the header text, with the site's focus ring; a faint ↕ shows on hover and focus only (#78)", async () => {
+  const css = await readFile(new URL("../site/styles.css", import.meta.url), "utf8");
+  const btn = css.match(/^\.sort-btn \{[^}]*\}/m)?.[0];
+  assert.ok(btn, "the button has its own rule");
+  assert.match(btn, /all: unset;/, "no default button look");
+  assert.match(btn, /cursor: pointer/);
+  assert.match(btn, /white-space: nowrap/, "the sign stays on the label's line");
+  assert.doesNotMatch(btn, /padding/, "no padding, so a phone's columns do not widen");
+  assert.match(css, /\.sort-btn:focus-visible \{[^}]*outline: 2px solid var\(--accent\)/);
+  const caret = css.match(/^\.caret \{([^}]*)\}/m)?.[1];
+  assert.match(caret, /display: inline-block/);
+  assert.match(caret, /width: [\d.]+em/, "a fixed width, so a header does not move when its sign changes");
+  assert.match(css, /^\.caret\.idle \{[^}]*opacity: 0;[^}]*color: var\(--faint\)/m);
+  assert.match(css, /\.tbl th:hover \.caret\.idle, \.sort-btn:focus-visible \.caret\.idle \{[^}]*opacity: 1/);
+  assert.match(css, /\.tbl th\[data-sort\] \{[^}]*cursor: pointer/, "only a sortable header shows the hand");
+  assert.doesNotMatch(css.match(/^\.tbl th \{[^}]*\}/m)[0], /cursor: pointer/, "the holding column header is plain text");
 });
