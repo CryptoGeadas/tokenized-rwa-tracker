@@ -33,6 +33,30 @@ const REDEMPTION_LABELS = {
   "market-hours": "Market hours",
 };
 
+// No yield figure means one of two things (#70): the registry says holding the token pays
+// nothing (pays_no_yield), or we do not know the yield. Unknown is not none. A snapshot from
+// before #70 has no pays_no_yield, so a fund with no figure there reads Unknown.
+function yieldKind(f) {
+  if (f.pays_no_yield === true) return "none";
+  return typeof f.apyBase === "number" && Number.isFinite(f.apyBase) ? "figure" : "unknown";
+}
+const YIELD_WORD = { none: "No yield", unknown: "Unknown" };
+// figures first in either sort direction, then No yield, then Unknown
+const YIELD_GROUP = { figure: 0, none: 1, unknown: 2 };
+
+function yieldCell(f) {
+  const kind = yieldKind(f);
+  return kind === "figure" ? fmtPct(f.apyBase) : `<span class="yield-missing">${YIELD_WORD[kind]}</span>`;
+}
+
+// the open row says why there is no figure
+function yieldWhy(f) {
+  const kind = yieldKind(f);
+  if (kind === "none") return "No yield. Holding this token pays nothing.";
+  if (kind === "unknown") return f.poolCount > 0 ? "Unknown. DefiLlama lists pools for this fund, but no yield figure." : "Unknown. No yield pool for this fund on DefiLlama.";
+  return null;
+}
+
 function sortVal(f, key) {
   if (key === "name") return (f.name || "").toLowerCase();
   if (key === "issuer") return (f.issuer || "").toLowerCase();
@@ -71,6 +95,9 @@ function renderDetailCard(f, colCount, opts) {
     ? `<div class="detail-item full"><div class="dk">Added to DefiLlama's TVL</div><div class="dv">${Object.entries(f.tvlAdded).map(([c, v]) => `${esc(chainName(c))} ${fmtTvl(v)}`).join(" · ")}. Its pools do not include it, so we count it on-chain: each token's supply × its price.</div></div>`
     : "";
 
+  const why = yieldWhy(f);
+  const yieldHtml = why ? `<div class="detail-item full"><div class="dk">Yield</div><div class="dv">${why}</div></div>` : "";
+
   return `<tr class="detail-row" id="detail-${esc(f.slug)}"><td colspan="${colCount}">
     <div class="detail-card">
       <div class="detail-grid">
@@ -95,6 +122,7 @@ function renderDetailCard(f, colCount, opts) {
           <div class="dv">${(f.chains || []).map((c) => esc(chainName(c))).join(", ") || "—"}</div>
         </div>
         ${mislabelHtml}
+        ${yieldHtml}
         ${partialHtml}
         ${byChainHtml}
         ${addedHtml}
@@ -122,6 +150,9 @@ export function renderTable(container, funds, sortKey, sortDir, expandedSlug, op
   const sorted = funds.slice();
   const dir = sortDir === "asc" ? 1 : -1;
   sorted.sort((a, b) => {
+    // a fund with no yield figure never jumps to the top when the direction flips (#70)
+    const group = sortKey === "apyBase" ? YIELD_GROUP[yieldKind(a)] - YIELD_GROUP[yieldKind(b)] : 0;
+    if (group) return group;
     const va = sortVal(a, sortKey), vb = sortVal(b, sortKey);
     if (va < vb) return -dir;
     if (va > vb) return dir;
@@ -142,7 +173,7 @@ export function renderTable(container, funds, sortKey, sortDir, expandedSlug, op
       <td class="name-cell"><button type="button" class="row-toggle" aria-expanded="${isOpen}" aria-controls="detail-${esc(f.slug)}">${esc(f.name)}</button>${wrapperTag}${mislabelBadge}${opts.flowsCard ? flagTagsHtml(f) : ""}</td>
       <td class="issuer-cell">${esc(f.issuer)}</td>
       <td>${backingBadge(f.backing_type)}</td>
-      <td class="num yield-cell">${fmtPct(f.apyBase)}</td>
+      <td class="num yield-cell">${yieldCell(f)}</td>
       <td class="num tvl-cell">${tvlCell(f)}</td>
       <td class="chains-cell">${(f.chains || []).length}</td>
       <td class="num">${tierBadge(f.trust_tier)}</td>

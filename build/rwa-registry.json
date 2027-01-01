@@ -212,6 +212,7 @@
     "redemption": "instant",
     "chains": ["ethereum", "solana", "base", "arbitrum"],
     "tokens": [{ "chain": "ethereum", "address": "0xc139190f447e929f090edeb554d95abb8b18ac1c", "decimals": 18, "symbol": "USDtb" }],
+    "pays_no_yield": true,
     "one_liner": "A dollar stablecoin issued by Anchorage Digital Bank, a US federally chartered bank. Almost all of its reserves are in BlackRock's BUIDL (US Treasuries). Separate from USDe: no basis trade. Holding it pays no yield.",
     "mislabel": false,
     "lane": "main"
@@ -502,6 +503,7 @@
     "redemption": "daily",
     "chains": ["ethereum", "optimism", "polygon", "solana", "base", "binance", "sei", "avalanche", "arbitrum", "ink", "plume", "tempo", "plasma"],
     "tokens": [{ "chain": "ethereum", "address": "0xcacd6fd266af91b8aed52accc382b4e165586e29", "decimals": 18, "symbol": "frxUSD" }],
+    "pays_no_yield": true,
     "one_liner": "A stablecoin backed 1:1 by tokenized T-bill funds held at approved custodians (WisdomTree, Superstate, BlackRock BUIDL). Yield goes to sfrxUSD holders. Reserve reports are self-published, not audited.",
     "mislabel": false,
     "lane": "main"

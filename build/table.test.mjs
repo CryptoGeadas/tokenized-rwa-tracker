@@ -52,3 +52,45 @@ test("chains read as names people know, in the open row and the flows card (#62)
   renderTable(el, [{ ...fund("a", "A"), chains: ["binance", "ethereum"] }], "name", "asc", "a");
   assert.match(el.innerHTML, /BNB Chain, Ethereum/);
 });
+
+// #70: no yield figure means one of two things: the token pays none, or we do not know its yield
+const yieldCells = (html) => Object.fromEntries([...html.matchAll(/data-slug="([^"]+)"[\s\S]*?<td class="num yield-cell">([\s\S]*?)<\/td>/g)].map((m) => [m[1], m[2].replace(/<[^>]+>/g, "")]));
+const noFigure = (slug, over = {}) => ({ ...fund(slug, slug.toUpperCase()), apyBase: null, poolCount: 0, ...over });
+
+test("the Yield column reads No yield when the token pays nothing and Unknown when there is no figure (#70)", async () => {
+  const el = { innerHTML: "" };
+  renderTable(el, [{ ...fund("num", "N"), apyBase: 4.5 }, noFigure("none", { pays_no_yield: true }), noFigure("unk")], "name", "asc", null);
+  assert.deepEqual(yieldCells(el.innerHTML), { none: "No yield", num: "4.50%", unk: "Unknown" }, "a snapshot without the field reads Unknown, never No yield");
+  assert.doesNotMatch(el.innerHTML, /yield-cell">—/);
+  assert.match(el.innerHTML, /<td class="num yield-cell"><span class="yield-missing">No yield<\/span><\/td>/);
+  const css = await readFile(new URL("../site/styles.css", import.meta.url), "utf8");
+  assert.match(css, /\.tbl \.yield-missing \{[^}]*color: var\(--muted\)/, "the words are quieter than a figure");
+});
+
+test("the open row says why a fund has no yield figure; a fund with a figure gets no such line (#70)", () => {
+  const open = (f) => { const el = { innerHTML: "" }; renderTable(el, [f], "name", "asc", f.slug); return el.innerHTML; };
+  assert.match(open(noFigure("none", { pays_no_yield: true })), /<div class="dk">Yield<\/div><div class="dv">No yield\. Holding this token pays nothing\.<\/div>/);
+  assert.match(open(noFigure("unk")), /<div class="dk">Yield<\/div><div class="dv">Unknown\. No yield pool for this fund on DefiLlama\.<\/div>/);
+  assert.match(open(noFigure("unk", { poolCount: 2 })), /<div class="dk">Yield<\/div><div class="dv">Unknown\. DefiLlama lists pools for this fund, but no yield figure\.<\/div>/);
+  assert.doesNotMatch(open(fund("num", "N")), /<div class="dk">Yield<\/div>/);
+});
+
+test("funds with no yield figure sort after every number, in either direction: No yield first, then Unknown (#70)", () => {
+  const funds = [{ ...fund("a", "A"), apyBase: 3 }, noFigure("unk1", { tvl: 2e8 }), { ...fund("b", "B"), apyBase: 7 }, noFigure("none", { pays_no_yield: true, tvl: 5e8 }), noFigure("unk2", { tvl: 9e8 }), { ...fund("c", "C"), apyBase: 5 }];
+  const order = (dir) => { const el = { innerHTML: "" }; renderTable(el, funds, "apyBase", dir, null); return [...el.innerHTML.matchAll(/<tr data-slug="([^"]+)"/g)].map((m) => m[1]); };
+  assert.deepEqual(order("desc"), ["b", "c", "a", "none", "unk2", "unk1"]);
+  assert.deepEqual(order("asc"), ["a", "c", "b", "none", "unk2", "unk1"]);
+});
+
+test("with the real registry, USD0, USDtb and frxUSD read No yield; JTRSY, Theo, Valos and Sky read Unknown (#70)", async () => {
+  const { checkRegistry } = await import("./registry.mjs");
+  const { runPipeline } = await import("./pipeline.mjs");
+  const registry = checkRegistry(JSON.parse(await readFile(new URL("./rwa-registry.json", import.meta.url), "utf8")));
+  const want = { "usual-usd0": "No yield", "ethena-usdtb": "No yield", "frax-usd": "No yield", "anemoy-capital": "Unknown", "theo-network-thusd": "Unknown", valos: "Unknown", "sky-rwa": "Unknown" };
+  // none of them has a yield pool on DefiLlama today; each has a TVL
+  const protocols = Object.keys(want).map((slug) => ({ slug, name: slug, category: "RWA", tvl: 100e6 }));
+  const { mainStage } = JSON.parse(JSON.stringify(runPipeline(registry, [], protocols))); // the snapshot goes through JSON
+  const el = { innerHTML: "" };
+  renderTable(el, mainStage, "name", "asc", null);
+  assert.deepEqual(yieldCells(el.innerHTML), want);
+});

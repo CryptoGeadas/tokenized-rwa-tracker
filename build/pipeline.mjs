@@ -125,6 +125,7 @@ export function runPipeline(registry, allPools, protocols, fallbackTvl = {}, cou
       tvlByChain: onchain?.byChain,
       tvlAdded: added,
       apyBase: pool?.apyBase ?? null,
+      pays_no_yield: entry.pays_no_yield, // true or left out: the page tells "No yield" from "Unknown" (#70)
       apyReward: pool?.apyReward ?? null,
       apyBase7d: pool?.apyBase7d ?? null,
       apyMean30d: pool?.apyMean30d ?? null,

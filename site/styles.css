@@ -91,6 +91,7 @@
 .tbl .name-cell { font-weight: 500; color: var(--fg); }
 .tbl .issuer-cell { color: var(--muted); font-size: 13px; }
 .tbl .yield-cell { font-family: var(--font-mono); font-weight: 500; font-variant-numeric: tabular-nums; }
+.tbl .yield-missing { color: var(--muted); font-weight: 400; } /* No yield / Unknown: words, not a figure (#70) */
 .tbl .tvl-cell { color: var(--muted); font-family: var(--font-mono); font-size: 13px; font-variant-numeric: tabular-nums; }
 .tbl .chains-cell { color: var(--muted); font-size: 12px; }
 

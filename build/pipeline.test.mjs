@@ -128,6 +128,14 @@ test("a fund whose token pays no yield shows none, not another token's yield; it
   assert.equal(runPipeline({ u: e }, pools, []).mainStage[0].apyBase, 10.9);
 });
 
+test("the snapshot says which funds pay no yield, so the page can tell none from unknown (#70)", () => {
+  const e = { name: "U", issuer: "I", backing_type: "government-debt", trust_tier: 2, lane: "main", one_liner: "x", chains: ["ethereum"], mislabel: false, wrapper: "protocol" };
+  const out = runPipeline({ u: { ...e, pays_no_yield: true }, k: e }, [], [proto("u", 100e6), proto("k", 90e6)]);
+  const [u, k] = JSON.parse(JSON.stringify(out)).mainStage;
+  assert.deepEqual([u.slug, u.pays_no_yield, u.apyBase], ["u", true, null]);
+  assert.deepEqual([k.slug, "pays_no_yield" in k, k.apyBase], ["k", false, null], "left out when the registry leaves it out");
+});
+
 test("a chain DefiLlama's pools miss is added once: not when it lists that chain, not to a protocol total (#61)", () => {
   const e = { name: "O", issuer: "I", backing_type: "government-debt", trust_tier: 2, lane: "main", one_liner: "x", chains: ["ethereum", "binance"], mislabel: false, wrapper: "note", tvl_partial: "BNB Chain is not counted.", supply_missing: [{ symbol: "T", decimals: 18, price: "ethereum:0x1", on: { binance: "0x1" } }] };
   const eth = { project: "o", chain: "Ethereum", symbol: "T", tvlUsd: 30e6, apyBase: 4 }, bsc = { ...eth, chain: "BSC", tvlUsd: 250e6 };
