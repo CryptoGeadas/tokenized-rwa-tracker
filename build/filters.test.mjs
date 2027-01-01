@@ -105,7 +105,8 @@ test("no match says so, with a button to clear the filters; the table sorts the 
 
 test("the page wires it up: chips above the table, choice read from and written to the URL, other dots dimmed", async () => {
   const html = await read("../site/index.html");
-  assert.match(html, /<div id="table-filters" class="filters"><\/div>\s*<div id="table-container"><\/div>/);
+  // only the one-line hint (#69) may sit between the chips and the table
+  assert.match(html, /<div id="table-filters" class="filters"><\/div>\s*(<p class="table-hint">[^<]*<\/p>\s*)?<div id="table-container"><\/div>/);
   const app = await read("../site/app.js");
   assert.match(app, /parseFilters\(location\.search\)/);
   assert.match(app, /state\.filters = keepShownFilters\(state\.filters, state\.data\.mainStage\)/);

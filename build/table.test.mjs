@@ -9,10 +9,10 @@ const render = (expanded) => { const el = { innerHTML: "" }; renderTable(el, [fu
 
 test("each row's fund name is a button that says whether its card is open, and which card it controls", () => {
   const closed = render(null);
-  assert.match(closed, /<button type="button" class="row-toggle" aria-expanded="false" aria-controls="detail-a">Fund A<\/button>/);
-  assert.match(closed, /aria-controls="detail-b">Fund &lt;B&gt;<\/button>/, "names stay escaped");
+  assert.match(closed, /<button type="button" class="row-toggle" aria-expanded="false" aria-controls="detail-a"><span class="row-arrow" aria-hidden="true">▸<\/span>Fund A<\/button>/);
+  assert.match(closed, /aria-controls="detail-b"><span class="row-arrow" aria-hidden="true">▸<\/span>Fund &lt;B&gt;<\/button>/, "names stay escaped");
   const open = render("a");
-  assert.match(open, /aria-expanded="true" aria-controls="detail-a">Fund A/);
+  assert.match(open, /aria-expanded="true" aria-controls="detail-a"><span class="row-arrow" aria-hidden="true">▾<\/span>Fund A/);
   assert.match(open, /<tr class="detail-row" id="detail-a">/);
   assert.match(open, /aria-expanded="false" aria-controls="detail-b"/);
 });
@@ -104,7 +104,7 @@ test("each row carries its backing under the fund name too, and the Backing colu
   const html = el.innerHTML;
   assert.match(html, /<th class="backing-cell [^"]*" data-sort="backing_type">Backing/);
   assert.match(html, /<td class="backing-cell"><span class="bt bt-gov">Gov debt<\/span><\/td>/);
-  assert.match(html, /<td class="name-cell"><button [^>]*>A<\/button> <span class="mislabel-badge">⚠ Not RWA<\/span><span class="name-backing"><span class="bt bt-gov">Gov debt<\/span><\/span><\/td>/, "after the name and its badges, before the flow tags");
+  assert.match(html, /<td class="name-cell"><button [^>]*><span class="row-arrow" aria-hidden="true">▸<\/span>A<\/button> <span class="mislabel-badge">⚠ Not RWA<\/span><span class="name-backing"><span class="bt bt-gov">Gov debt<\/span><\/span><\/td>/, "after the name and its badges, before the flow tags");
   assert.match(html, /<span class="name-backing"><span class="bt bt-credit">Credit<\/span><\/span>/);
   assert.match(html, /<th class="num [^"]*" data-sort="trust_tier">Tier/, "the Tier header stays, so a phone can still sort by tier");
 });
@@ -118,4 +118,46 @@ test("the backing under the name shows only on a phone, where the Backing column
   assert.match(phone, /\.tbl \.name-backing \{ display: block;/);
   assert.match(phone, /\.fl-tags \{[^}]*flex-wrap: wrap/, "two flow tags can wrap, so they do not widen the Fund column");
   assert.match(phone, /\.tbl \.yield-missing \{ white-space: nowrap; \}/, "No yield stays on one line");
+});
+
+// #69: nothing showed that a row opens. An arrow on each row and a name that looks like a link
+test("every row shows an arrow: ▸ when closed, ▾ when open, hidden from screen readers so only the name is read (#69)", () => {
+  const arrows = (html) => Object.fromEntries([...html.matchAll(/aria-controls="detail-(\w)"><span class="row-arrow" aria-hidden="true">(.)<\/span>/g)].map((m) => [m[1], m[2]]));
+  assert.deepEqual(arrows(render(null)), { a: "▸", b: "▸" });
+  assert.deepEqual(arrows(render("a")), { a: "▾", b: "▸" });
+  assert.deepEqual(arrows(render("b")), { a: "▸", b: "▾" });
+  // the arrow follows aria-expanded, never the other way round
+  for (const m of render("a").matchAll(/aria-expanded="(true|false)"[^>]*><span class="row-arrow" aria-hidden="true">(.)</g)) {
+    assert.equal(m[2], m[1] === "true" ? "▾" : "▸");
+  }
+});
+
+test("the fund name looks clickable: link colour, underline on hover and keyboard focus, arrow kept small (#69)", async () => {
+  const css = await readFile(new URL("../site/styles.css", import.meta.url), "utf8");
+  assert.match(css, /^\.row-toggle \{ all: unset;[^}]*color: var\(--accent\)/m, "the name has the link colour");
+  assert.match(css, /\.tbl tbody tr:hover \.row-toggle, \.row-toggle:focus-visible \{[^}]*text-decoration: underline/, "underline when the row is hovered or the name has keyboard focus");
+  assert.match(css, /\.row-toggle:focus-visible \{[^}]*outline: 2px solid var\(--accent\)/, "the focus outline stays");
+  const arrow = css.match(/^\.row-arrow \{([^}]*)\}/m)?.[1];
+  assert.ok(arrow, "the arrow has its own rule");
+  assert.match(arrow, /display: inline-block/, "inline-block, so the name's underline does not run under the arrow");
+  assert.match(arrow, /width: [\d.]+em/, "a fixed width, so the name does not move when ▸ turns to ▾");
+  assert.match(arrow, /font-size: 0\.\d+em/, "smaller than the name, so the phone's Fund column barely widens");
+  assert.match(css, /@media \(forced-colors: active\) \{ \.row-toggle \{ text-decoration: underline; \} \}/, "high-contrast mode still shows a control");
+});
+
+test("one hint line sits above the table, after the chips: small and muted like the filter status (#69)", async () => {
+  const html = await readFile(new URL("../site/index.html", import.meta.url), "utf8");
+  const section = html.match(/<section id="table-section">([\s\S]*?)<\/section>/)[1];
+  assert.match(section, /<div id="table-filters" class="filters"><\/div>\s*<p class="table-hint">Click a fund to see why it has its tier\.<\/p>\s*<div id="table-container"><\/div>/);
+  const css = await readFile(new URL("../site/styles.css", import.meta.url), "utf8");
+  assert.match(css, /^\.table-hint \{[^}]*font: 12px var\(--font-mono\);[^}]*color: var\(--muted\)/m);
+  assert.match(css, /\.table-hint:has\(\+ #table-container:empty\), \.table-hint:has\(\+ #table-container > \.tbl-empty\) \{ display: none; \}/, "no rows, no hint");
+});
+
+test("the name opens its row from the keyboard and on touch: a real button inside a row that opens on click (#69)", async () => {
+  assert.match(render(null), /<button type="button" class="row-toggle"[^>]*>/, "a native button: Enter and Space press it");
+  const app = await readFile(new URL("../site/app.js", import.meta.url), "utf8");
+  // a tap fires click too, and the arrow sits inside the button, so any press on the row opens it
+  assert.match(app, /const tr = e\.target\.closest\("\.tbl tbody tr\[data-slug\]"\);/);
+  assert.doesNotMatch(app, /\.row-toggle[^\n]*addEventListener\("(mouse|pointer)/, "no mouse-only handler on the name");
 });

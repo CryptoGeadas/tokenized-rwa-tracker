@@ -172,8 +172,10 @@ export function renderTable(container, funds, sortKey, sortDir, expandedSlug, op
     // screen (#67). CSS shows one copy at a time, so a screen reader hears it once
     const nameBacking = `<span class="name-backing">${backingBadge(f.backing_type)}</span>`;
     const isOpen = expandedSlug === f.slug;
+    // the arrow shows the row opens (#69); aria-expanded says it to screen readers, so the arrow is hidden from them
+    const arrow = `<span class="row-arrow" aria-hidden="true">${isOpen ? "▾" : "▸"}</span>`;
     const row = `<tr data-slug="${esc(f.slug)}" class="${isOpen ? "expanded" : ""}">
-      <td class="name-cell"><button type="button" class="row-toggle" aria-expanded="${isOpen}" aria-controls="detail-${esc(f.slug)}">${esc(f.name)}</button>${wrapperTag}${mislabelBadge}${nameBacking}${opts.flowsCard ? flagTagsHtml(f) : ""}</td>
+      <td class="name-cell"><button type="button" class="row-toggle" aria-expanded="${isOpen}" aria-controls="detail-${esc(f.slug)}">${arrow}${esc(f.name)}</button>${wrapperTag}${mislabelBadge}${nameBacking}${opts.flowsCard ? flagTagsHtml(f) : ""}</td>
       <td class="issuer-cell">${esc(f.issuer)}</td>
       <td class="backing-cell">${backingBadge(f.backing_type)}</td>
       <td class="num yield-cell">${yieldCell(f)}</td>
